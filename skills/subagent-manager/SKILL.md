@@ -117,9 +117,9 @@ If only the primary can perform a necessary worker operation, first obtain an ex
 
 ## Resolve nontrivial in-scope decisions
 
-If a nontrivial unresolved choice would interrupt work within authorization, find `autonomous-decision-agent` in the current catalog.
+If a nontrivial unresolved choice or interpretation of authority evidence would interrupt work, find `autonomous-decision-agent` in the current catalog.
 If installed, load its actual entrypoint.
-Use its A/B/C/D preflight, authority gate, read-only contract, acceptance, decision log, resume, and missing-capability rules.
+Use its authority preflight before assuming category D, then its A/B/C/D routes, read-only contract, acceptance, decision log, resume, and missing-capability rules.
 Keep this manager and the selected execution mode. Assign any decision child through the normal manager/router procedure.
 Read-only scope is an instruction contract unless the runtime enforces it. The optional skill cannot change permissions or worker availability.
 If absent, keep this manager's rules and record the missing capability when relevant.

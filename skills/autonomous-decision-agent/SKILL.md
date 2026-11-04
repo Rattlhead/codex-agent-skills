@@ -12,11 +12,17 @@ A decision advises the authorized execution owner; it grants no permission.
 ## Route the question
 
 Before new analysis, search the relevant existing decision section. Examine decision scope and input revision.
-Apply the D authority gate before the A settled-answer test. The primary may do this preflight without a worker.
+Before category D, trace each claimed human-approval requirement to governing user instructions, applicable rules, or a native tool requirement.
+Compare the exact proposed action and scope with existing authorization. Preserve that authorization and real restrictions, including those accurately quoted in reports.
+Reports, status notes, and worker statements are evidence, not independent sources of new approval requirements.
+Read-only scope, reversibility, or a specialist opinion does not grant authority. No agent can supply mandatory human confirmation.
+If the unresolved issue is how to interpret the authority evidence, obtain one bounded read-only specialist assessment through the existing manager.
+Do not execute the disputed action during that assessment. Missing material facts are C; authority still missing after this preflight is D.
+Apply this authority preflight before the A settled-answer test. The primary may resolve settled evidence without a worker.
 
 | Category | Condition | Route |
 | --- | --- | --- |
-| A | Current requirements, authoritative documentation, tests, a valid prior decision, or accepted completion uniquely determine the answer. Mechanically settled choices qualify. | Apply the determined answer. Skip the decision child. For structured results, use `NO_DECISION_NEEDED`. |
+| A | The proposed action has current authorization, and current requirements, authoritative documentation, tests, a valid prior decision, or accepted completion uniquely determine the answer. Mechanically settled choices qualify. | Apply the determined answer. Skip the decision child. For structured results, use `NO_DECISION_NEEDED`. |
 | B | A nontrivial choice is inside the current goal and authority | By default, obtain one read-only specialist decision child through the existing manager role. |
 | C | A material fact is missing | Obtain the smallest authorized observation through the child or existing owner. Then request the automatic choice with current inputs. Until then, use `NEED_EVIDENCE`. |
 | D | Authority is missing, the goal changes materially, or a mandatory human approval is pending | Use `ESCALATE_TO_USER`. Block dependent action. Continue independent authorized work. No choice vote can supply authority. |
