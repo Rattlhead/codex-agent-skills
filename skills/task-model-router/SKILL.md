@@ -34,7 +34,7 @@ A rate group identifies a model and payment mode. A multiplier group identifies 
 Without a change trigger, use each necessary group without online lookup.
 Its own check date must be no more than 30 days old.
 If a necessary group is missing, undated, or older than 30 days, get current values from official sources.
-Also get current values from official sources for affected necessary groups when any of these triggers applies:
+Also get current values for affected groups when a scheduled rate change takes effect or any of these triggers applies:
 
 - The user reports a change.
 - An official source shows a rate change.
@@ -48,21 +48,21 @@ Do not refresh unchanged current groups per subagent without a change trigger.
 If the directory is read-only, save one dated assessment rate record. Report that the saved reference could not be updated.
 Use the environment's documentation rules for official sources.
 For API USD, use the applicable [official API rates](https://developers.openai.com/api/docs/pricing).
-Do not calculate API USD from credits.
+For Enterprise USD in Codex or Work, use the applicable Enterprise rate card and agreement. Do not calculate USD from credits.
 
 ## Subagent availability
 
-Observation date: **2026-10-27**. Source: this session's `collaboration.spawn_agent` schema.
-This observation is for this runtime only. It gives no assurance of availability for an account or another runtime.
-Before each assignment, examine the actual delegation tool schema. If it differs from this table, use the schema.
+Observation date: **2026-11-27**. Source: the `collaboration.spawn_agent` schema in the observed runtime.
+Before each assignment, use the actual tool schema and account access. This table records permitted overrides, not successful launches.
 
-| Model | Model override | Supported reasoning effort |
-| --- | --- | --- |
-| gpt-6.1-sol | Available | low, medium, high, xhigh, max, ultra |
-| gpt-6.1-terra | Available | low, medium, high, xhigh, max, ultra |
-| gpt-6-sol | Available | low, medium, high, xhigh, max, ultra |
-| gpt-6-luna | Available | low, medium, high, xhigh, max |
-| gpt-6-astra | Available | low, medium, high, xhigh, max, ultra |
+| Model ID or group | Override in observed runtime | Reasoning effort | Automatic selection |
+| --- | --- | --- | --- |
+| `gpt-6.2-sol`, `gpt-6.2-astra` | Available | low, medium, high, xhigh, max, ultra | Candidates |
+| `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra` | Available | low, medium, high, xhigh, max, ultra | Candidates within user policy |
+| `gpt-6-luna` | Available | low, medium, high, xhigh, max | Candidate |
+| `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra` | Available | low, medium, high, xhigh, max, ultra | Explicit request only |
+| `gpt-5.6-luna` | Available | low, medium, high, xhigh, max | Explicit request only |
+| Other model IDs | Not listed | Unverified | Require current tool evidence |
 
 If the actual schema lists permitted model IDs or efforts, keep those limits.
 If it does not list them, find other applicable evidence of support in the actual tool and environment.
@@ -151,14 +151,12 @@ Use the effective rate reference from `Verified prices`.
 Do not automatically include older generations that user policy excludes.
 
 Luna is an initial candidate for focused, repeatable work with direct acceptance.
-For complex work, compare 6.1 Sol with Astra against capability, cost, and acceptance evidence.
+Consider 6.2 Sol for coding and writing. Consider 6.2 Astra for demanding work when the requirements or evidence justify it. Compare permitted alternatives by capability and total cost through acceptance.
 For writing, visual understanding, or computer use, consider 6.1 Terra when the applicable runtime offers it.
 Assign a model and effort to a subagent only after confirming that the delegation tool and environment support both.
 Use the current schema and, where it does not list permitted values, other applicable evidence as specified in `Subagent availability`.
 These candidates do not give a universal model ranking. Comparable accepted work can change the permitted candidates.
-[Official model information](https://learn.chatgpt.com/docs/models) describes Astra for the most demanding work and 6.1 Sol for complex cost-sensitive work.
-It describes Terra for writing, visual, or computer-use work, and Luna for focused repeatable tasks.
-Compare 6 Sol with rates and acceptance evidence from comparable tasks when the runtime offers it.
+See the [official GPT-6.2 guide](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol) for model roles.
 Do not select a candidate that evidence already shows is insufficient.
 Without evidence of insufficient capability, do not select Astra for unknown causes or missing fixtures.
 
@@ -197,7 +195,8 @@ With rates per million, use:
 
 `C_run=(T_uncached*P_input + T_cached*P_cached + T_billed_output*P_output)/1e6`
 
-Use the applicable speed multiplier for each run.
+Use the speed multiplier for the model, billing mode, and date. Apply it only when the base rate does not already include speed.
+Codex credit billing has no separate cache-write charge. For API billing, use the applicable cache-write rates and token categories without double counting.
 Calculate the team forecast from all runs through acceptance. Include incurred task cost when it is within the accounting scope.
 If a count is unknown, keep that uncertainty in the total. Unknown cost is not zero.
 Compare forecast ranges for comparable permitted configurations. Keep the quality requirements.
