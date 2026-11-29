@@ -47,12 +47,12 @@ Use one effective rate reference for all comparisons and assignments in this ass
 Do not refresh unchanged current groups per subagent without a change trigger.
 If the directory is read-only, save one dated assessment rate record. Report that the saved reference could not be updated.
 Use the environment's documentation rules for official sources.
-For API USD, use the applicable [official API rates](https://developers.openai.com/api/docs/pricing).
+For API USD, use the matching group in the rate reference or the [official API rates](https://developers.openai.com/api/docs/pricing). Match the model, endpoint, service tier, and context length.
 For Enterprise USD in Codex or Work, use the applicable Enterprise rate card and agreement. Do not calculate USD from credits.
 
 ## Subagent availability
 
-Observation date: **2026-11-27**. Source: the `collaboration.spawn_agent` schema in the observed runtime.
+Observation date: **2026-11-29**. Source: the `collaboration.spawn_agent` schema in the observed runtime.
 Before each assignment, use the actual tool schema and account access. This table records permitted overrides, not successful launches.
 
 | Model ID or group | Override in observed runtime | Reasoning effort | Automatic selection |
@@ -180,7 +180,7 @@ Make sure that the tool has the parameters necessary for a proposed change to a 
 Use the effective rate reference from `Verified prices`.
 
 Record the date, payment unit, account, payment mode, speed, and rates for permitted candidates.
-Do not mix API USD, purchased credits, and included subscription allowance.
+Keep API USD, Enterprise USD, purchased credits, and included allowance separate. If a run crosses billing modes, estimate each portion separately.
 If rates, counters, or volumes are unknown, record `unknown` or a range with its basis.
 Do not invent availability, success probabilities, exact costs, or precise savings.
 
@@ -196,7 +196,9 @@ With rates per million, use:
 `C_run=(T_uncached*P_input + T_cached*P_cached + T_billed_output*P_output)/1e6`
 
 Use the speed multiplier for the model, billing mode, and date. Apply it only when the base rate does not already include speed.
-Codex credit billing has no separate cache-write charge. For API billing, use the applicable cache-write rates and token categories without double counting.
+Codex credit billing has no separate cache-write charge.
+For API rates with separate cache-write prices, split input into ordinary input, cache reads, and cache writes by retention period. Charge each token once. In the formula, use only ordinary input for `T_uncached` and add `T_write * P_write / 1e6` for each retention period.
+For API long-context pricing, select the rate for each request before you sum run costs. If a forecast can cross the threshold, price both cases. Include applicable billable tool fees.
 Calculate the team forecast from all runs through acceptance. Include incurred task cost when it is within the accounting scope.
 If a count is unknown, keep that uncertainty in the total. Unknown cost is not zero.
 Compare forecast ranges for comparable permitted configurations. Keep the quality requirements.
