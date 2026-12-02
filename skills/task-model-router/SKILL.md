@@ -151,12 +151,13 @@ Use the effective rate reference from `Verified prices`.
 Do not automatically include older generations that user policy excludes.
 
 Luna is an initial candidate for focused, repeatable work with direct acceptance.
-Consider 6.2 Sol for coding and writing. Consider 6.2 Astra for demanding work when the requirements or evidence justify it. Compare permitted alternatives by capability and total cost through acceptance.
+Use 6.2 Sol as the default Sol model for coding and writing. Use 6.1 Sol when 6.2 Sol is unavailable, an applicable requirement selects 6.1 Sol, or comparable results show a lower total cost through acceptance at the required quality.
+Consider 6.2 Astra for demanding work when the requirements or evidence justify it. Compare permitted alternatives by capability and total cost through acceptance.
 For writing, visual understanding, or computer use, consider 6.1 Terra when the applicable runtime offers it.
 Assign a model and effort to a subagent only after confirming that the delegation tool and environment support both.
 Use the current schema and, where it does not list permitted values, other applicable evidence as specified in `Subagent availability`.
 These candidates do not give a universal model ranking. Comparable accepted work can change the permitted candidates.
-See the [official GPT-6.2 guide](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol) for model roles.
+See the [official model selection guide](https://learn.chatgpt.com/docs/model-selection) for model roles.
 Do not select a candidate that evidence already shows is insufficient.
 Without evidence of insufficient capability, do not select Astra for unknown causes or missing fixtures.
 
