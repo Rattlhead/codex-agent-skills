@@ -52,13 +52,13 @@ For Enterprise USD in Codex or Work, use the applicable Enterprise rate card and
 
 ## Subagent availability
 
-Observation date: **2026-11-29**. Source: the `collaboration.spawn_agent` schema in the observed runtime.
+Observation date: **2026-12-02**. Source: the `collaboration.spawn_agent` schema in the observed runtime.
 Before each assignment, use the actual tool schema and account access. This table records permitted overrides, not successful launches.
 
 | Model ID or group | Override in observed runtime | Reasoning effort | Automatic selection |
 | --- | --- | --- | --- |
 | `gpt-6.2-sol`, `gpt-6.2-astra` | Available | low, medium, high, xhigh, max, ultra | Candidates |
-| `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra` | Available | low, medium, high, xhigh, max, ultra | Candidates within user policy |
+| `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra` | Available | low, medium, high, xhigh, max, ultra | Terra: candidate. Sol and Astra: fallback |
 | `gpt-6-luna` | Available | low, medium, high, xhigh, max | Candidate |
 | `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra` | Available | low, medium, high, xhigh, max, ultra | Explicit request only |
 | `gpt-5.6-luna` | Available | low, medium, high, xhigh, max | Explicit request only |
@@ -144,22 +144,24 @@ Let workers delegate only when the primary assigns that role and slice.
 
 ## Find permitted configurations
 
-Compare capability requirements with the actual tool's model IDs, supported efforts, and current-generation candidates above.
-Keep explicit whitelists.
-Before selection of a model, make sure that capability and tool availability are supported.
-Use the effective rate reference from `Verified prices`.
-Do not automatically include older generations that user policy excludes.
+Choose the target before you compare configurations:
 
-Luna is an initial candidate for focused, repeatable work with direct acceptance.
-Use 6.2 Sol as the default Sol model for coding and writing. Use 6.1 Sol when 6.2 Sol is unavailable, an applicable requirement selects 6.1 Sol, or comparable results show a lower total cost through acceptance at the required quality.
-Consider 6.2 Astra for demanding work when the requirements or evidence justify it. Compare permitted alternatives by capability and total cost through acceptance.
-For writing, visual understanding, or computer use, consider 6.1 Terra when the applicable runtime offers it.
-Assign a model and effort to a subagent only after confirming that the delegation tool and environment support both.
-Use the current schema and, where it does not list permitted values, other applicable evidence as specified in `Subagent availability`.
-These candidates do not give a universal model ranking. Comparable accepted work can change the permitted candidates.
-See the [official model selection guide](https://learn.chatgpt.com/docs/model-selection) for model roles.
-Do not select a candidate that evidence already shows is insufficient.
-Without evidence of insufficient capability, do not select Astra for unknown causes or missing fixtures.
+- **Primary recommendation**: use the models and settings available for the user's Codex client and account. Size the model for its role. In delegate mode, assess planning, coordination, integration decisions, and final acceptance. Assess worker tasks separately. For a live task, use the actual primary configuration when you assess capability and cost.
+- **Worker assignment**: use the native delegation schema and the tools, access, and context for that slice. Select the model and effort independently of the primary recommendation. Reuse an eligible worker for the same slice when its current configuration is sufficient. Apply the manager's reuse rules.
+
+Keep explicit model choices, availability limits, and tool requirements. Treat `ultra` reasoning effort and Ultrafast billing as separate settings. If worker speed is unknown, record it as unknown.
+
+| Work profile | Initial candidate |
+| --- | --- |
+| Focused, repeatable work with a direct acceptance check | GPT-6 Luna |
+| Visual interpretation or browser and desktop work with a direct acceptance check | GPT-6.1 Terra |
+| General coding, writing, analysis, or primary coordination | GPT-6.2 Sol |
+| Demanding engineering or analysis where the requirements or evidence justify more capability | GPT-6.2 Astra |
+
+Use the [official model selection guide](https://learn.chatgpt.com/docs/model-selection) and [release evaluations](https://openai.com/index/introducing-gpt-6-2-astra-sol/) as initial evidence of fit. Task results from comparable runs have priority. Do not use benchmark gains as estimates of local savings or speed.
+
+Prefer 6.2 Sol to 6.1 Sol when both fit and no comparable evidence favors 6.1. Prefer 6.2 Astra to GPT-6 Astra under the same conditions. Use a predecessor when the newer model is unavailable, an applicable requirement selects the predecessor, or comparable results show an advantage for this task.
+A lower rate or a higher effort cannot supply missing tools, evidence, or access.
 
 Select only an effort available in the applicable tool:
 
@@ -202,10 +204,10 @@ For API rates with separate cache-write prices, split input into ordinary input,
 For API long-context pricing, select the rate for each request before you sum run costs. If a forecast can cross the threshold, price both cases. Include applicable billable tool fees.
 Calculate the team forecast from all runs through acceptance. Include incurred task cost when it is within the accounting scope.
 If a count is unknown, keep that uncertainty in the total. Unknown cost is not zero.
-Compare forecast ranges for comparable permitted configurations. Keep the quality requirements.
-The lowest token rate alone does not show the lowest total cost.
-Select the least expensive sufficient configuration within the budget.
-If data are incomplete, record the qualitative basis and uncertainty. Do not claim an exact least-cost result.
+Exclude configurations that cannot meet acceptance, access, budget, or mandatory deadlines.
+Choose the lowest supported total cost through acceptance, subject to the user's stated priorities. Include time for tools, review, and rework in the time estimate. For parallel work, estimate elapsed time on the critical path and add the costs of all participants.
+Use accepted results from comparable tasks to estimate token use, elapsed time, and rework. When cost ranges overlap, prefer the configuration with better evidence of acceptance or lower elapsed time, as the user's priorities require. Without comparable data, use the work profile and report uncertainty.
+When you recommend a model, state model, effort, role, and the decisive reason. Give the forecast basis only when it affects the choice.
 An output-length limit does not limit total spend. A numerical forecast is not an enforced cost limit.
 
 ## Use the forecast before each start
