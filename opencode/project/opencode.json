@@ -1,0 +1,154 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "deepseek-manager",
+  "model": "deepseek/deepseek-v4-pro",
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    }
+  ],
+  "agents": {
+    "deepseek-manager": {
+      "description": "Координирует работу, назначает исполнителей и принимает результат.",
+      "mode": "primary",
+      "model": "deepseek/deepseek-v4-pro",
+      "system": "Use the deepseek-orchestration skill for substantial work or delegation. Keep the primary responsible for acceptance. Write to the user in Russian and give concise assignments in English.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "deepseek-flash-worker",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "deepseek-pro-worker",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "deepseek-reviewer",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "deepseek-decision",
+          "effect": "allow"
+        }
+      ]
+    },
+    "deepseek-flash-worker": {
+      "description": "Выполняет ограниченную задачу с прямой проверкой результата.",
+      "mode": "subagent",
+      "model": "deepseek/deepseek-flash",
+      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "deepseek-pro-worker": {
+      "description": "Выполняет сложную задачу, для которой возможностей Flash недостаточно.",
+      "mode": "subagent",
+      "model": "deepseek/deepseek-v4-pro",
+      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "deepseek-reviewer": {
+      "description": "Независимо проверяет результат и возвращает доказательства.",
+      "mode": "subagent",
+      "model": "deepseek/deepseek-flash",
+      "system": "Review only the assigned artifacts and criteria. Return findings, evidence, and limits in English. Do not execute commands or change files.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "glob",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "grep",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "**/.env*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "deepseek-decision": {
+      "description": "Разбирает нетривиальный выбор в пределах действующих полномочий.",
+      "mode": "subagent",
+      "model": "deepseek/deepseek-v4-pro",
+      "system": "Compare permitted options from the supplied requirements and evidence. Return the choice, evidence, risks, and next check in English. Identify the source of any mandatory approval. Never grant approval or execute the proposed action.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "glob",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "grep",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "**/.env*",
+          "effect": "deny"
+        }
+      ]
+    }
+  }
+}
