@@ -4,11 +4,13 @@
 
 | Профиль | Модель | Назначение |
 | --- | --- | --- |
-| `deepseek-manager` | DeepSeek V4 Pro | План, назначения и приёмка |
+| `deepseek-manager` | DeepSeek V4.1 Flash | План, назначения и приёмка |
 | `deepseek-flash-worker` | DeepSeek V4.1 Flash | Ограниченный участок с прямой проверкой |
-| `deepseek-pro-worker` | DeepSeek V4 Pro | Сложный участок, если Flash недостаточно |
+| `deepseek-pro-worker` | DeepSeek V4 Pro | Участок с подтверждённым основанием выбрать Pro |
 | `deepseek-reviewer` | DeepSeek V4.1 Flash | Независимая проверка по исходным материалам |
-| `deepseek-decision` | DeepSeek V4 Pro | Выбор внутри действующих полномочий |
+| `deepseek-decision` | DeepSeek V4.1 Flash | Выбор внутри действующих полномочий |
+
+Flash — первый выбор. В [сравнении DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash#evaluation-results) V4.1 Flash опередил V4 Pro в DeepSWE и Terminal-Bench. Проверяйте качество на своей задаче. Для работы со скриншотами выбирайте Flash: прямой API Pro принимает текст.
 
 ## Установка в проект
 

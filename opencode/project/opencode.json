@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "deepseek-manager",
-  "model": "deepseek/deepseek-v4-pro",
+  "model": "deepseek/deepseek-flash",
   "permissions": [
     {
       "action": "shell",
@@ -18,7 +18,7 @@
     "deepseek-manager": {
       "description": "Координирует работу, назначает исполнителей и принимает результат.",
       "mode": "primary",
-      "model": "deepseek/deepseek-v4-pro",
+      "model": "deepseek/deepseek-flash",
       "system": "Use the deepseek-orchestration skill for substantial work or delegation. Keep the primary responsible for acceptance. Write to the user in Russian and give concise assignments in English.",
       "permissions": [
         {
@@ -62,7 +62,7 @@
       ]
     },
     "deepseek-pro-worker": {
-      "description": "Выполняет сложную задачу, для которой возможностей Flash недостаточно.",
+      "description": "Выполняет задачу, когда требования или сопоставимые результаты обосновывают выбор Pro.",
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-pro",
       "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
@@ -115,7 +115,7 @@
     "deepseek-decision": {
       "description": "Разбирает нетривиальный выбор в пределах действующих полномочий.",
       "mode": "subagent",
-      "model": "deepseek/deepseek-v4-pro",
+      "model": "deepseek/deepseek-flash",
       "system": "Compare permitted options from the supplied requirements and evidence. Return the choice, evidence, risks, and next check in English. Identify the source of any mandatory approval. Never grant approval or execute the proposed action.",
       "permissions": [
         {

@@ -10,11 +10,11 @@ Identify the goal, permitted actions, acceptance evidence, and available agent p
 | Need | Agent |
 | --- | --- |
 | Bounded implementation with a direct check | `deepseek-flash-worker` |
-| Demanding implementation with a known capability gap or a failed adequate Flash attempt caused by model capability | `deepseek-pro-worker` |
+| Work for which requirements or comparable results give a specific reason to choose Pro | `deepseek-pro-worker` |
 | Independent evidence review that requires only local reads | `deepseek-reviewer` |
 | Nontrivial choice inside existing authority | `deepseek-decision` |
 
-Read [DeepSeek rates](references/rates.md) when estimating cost. Compare cost through acceptance, including the parent, children, checks and rework. Respect the user's cap. Raise model capability only when requirements or evidence support it. Missing access, tools or facts need a permitted check or an explicit blocker.
+Read [DeepSeek rates](references/rates.md) when estimating cost. Compare cost through acceptance, including the parent, children, checks and rework. Respect the user's cap. Start with Flash when it meets the requirements. A failed Flash attempt alone does not establish that Pro is suitable. Check the cause and choose Pro only with a specific basis. Direct DeepSeek Pro does not accept images. Missing access, tools or facts need a permitted check or an explicit blocker.
 
 Start the configured agent with OpenCode's `subagent` tool. Give the goal, slice ID, inputs, file boundaries, permissions, acceptance check and deliverable. Expect a fresh context. Keep the returned session ID and use it only for the same slice, owner and scope. Use the returned idle reports to assess the result. Continue independent work while a child runs. Child permissions are separate from the parent's permissions. Do not delegate to bypass approvals.
 
