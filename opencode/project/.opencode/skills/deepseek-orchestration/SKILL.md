@@ -9,14 +9,16 @@ Identify the goal, permitted actions, acceptance evidence, and available agent p
 
 | Need | Agent |
 | --- | --- |
-| Bounded implementation with a direct check | `deepseek-flash-worker` |
-| Work for which requirements or comparable results give a specific reason to choose Pro | `deepseek-pro-worker` |
-| Independent evidence review that requires only local reads | `deepseek-reviewer` |
+| Mechanical work with a direct check | `deepseek-flash-low-worker` |
+| Ordinary implementation or analysis | `deepseek-flash-worker` |
+| Difficult work that benefits from more Flash reasoning | `deepseek-flash-max-worker` |
+| Requirements or comparable results give a specific reason to choose Pro | `deepseek-pro-worker` |
+| Independent review of supplied local artifacts | `deepseek-reviewer` |
 | Nontrivial choice inside existing authority | `deepseek-decision` |
 
-Read [DeepSeek rates](references/rates.md) when estimating cost. Compare cost through acceptance, including the parent, children, checks and rework. Respect the user's cap. Start with Flash when it meets the requirements. A failed Flash attempt alone does not establish that Pro is suitable. Check the cause and choose Pro only with a specific basis. Direct DeepSeek Pro does not accept images. Missing access, tools or facts need a permitted check or an explicit blocker.
+Start with Flash when it meets the requirements. Use Flash for image inputs. Before a retry, find the cause. Choose more reasoning for a reasoning gap and Pro only with a specific basis. Missing facts, tools or access need a permitted check or an explicit blocker. Compare time and cost through acceptance, including the parent, children, checks and rework. Use [rates](references/rates.md) for estimates and [runtime guidance](references/runtime.md) for model variants, provider errors, or configuration checks.
 
-Start the configured agent with OpenCode's `subagent` tool. Give the goal, slice ID, inputs, file boundaries, permissions, acceptance check and deliverable. Expect a fresh context. Keep the returned session ID and use it only for the same slice, owner and scope. Use the returned idle reports to assess the result. Continue independent work while a child runs. Child permissions are separate from the parent's permissions. Do not delegate to bypass approvals.
+Start the configured agent with OpenCode's `subagent` tool. Give the goal, slice ID, inputs, file boundaries, permissions, acceptance check and deliverable. Expect a fresh context. Keep the returned session ID for the same slice, owner and scope. If the required model or variant changes, start the target profile with a short handoff. Accept idle reports against the criteria. Continue independent work while a child runs. Child permissions are separate from the parent's permissions. Do not delegate to bypass approvals.
 
 Use the smallest relevant evidence to accept the result. An approval from a reviewer or a decision child cannot replace human consent. Before asking the user, find the actual requirement for consent and compare it with current authority. Read-only evidence can resolve uncertainty without executing a disputed action.
 

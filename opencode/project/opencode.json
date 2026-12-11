@@ -18,7 +18,7 @@
     "deepseek-manager": {
       "description": "Координирует работу, назначает исполнителей и принимает результат.",
       "mode": "primary",
-      "model": "deepseek/deepseek-flash",
+      "model": "deepseek/deepseek-flash#ds-high",
       "system": "Use the deepseek-orchestration skill for substantial work or delegation. Keep the primary responsible for acceptance. Write to the user in Russian and give concise assignments in English.",
       "permissions": [
         {
@@ -45,13 +45,23 @@
           "action": "subagent",
           "resource": "deepseek-decision",
           "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "deepseek-flash-low-worker",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "deepseek-flash-max-worker",
+          "effect": "allow"
         }
       ]
     },
     "deepseek-flash-worker": {
       "description": "Выполняет ограниченную задачу с прямой проверкой результата.",
       "mode": "subagent",
-      "model": "deepseek/deepseek-flash",
+      "model": "deepseek/deepseek-flash#ds-high",
       "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
       "permissions": [
         {
@@ -64,7 +74,7 @@
     "deepseek-pro-worker": {
       "description": "Выполняет задачу, когда требования или сопоставимые результаты обосновывают выбор Pro.",
       "mode": "subagent",
-      "model": "deepseek/deepseek-v4-pro",
+      "model": "deepseek/deepseek-v4-pro#ds-high",
       "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
       "permissions": [
         {
@@ -77,7 +87,7 @@
     "deepseek-reviewer": {
       "description": "Независимо проверяет результат и возвращает доказательства.",
       "mode": "subagent",
-      "model": "deepseek/deepseek-flash",
+      "model": "deepseek/deepseek-flash#ds-high",
       "system": "Review only the assigned artifacts and criteria. Return findings, evidence, and limits in English. Do not execute commands or change files.",
       "permissions": [
         {
@@ -91,16 +101,6 @@
           "effect": "allow"
         },
         {
-          "action": "glob",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "grep",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
           "action": "external_directory",
           "resource": "*",
           "effect": "deny"
@@ -109,13 +109,18 @@
           "action": "read",
           "resource": "**/.env*",
           "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": ".env*",
+          "effect": "deny"
         }
       ]
     },
     "deepseek-decision": {
       "description": "Разбирает нетривиальный выбор в пределах действующих полномочий.",
       "mode": "subagent",
-      "model": "deepseek/deepseek-flash",
+      "model": "deepseek/deepseek-flash#ds-high",
       "system": "Compare permitted options from the supplied requirements and evidence. Return the choice, evidence, risks, and next check in English. Identify the source of any mandatory approval. Never grant approval or execute the proposed action.",
       "permissions": [
         {
@@ -129,16 +134,6 @@
           "effect": "allow"
         },
         {
-          "action": "glob",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "grep",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
           "action": "external_directory",
           "resource": "*",
           "effect": "deny"
@@ -147,8 +142,89 @@
           "action": "read",
           "resource": "**/.env*",
           "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": ".env*",
+          "effect": "deny"
         }
       ]
+    },
+    "deepseek-flash-low-worker": {
+      "description": "Выполняет механическую задачу с точным критерием приёмки.",
+      "mode": "subagent",
+      "model": "deepseek/deepseek-flash#ds-low",
+      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "deepseek-flash-max-worker": {
+      "description": "Анализирует сложный участок, если для Flash обоснован повышенный уровень усилия.",
+      "mode": "subagent",
+      "model": "deepseek/deepseek-flash#ds-max",
+      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  "providers": {
+    "deepseek": {
+      "models": {
+        "deepseek-flash": {
+          "variants": [
+            {
+              "id": "ds-low",
+              "body": {
+                "thinking": {
+                  "type": "enabled"
+                },
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "ds-high",
+              "body": {
+                "thinking": {
+                  "type": "enabled"
+                },
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "ds-max",
+              "body": {
+                "thinking": {
+                  "type": "enabled"
+                },
+                "reasoning_effort": "max"
+              }
+            }
+          ]
+        },
+        "deepseek-v4-pro": {
+          "variants": [
+            {
+              "id": "ds-high",
+              "body": {
+                "thinking": {
+                  "type": "enabled"
+                },
+                "reasoning_effort": "high"
+              }
+            }
+          ]
+        }
+      }
     }
   }
 }
