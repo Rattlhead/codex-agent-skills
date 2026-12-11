@@ -28,8 +28,10 @@ Exact model IDs, parameter names, payment units, and API names are technical nam
 
 ## Verified prices
 
-Before a cost estimate, read the saved [rate reference](references/rates.md).
-It contains rates, speed multipliers, payment units, sources, and group dates.
+Before a cost estimate, identify the billing mode. Read only the applicable reference:
+- [Codex credits and subscription speed multipliers](references/rates.md).
+- [OpenAI API USD](references/api-rates.md). Match the model, endpoint, service tier, and context length.
+- For Enterprise USD in Codex or Work, use the applicable Enterprise rate card and agreement. Do not calculate USD from credits.
 A rate group identifies a model and payment mode. A multiplier group identifies a speed and payment mode.
 Without a change trigger, use each necessary group without online lookup.
 Its own check date must be no more than 30 days old.
@@ -40,36 +42,13 @@ Also get current values for affected groups when a scheduled rate change takes e
 - An official source shows a rate change.
 - The payment mode changes.
 
-Update `references/rates.md` only with values validated against those sources and their actual group check dates.
+Update the applicable rate reference only with validated values and actual group check dates.
 Assign a check date only after validation of every value in that group.
 Split partially validated groups. Keep other values and dates.
 Use one effective rate reference for all comparisons and assignments in this assessment.
 Do not refresh unchanged current groups per subagent without a change trigger.
 If the directory is read-only, save one dated assessment rate record. Report that the saved reference could not be updated.
 Use the environment's documentation rules for official sources.
-For API USD, use the matching group in the rate reference or the [official API rates](https://developers.openai.com/api/docs/pricing). Match the model, endpoint, service tier, and context length.
-For Enterprise USD in Codex or Work, use the applicable Enterprise rate card and agreement. Do not calculate USD from credits.
-
-## Subagent availability
-
-Observation date: **2026-12-02**. Source: the `collaboration.spawn_agent` schema in the observed runtime.
-Before each assignment, use the actual tool schema and account access. This table records permitted overrides, not successful launches.
-
-| Model ID or group | Override in observed runtime | Reasoning effort | Automatic selection |
-| --- | --- | --- | --- |
-| `gpt-6.2-sol`, `gpt-6.2-astra` | Available | low, medium, high, xhigh, max, ultra | Candidates |
-| `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra` | Available | low, medium, high, xhigh, max, ultra | Terra: candidate. Sol and Astra: fallback |
-| `gpt-6-luna` | Available | low, medium, high, xhigh, max | Candidate |
-| `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra` | Available | low, medium, high, xhigh, max, ultra | Explicit request only |
-| `gpt-5.6-luna` | Available | low, medium, high, xhigh, max | Explicit request only |
-| Other model IDs | Not listed | Unverified | Require current tool evidence |
-
-If the actual schema lists permitted model IDs or efforts, keep those limits.
-If it does not list them, find other applicable evidence of support in the actual tool and environment.
-A parameter with type `string` alone does not prove support for a model ID or effort.
-A price table or chat picker does not show tool access or account access.
-User policy does not include older generations in automatic selection. This exclusion does not mean technical unavailability.
-For a subsequent explicit model request, keep the user's choice. Make sure that the requested model is available.
 
 ## Classify the work
 
@@ -147,21 +126,11 @@ Let workers delegate only when the primary assigns that role and slice.
 Choose the target before you compare configurations:
 
 - **Primary recommendation**: use the models and settings available for the user's Codex client and account. Size the model for its role. In delegate mode, assess planning, coordination, integration decisions, and final acceptance. Assess worker tasks separately. For a live task, use the actual primary configuration when you assess capability and cost.
-- **Worker assignment**: use the native delegation schema and the tools, access, and context for that slice. Select the model and effort independently of the primary recommendation. Reuse an eligible worker for the same slice when its current configuration is sufficient. Apply the manager's reuse rules.
+- **Worker assignment**: use the native delegation schema and the tools, access, and context for that slice. Read [Codex subagent capabilities](references/codex-subagents.md) for override and inheritance rules. Select the model and effort independently of the primary recommendation. Reuse an eligible worker for the same slice when its current configuration is sufficient. Apply the manager's reuse rules.
 
 Keep explicit model choices, availability limits, and tool requirements. Treat `ultra` reasoning effort and Ultrafast billing as separate settings. If worker speed is unknown, record it as unknown.
 
-| Work profile | Initial candidate |
-| --- | --- |
-| Focused, repeatable work with a direct acceptance check | GPT-6 Luna |
-| Visual interpretation or browser and desktop work with a direct acceptance check | GPT-6.1 Terra |
-| General coding, writing, analysis, or primary coordination | GPT-6.2 Sol |
-| Demanding engineering or analysis where the requirements or evidence justify more capability | GPT-6.2 Astra |
-
-Use the [official model selection guide](https://learn.chatgpt.com/docs/model-selection) and [release evaluations](https://openai.com/index/introducing-gpt-6-2-astra-sol/) as initial evidence of fit. Task results from comparable runs have priority. Do not use benchmark gains as estimates of local savings or speed.
-
-Prefer 6.2 Sol to 6.1 Sol when both fit and no comparable evidence favors 6.1. Prefer 6.2 Astra to GPT-6 Astra under the same conditions. Use a predecessor when the newer model is unavailable, an applicable requirement selects the predecessor, or comparable results show an advantage for this task.
-A lower rate or a higher effort cannot supply missing tools, evidence, or access.
+Read [OpenAI model selection](references/openai-models.md) when selecting or recommending a model.
 
 Select only an effort available in the applicable tool:
 
@@ -173,11 +142,6 @@ Select only an effort available in the applicable tool:
 
 For code or tool work, start with at least `low`.
 Delegation alone does not make more effort necessary.
-If override support is unknown, use supported inheritance. Record the limitation.
-Where `fork_turns` exists, a full `"all"` fork inherits settings and cannot use overrides.
-For overrides, use supported `"none"` or numeric forks. Give the worker sufficient context.
-Make sure that the tool has the parameters necessary for a proposed change to a follow-up configuration.
-
 ## Calculate the forecast
 
 Use the effective rate reference from `Verified prices`.
@@ -200,8 +164,7 @@ With rates per million, use:
 
 Use the speed multiplier for the model, billing mode, and date. Apply it only when the base rate does not already include speed.
 Codex credit billing has no separate cache-write charge.
-For API rates with separate cache-write prices, split input into ordinary input, cache reads, and cache writes by retention period. Charge each token once. In the formula, use only ordinary input for `T_uncached` and add `T_write * P_write / 1e6` for each retention period.
-For API long-context pricing, select the rate for each request before you sum run costs. If a forecast can cross the threshold, price both cases. Include applicable billable tool fees.
+For API USD, use the cache and context rules in the API rate reference.
 Calculate the team forecast from all runs through acceptance. Include incurred task cost when it is within the accounting scope.
 If a count is unknown, keep that uncertainty in the total. Unknown cost is not zero.
 Exclude configurations that cannot meet acceptance, access, budget, or mandatory deadlines.

@@ -1,4 +1,4 @@
-# Model rate reference
+# Codex rate reference
 
 ## Codex credits
 
@@ -28,18 +28,4 @@ Source: [official speed multipliers and promotion dates](https://learn.chatgpt.c
 
 Use a speed only when the tool and account support it. The promotion applies to eligible overages and eligible Enterprise PAYG. Verify the applicable rate at the scheduled transition.
 Purchased-credit rates do not measure included subscription usage. Codex credit billing has no separate cache-write charge.
-For Enterprise USD, use the [Enterprise rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) and agreement. For API USD, use [official API rates](https://developers.openai.com/api/docs/pricing).
-
-## GPT-6.2 API rates
-
-Unit: USD per 1M tokens, Standard speed, short context.
-Sources: [OpenAI API pricing](https://developers.openai.com/api/docs/pricing), [Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), and [Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra).
-
-| Model ID | Input | Cache read | Cache write 30 min | Cache write 12 h | Output | Checked |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| gpt-6.2-sol | 2 | 0.10 | 2.50 | 5 | 10 | 2026-12-02 |
-| gpt-6.2-astra | 8 | 0.40 | 10 | 20 | 40 | 2026-12-02 |
-
-For either model, requests with more than 272K input tokens use ×2 for all input and cache rates and ×1.5 for output across the full request. Checked 2026-12-02.
-The [cache-write rate](https://developers.openai.com/api/docs/guides/prompt-caching#pricing) replaces the ordinary input rate for those tokens.
-For other models, tiers, or endpoint surcharges, use the applicable API rate group. The Codex speed table does not apply to API billing.
+For Enterprise USD, use the [Enterprise rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) and agreement.
