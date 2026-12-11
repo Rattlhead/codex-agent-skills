@@ -174,28 +174,7 @@ For visual work, specify necessary cases, views, and resolution before workers p
 ## Reuse within the original slice
 
 Use native agent tools. A worker may continue only its original slice in the same context.
-Before a follow-up or task-bearing message, make sure these original assignment properties are unchanged:
-
-- Stable slice ID, result contract, and acceptance criteria.
-- Scope, project, checkout, and role.
-- Permissions and ownership.
-- Identity and purpose of source artifacts and fixtures.
-
-Their revisions may change within the original scope.
-Before continuation, give the worker the current revisions and relevant changes.
-
-If a property differs or is uncertain, start a new worker with a short validated handoff.
-Do not change domain or outcome through follow-up or `send_message`.
-Diagnosis, implementation, and verification belong to one slice only when its original scope and permissions include them.
-
-Use follow-up for completion, corrections, missing facts, or the original acceptance criteria.
-Use a new worker for an independent result, another subsystem, or independent review, even in the same repository or file.
-Ordinary in-slice changes do not prevent reuse; material contract, branch, or context changes do.
-Idle or completed workers remain bound to their original slices.
-
-Route each new worker through the router. Supply a short validated handoff, not another worker's full history.
-If follow-up cannot change configuration, start a new worker for a necessary model or effort change. Keep the slice.
-Use native waits without repeated unchanged-status requests. Manage independent management tasks and unblocked worker work; report meaningful changes.
+Before follow-up, a task-bearing message, or reassignment, apply [worker continuation](references/worker-continuation.md). If the original scope or role differs or is uncertain, use a new worker.
 
 ## Limit communication
 
@@ -289,21 +268,8 @@ At each accepted significant milestone and before goal closure, resolve the chec
 Record no commit with its reason, or select a checkpoint under the rules below.
 For a selected checkpoint, issue the Git assignment to its authorized owner after acceptance; recording an owner or intent alone is insufficient.
 Before goal closure, obtain its commit receipt or record an explicit deferred or blocked outcome with its reason and remaining action.
-In the existing brief or status, record its owner, exact scope, trigger, required acceptance, and existing local-commit authority.
-Use an authorized existing executor or integration owner. In `delegate`, assign Git work; the manager does not commit.
-Do not start a bookkeeping worker. Serialize shared Git-index access. Do not request approval again for checkpoints already within authorization.
-
-A worker completion report does not prove manager acceptance.
-Release a checkpoint only after manager acceptance of its outputs and checks, unless an explicit preauthorized mechanism covers that decision.
-Use a same-slice follow-up for a planned post-acceptance commit where necessary.
-The worker's original scope and permissions must cover the checkpoint. Do not expand its permissions or domain.
-
-Find the actual `plan-agent-work` installation. Load only `Local milestone commits` in its `references/execution.md`.
-Do not load the full planning workflow or make a roadmap for a commit. Without a roadmap, use existing brief or status.
-If unavailable, use a validated existing project checkpoint procedure.
-If no procedure is available, report the checkpoint blocked. Also block it if authority or an eligible owner is missing.
-Continue independent work within authorization.
-Do not invent authority or silently install a skill. Keep the Git procedure in one place.
+For a planned, selected, or interrupted local commit, use [local checkpoint execution](references/checkpoints.md).
+Use an authorized owner and serialize Git index access. In `delegate`, the manager assigns Git work. Respect required project checkpoints and existing authority.
 
 ## Evaluate architecture changes
 

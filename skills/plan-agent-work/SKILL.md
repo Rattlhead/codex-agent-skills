@@ -39,7 +39,7 @@ For a short plan-only request, give the outcome, action or actions, and future c
 
 A persisted roadmap is one canonical package: a compact index and one file per defined step.
 Keep authoritative task status, global constraints, and authorization in the index. Load only necessary step files.
-Use [planning.md](references/planning.md) for layout and selective reading. Use [execution.md](references/execution.md) for safe updates and recovery.
+Use [planning.md](references/planning.md) for layout and selective reading.
 
 For substantial planning or plan review, read [planning.md](references/planning.md). It contains outcome contracts, requirement coverage, dependencies, uncertainty, and templates. It also covers research and non-code work.
 
