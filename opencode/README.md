@@ -1,5 +1,7 @@
 # OpenCode V2 и DeepSeek
 
+Для Codex и GPT используйте [основную ветку](https://github.com/Rattlhead/codex-agent-skills/tree/main).
+
 Пакет для прямого подключения DeepSeek в OpenCode V2. В составе менеджер, исполнители Flash и Pro, проверяющий и агент принятия решений. Проверяющий и агент решений читают материалы и возвращают выводы. Вложенное делегирование отключено в профилях.
 
 | Профиль | Модель и усилие | Назначение |
@@ -23,7 +25,7 @@ Flash — первый выбор. В [сравнении DeepSeek](https://hugg
 
 Схема использует поле `agents` и разрешения OpenCode **V2**. Для установки V1 сначала используйте [инструкцию миграции](https://opencode.ai/docs/migrate-v1/). Проверка профилей и доступности описана в [документации агентов](https://opencode.ai/docs/agents/) и [документации инструмента subagent](https://opencode.ai/docs/tools/).
 
-Варианты `ds-low`, `ds-high` и `ds-max` объявлены в пакете. При пробе проверьте выбранный вариант, вызов дочерней сессии и её отчёт после чтения файла. Для диагностики провайдера и усилий используйте [справку среды](project/.opencode/skills/deepseek-orchestration/references/runtime.md).
+Варианты `ds-low`, `ds-high` и `ds-max` объявлены в пакете. При пробе проверьте выбранный вариант, вызов дочерней сессии и её отчёт после чтения файла. Для сеансов, назначений и разрешений откройте [справку OpenCode](project/.opencode/skills/deepseek-orchestration/references/runtime.md). Для усилий и ошибок API откройте [справку DeepSeek](project/.opencode/skills/deepseek-orchestration/references/deepseek.md).
 
 ## Обновление
 
