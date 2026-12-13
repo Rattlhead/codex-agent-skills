@@ -9,28 +9,16 @@ Use this skill independently for each task or slice. Keep explicit user choices,
 If the requested model is unavailable, record the limitation. Do not silently substitute another model.
 Without authorization, do not change global defaults, account, credentials, or tariff. A recommendation does not change the current chat's model.
 
-## Technical nouns
-
-These subject terms have the same meaning throughout this skill:
-
-- **Model**: an AI configuration with a specific model ID.
-- **Reasoning effort**: the tool parameter that controls the model's reasoning work.
-- **Slice**: a defined part of a task with its own result and acceptance criteria.
-- **Acceptance criteria**: the conditions for acceptance of a result.
-- **Token**: the unit that the applicable service uses to measure model input or output.
-- **Billed output**: output tokens that the service charges, including reasoning tokens where applicable.
-- **Forecast**: an estimate of total cost through acceptance.
-- **Effective rate reference**: saved rates that are current, or rates checked during this assessment.
-- **Subagent**: an agent that receives a slice from another agent. A descendant is a subagent of a subagent.
-- **Tool schema**: the tool's current specification of parameters and permitted values.
-
-Exact model IDs, parameter names, payment units, and API names are technical names.
+A slice has a defined result and acceptance criteria. A forecast estimates total cost through acceptance.
 
 ## Verified prices
 
-Before a cost estimate, read the saved [rate reference](references/rates.md).
-It contains rates, speed multipliers, payment units, sources, and group dates.
-A rate group identifies a model and payment mode. A multiplier group identifies a speed and payment mode.
+Before a cost estimate, identify the billing mode. Read only the applicable reference:
+- [Codex credits and subscription speed multipliers](references/rates.md).
+- [OpenAI API USD](references/api-rates.md). Match the model, endpoint, service tier, and context length.
+- For Enterprise USD in Codex or Work, use the applicable Enterprise rate card and agreement. Do not calculate USD from credits.
+
+A rate group identifies a model and payment mode. For multipliers, match the model group, speed, and payment mode. Apply the conditions for the billing date.
 Without a change trigger, use each necessary group without online lookup.
 Its own check date must be no more than 30 days old.
 If a necessary group is missing, undated, or older than 30 days, get current values from official sources.
@@ -40,36 +28,13 @@ Also get current values for affected groups when a scheduled rate change takes e
 - An official source shows a rate change.
 - The payment mode changes.
 
-Update `references/rates.md` only with values validated against those sources and their actual group check dates.
+Update the applicable rate reference only with validated values and actual group check dates.
 Assign a check date only after validation of every value in that group.
 Split partially validated groups. Keep other values and dates.
 Use one effective rate reference for all comparisons and assignments in this assessment.
 Do not refresh unchanged current groups per subagent without a change trigger.
 If the directory is read-only, save one dated assessment rate record. Report that the saved reference could not be updated.
 Use the environment's documentation rules for official sources.
-For API USD, use the matching group in the rate reference or the [official API rates](https://developers.openai.com/api/docs/pricing). Match the model, endpoint, service tier, and context length.
-For Enterprise USD in Codex or Work, use the applicable Enterprise rate card and agreement. Do not calculate USD from credits.
-
-## Subagent availability
-
-Observation date: **2026-12-02**. Source: the `collaboration.spawn_agent` schema in the observed runtime.
-Before each assignment, use the actual tool schema and account access. This table records permitted overrides, not successful launches.
-
-| Model ID or group | Override in observed runtime | Reasoning effort | Automatic selection |
-| --- | --- | --- | --- |
-| `gpt-6.2-sol`, `gpt-6.2-astra` | Available | low, medium, high, xhigh, max, ultra | Candidates |
-| `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra` | Available | low, medium, high, xhigh, max, ultra | Terra: candidate. Sol and Astra: fallback |
-| `gpt-6-luna` | Available | low, medium, high, xhigh, max | Candidate |
-| `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra` | Available | low, medium, high, xhigh, max, ultra | Explicit request only |
-| `gpt-5.6-luna` | Available | low, medium, high, xhigh, max | Explicit request only |
-| Other model IDs | Not listed | Unverified | Require current tool evidence |
-
-If the actual schema lists permitted model IDs or efforts, keep those limits.
-If it does not list them, find other applicable evidence of support in the actual tool and environment.
-A parameter with type `string` alone does not prove support for a model ID or effort.
-A price table or chat picker does not show tool access or account access.
-User policy does not include older generations in automatic selection. This exclusion does not mean technical unavailability.
-For a subsequent explicit model request, keep the user's choice. Make sure that the requested model is available.
 
 ## Classify the work
 
@@ -95,73 +60,41 @@ Missing facts, access, or verification are blockers or limitations. They do not 
 
 ## Select who does the work
 
-Record one whole-task decision: `execution_mode=primary_only` or `execution_mode=delegate`.
-The primary is the director by default. Start from `delegate`; primary execution needs the confirmed short-whole-goal exception below.
-Reassess after a material change or new independent-review requirement. Use complexity for configuration selection, not agent count.
+Before full research, start from `execution_mode=delegate`. The primary directs work, controls the shared contract, coordinates integration, and accepts results.
+In `delegate`, workers execute and integrate. Do not add a manager layer. Permit nested delegation only for an explicit role and slice assigned by the primary.
 
-First, examine primary capability for every necessary slice against requirements, observed failures, and relevant capability evidence.
-Model names, raw prices, and unknown facts alone cannot prove insufficient capability.
-A known capability gap needs no failed attempt first.
-If any necessary slice exceeds primary capability, select `delegate`. Select and start a sufficient available worker through the applicable delegation workflow.
-This applies to a single coherent slice. A recommendation alone is insufficient; cost cannot justify known insufficient primary execution.
-Keep coordination and acceptance with the primary. Do not add a manager layer.
+Select `execution_mode=primary_only` only after confirming all conditions for the whole goal:
 
-Next, examine expected whole-goal context, even if primary capability is sufficient.
-Select `delegate` for substantive stage sequences, such as investigation, implementation, and integration, or substantial research, artifact, dependency, or verification context.
-Decide before full research. Do not wait for context overload. Describe context burden qualitatively, without invented numerical thresholds.
-A long connected chain is not a short goal. Assign it to one worker where permitted by scope and permissions.
-Also select `delegate` for mandatory separate review or explicit user agent requests. Possible parallelism alone does not make delegation necessary.
+- The primary can perform every necessary slice. Compare requirements with capability evidence and observed failures.
+  A known gap in even one slice requires delegation without a failed attempt. Model names, raw rates, and unknowns alone cannot prove a gap.
+- The goal is short and self-contained. Expected context is bounded.
+  Delegate if research, artifacts, dependencies, or verification require substantial context. Do not invent numerical thresholds.
+- There is no substantive stage sequence. A long connected chain requires delegation. Keep it with one worker where scope and permissions permit.
+  Inspection, a small patch, and a focused check can support one short local correction.
+  Never separate a pending substep from a delegated goal to claim this exception.
+- No mandatory separate review, explicit agent request, or other delegation requirement applies.
 
-Use `primary_only` only after affirmative assessment of all these conditions:
+If uncertain, use minimal bounded discovery or clarification. If still unconfirmed, keep `delegate`.
+Do not start a worker only for classification or model selection. Complexity, possible parallelism, and command counts do not determine staffing.
+Only after confirmation, compare eligible modes through acceptance. Choose optional delegation only with a supported cost advantage.
+Otherwise the primary performs and integrates the eligible short goal. Record cost uncertainty and qualitative evidence.
 
-- The entire goal is short and self-contained.
-- Primary capability is sufficient.
-- Context is bounded.
-- There is no substantive stage sequence or other required delegation.
-
-Supporting inspection, a small patch, and focused verification within one short local correction do not themselves constitute substantive stages.
-Do not extract a pending substep from an already delegated larger goal to claim the exception.
-Do not count commands or assign one worker per action.
-If eligibility is uncertain, use minimal bounded clarification or discovery. Do not start a classification agent.
-Uncertainty grants no primary-execution permission. If the exception remains unconfirmed, keep `delegate`.
-
-Optimize cost only among eligible configurations. After validation of the exception, compare optional delegation with primary execution through acceptance.
-Price alone cannot validate the exception or make primary execution the default. If both modes qualify, select the lower-cost mode.
-For unknown costs, record uncertainty and qualitative evidence. Do not claim a cost advantage without evidence.
-If optional delegation has no supported cost advantage and the whole goal qualifies, select `primary_only`.
-
-Keep explicit user restrictions, permissions, and budgets. If they prevent a required worker configuration or start, record the blocker.
-Stop dependent work. Continue independent work within authorization, selected mode, and role.
-Do not substitute insufficient primary execution, change the global model, or expand authorization.
-The primary keeps responsibility for the shared contract, integration coordination, and final acceptance.
-In `delegate`, workers execute integration. In `primary_only`, the primary performs work and integration.
-
-Before a start, obtain facts necessary for task correctness or mandatory budget compliance.
-Record other unknowns and their decision effects without invented costs.
-Record the mode and basis, primary model and effort, and each delegated slice's worker model and effort.
-Forecast total cost through acceptance. Do not start an agent only for classification or model selection.
-Let workers delegate only when the primary assigns that role and slice.
+In `delegate`, select and start sufficient permitted workers through the applicable workflow. A recommendation alone is insufficient.
+If restrictions prevent a required start or configuration, record the blocker and stop dependent work.
+Continue only independent authorized work within the selected mode and role. Do not substitute primary work, change the global model, or expand authority.
+Reassess after material changes, including new review requirements.
 
 ## Find permitted configurations
 
-Choose the target before you compare configurations:
+Read [OpenAI model selection](references/openai-models.md) for model selection or advice. Keep explicit choices, availability limits, and tool requirements.
 
-- **Primary recommendation**: use the models and settings available for the user's Codex client and account. Size the model for its role. In delegate mode, assess planning, coordination, integration decisions, and final acceptance. Assess worker tasks separately. For a live task, use the actual primary configuration when you assess capability and cost.
-- **Worker assignment**: use the native delegation schema and the tools, access, and context for that slice. Select the model and effort independently of the primary recommendation. Reuse an eligible worker for the same slice when its current configuration is sufficient. Apply the manager's reuse rules.
+- **Primary**: use the user's Codex client and account options for advice. Use the actual live configuration for capability and cost.
+  In `delegate`, assess planning, coordination, integration decisions, and final acceptance separately from production.
+- **Worker**: check the native schema, tools, access, and context for each slice.
+  Apply [Codex subagent capabilities](references/codex-subagents.md) for overrides and inheritance.
+  Select model and effort independently of primary advice. Reuse a sufficient eligible worker only for the same slice under the manager's rules.
 
-Keep explicit model choices, availability limits, and tool requirements. Treat `ultra` reasoning effort and Ultrafast billing as separate settings. If worker speed is unknown, record it as unknown.
-
-| Work profile | Initial candidate |
-| --- | --- |
-| Focused, repeatable work with a direct acceptance check | GPT-6 Luna |
-| Visual interpretation or browser and desktop work with a direct acceptance check | GPT-6.1 Terra |
-| General coding, writing, analysis, or primary coordination | GPT-6.2 Sol |
-| Demanding engineering or analysis where the requirements or evidence justify more capability | GPT-6.2 Astra |
-
-Use the [official model selection guide](https://learn.chatgpt.com/docs/model-selection) and [release evaluations](https://openai.com/index/introducing-gpt-6-2-astra-sol/) as initial evidence of fit. Task results from comparable runs have priority. Do not use benchmark gains as estimates of local savings or speed.
-
-Prefer 6.2 Sol to 6.1 Sol when both fit and no comparable evidence favors 6.1. Prefer 6.2 Astra to GPT-6 Astra under the same conditions. Use a predecessor when the newer model is unavailable, an applicable requirement selects the predecessor, or comparable results show an advantage for this task.
-A lower rate or a higher effort cannot supply missing tools, evidence, or access.
+Keep `ultra` effort separate from Ultrafast billing. Record unknown worker speed as unknown.
 
 Select only an effort available in the applicable tool:
 
@@ -172,53 +105,42 @@ Select only an effort available in the applicable tool:
 - `xhigh`, `max`, or `ultra`: demonstrated benefit only.
 
 For code or tool work, start with at least `low`.
-Delegation alone does not make more effort necessary.
-If override support is unknown, use supported inheritance. Record the limitation.
-Where `fork_turns` exists, a full `"all"` fork inherits settings and cannot use overrides.
-For overrides, use supported `"none"` or numeric forks. Give the worker sufficient context.
-Make sure that the tool has the parameters necessary for a proposed change to a follow-up configuration.
+Delegation alone requires no increase.
 
 ## Calculate the forecast
 
-Use the effective rate reference from `Verified prices`.
+Use `Verified prices`. Record date, unit, account, payment mode, speed, and rates for permitted candidates.
+Separate API USD, Enterprise USD, purchased credits, and included allowance. Split runs by billing mode.
+For unknown inputs, record `unknown` or a supported range and its effect on the decision.
+Do not invent availability, success probabilities, costs, or savings.
 
-Record the date, payment unit, account, payment mode, speed, and rates for permitted candidates.
-Keep API USD, Enterprise USD, purchased credits, and included allowance separate. If a run crosses billing modes, estimate each portion separately.
-If rates, counters, or volumes are unknown, record `unknown` or a range with its basis.
-Do not invent availability, success probabilities, exact costs, or precise savings.
-
-For each participant, make separate estimates of noncached input, cached input, and billed output.
-If the input counter includes cached input, use `T_uncached=total_input−T_cached`.
-If the input counter gives only noncached input, do not subtract cached input again.
-Include the primary agent, every subagent, and every descendant.
-Include context transfers, review, integration, and a reserve for a limited number of retries.
-Record assumptions, incomplete components, and the basis for the reserve. Do not use a universal fixed percentage.
-Where applicable, include billed reasoning in billed output. Do not count it twice.
+Estimate noncached input, cached input, and billed output separately for the primary and all workers, including descendants.
+If input includes cached tokens, use `T_uncached=total_input−T_cached`. Otherwise use the noncached count directly.
+Count billed reasoning once in billed output.
+Include context transfers, review, integration, and a limited retry reserve. Record assumptions, gaps, and the basis for the reserve.
+Do not apply a universal percentage.
 With rates per million, use:
 
 `C_run=(T_uncached*P_input + T_cached*P_cached + T_billed_output*P_output)/1e6`
 
-Use the speed multiplier for the model, billing mode, and date. Apply it only when the base rate does not already include speed.
-Codex credit billing has no separate cache-write charge.
-For API rates with separate cache-write prices, split input into ordinary input, cache reads, and cache writes by retention period. Charge each token once. In the formula, use only ordinary input for `T_uncached` and add `T_write * P_write / 1e6` for each retention period.
-For API long-context pricing, select the rate for each request before you sum run costs. If a forecast can cross the threshold, price both cases. Include applicable billable tool fees.
-Calculate the team forecast from all runs through acceptance. Include incurred task cost when it is within the accounting scope.
-If a count is unknown, keep that uncertainty in the total. Unknown cost is not zero.
-Exclude configurations that cannot meet acceptance, access, budget, or mandatory deadlines.
-Choose the lowest supported total cost through acceptance, subject to the user's stated priorities. Include time for tools, review, and rework in the time estimate. For parallel work, estimate elapsed time on the critical path and add the costs of all participants.
-Use accepted results from comparable tasks to estimate token use, elapsed time, and rework. When cost ranges overlap, prefer the configuration with better evidence of acceptance or lower elapsed time, as the user's priorities require. Without comparable data, use the work profile and report uncertainty.
-When you recommend a model, state model, effort, role, and the decisive reason. Give the forecast basis only when it affects the choice.
-An output-length limit does not limit total spend. A numerical forecast is not an enforced cost limit.
+Apply the model, mode, and date speed multiplier only if the base rate excludes speed.
+Codex credits have no separate cache-write charge. For API USD, apply the API reference's cache and context rules.
+Sum all runs through acceptance and prior in-scope cost. Keep unknown amounts in the total as unknown.
+Add parallel costs. Estimate elapsed time on the critical path, including tools, review, and rework.
+
+Exclude options that cannot meet acceptance, access, budget, or mandatory deadlines.
+Choose the lowest supported total cost subject to user priorities.
+Estimate tokens, time, and rework from comparable accepted results. Without them, use the work profile and report uncertainty.
+For overlapping cost ranges, prefer stronger acceptance evidence or less elapsed time according to user priorities.
+Output limits and numerical forecasts do not enforce cost limits.
 
 ## Use the forecast before each start
 
-Before a new or repeated agent start, examine the remaining work and cost.
-Recheck the model and effort for each affected slice.
-Use the whole-team forecast as a condition for the start decision.
-After acceptance failure or cost beyond the forecast, make this decision again before further starts.
-Compare the remaining forecast with the budget and quality requirements.
-If the forecast has changed, record the cause and the revised basis.
-A forecast overrun alone does not make user approval necessary.
+Record the class, decisive axes, mode and basis, primary and worker models and efforts by role or slice, cost basis, reserve, and acceptance criteria.
+Obtain facts necessary for correctness and mandatory budget compliance before a start.
+Before each new or repeated start, check remaining work, affected models and efforts, and the team forecast against budget and quality requirements.
+Repeat after acceptance failure or forecast overrun before further starts. Record why a forecast changed and its revised basis.
+An overrun alone requires no approval.
 
 For a strict user cap, record the unit, accounting scope, reserve, and remaining budget.
 Before paid starts, make sure that shared accounting and enforcement can keep the work within that cap.
@@ -228,12 +150,7 @@ If you cannot show mandatory cap compliance, stop dependent paid starts until th
 
 ## Accept and reselect
 
-Record the class, its decisive axes, the execution mode, and its reason.
-Record the primary model and effort.
-For delegation, record each worker model and effort.
-Record the cost basis, reserve, and acceptance criteria.
-Use comparable accepted work as evidence. Do not treat it as a universal ranking.
-Do not start a classification agent or make a benchmark for each choice.
+Use comparable accepted results without universal rankings or a benchmark for each choice.
 
 After failure, find the cause: reasoning weakness, unclear contract, tool failure, test-system failure, or missing environment.
 For deeper analysis, increase effort. For insufficient capability, select a model with sufficient capability.
@@ -243,8 +160,8 @@ Do not increase without limit or jump to the most expensive model.
 If a sufficient attempt exceeds an explicit cap, stop dependent paid starts. Ask only for the necessary cap change.
 Usually, change one parameter at a time. Do not select candidates again if evidence already shows insufficient capability.
 Keep the least expensive configuration with an accepted result.
-After a material change to the assessment, use this skill again.
 
+For advice, give model, effort, role, and decisive reason. Give the forecast basis only if it affects the choice.
 Do not give model recommendations or questions before every task.
 After an explanation, put recommendations for subsequent work at the end.
 For a roadmap, include a model and effort for the whole roadmap and each step.
