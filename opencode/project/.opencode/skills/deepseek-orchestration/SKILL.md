@@ -1,11 +1,11 @@
 ---
 name: deepseek-orchestration
-description: Координируй работу в OpenCode V2 с DeepSeek. Выбирай исполнителя по сложности и стоимости, проверяй результаты и продолжай по сохранённому состоянию.
+description: Координируй работу DeepSeek в OpenCode V2. Выбирай исполнителя по сложности и стоимости. Проверяй результаты.
 ---
 
 # OpenCode V2 orchestration
 
-Identify the goal, permitted actions, acceptance evidence, and available agent profiles. Use the actual parent session model and available tools. For a short self-contained goal within primary capability, work directly. For substantial work, split by result, dependencies, and ownership. Keep one current plan with step status, inputs, checks, and the next ready action. PLAN ONLY permits planning within the requested scope.
+Check the goal, authority, acceptance criteria, active model, tools and profiles. For PLAN ONLY, limit work to the requested plan. Work directly on short, self-contained goals within your capability. For substantial work, assign one owner per result. Keep dependent steps together. Track inputs, status, checks and next action in one plan. Keep one shared contract with requirements, invariants and edge cases.
 
 | Need | Agent |
 | --- | --- |
@@ -16,10 +16,14 @@ Identify the goal, permitted actions, acceptance evidence, and available agent p
 | Independent review of supplied local artifacts | `deepseek-reviewer` |
 | Nontrivial choice inside existing authority | `deepseek-decision` |
 
-Start with Flash when it meets the requirements. Use Flash for image inputs. Before a retry, find the cause. Choose more reasoning for a reasoning gap and Pro only with a specific basis. Missing facts, tools or access need a permitted check or an explicit blocker. Compare time and cost through acceptance, including the parent, children, checks and rework. Use [rates](references/rates.md) only for direct API estimates. Read [OpenCode runtime guidance](references/runtime.md) for session, permission, or configuration questions. Read [Direct DeepSeek](references/deepseek.md) for effort mapping, model comparison, or provider errors.
+Prefer Flash when sufficient. Use Flash for images. Diagnose failures before retry. Increase effort only for a reasoning gap. For missing facts, tools or access, make a permitted check or report the blocker. Include parent, children, checks and rework in cost and time through acceptance.
 
-Start the configured agent with OpenCode's `subagent` tool. Give the goal, slice ID, inputs, file boundaries, permissions, acceptance check and deliverable. Expect a fresh context. Keep the returned session ID for the same slice, owner and scope. If the required model or variant changes, start the target profile with a short handoff. Accept idle reports against the criteria. Continue independent work while a child runs. Child permissions are separate from the parent's permissions. Do not delegate to bypass approvals.
+Consult only the relevant reference for [direct API estimates](references/rates.md), [sessions, permissions or configuration](references/runtime.md) or [effort, model comparisons or provider errors](references/deepseek.md).
 
-Use the smallest relevant evidence to accept the result. An approval from a reviewer or a decision child cannot replace human consent. Before asking the user, find the actual requirement for consent and compare it with current authority. Read-only evidence can resolve uncertainty without executing a disputed action.
+Start the selected profile with `subagent`. Assume a fresh context. State the slice ID, goal, allowed paths and actions, critical constraints, acceptance checks and deliverable. For other inputs, give accessible paths and sections or short excerpts. Omit full history. Child permissions are separate. Never delegate to bypass approval.
 
-For significant changes in an authorized Git repository, verify the baseline content before the change. Commit accepted baseline changes if they are missing from that revision. After acceptance, make the scoped result commit. In delegated work, assign both operations to the authorized Git owner when needed. In direct work, the primary owns both. Preserve other work and wait for the checked SHA before dependent work. On resume, inspect actual state before repeating an operation.
+Continue independent work while children run. Reuse the returned session ID only for the same owner, role, slice, scope and authority. Send only changes and missing context. For a new model or variant, start the target profile with a short handoff. On resume, check session and artifact state before repeating work.
+
+Resolve reported conflicts with the contract before acceptance review. Check idle reports against the criteria. Run required checks. Reuse other evidence unless changes, failures or gaps require a new check. Keep handoffs brief and in English. Use the user's language for deliverables unless specified otherwise. Child advice cannot grant consent. Check the approval rule and current authority before asking. Resolve uncertainty with permitted reads.
+
+For significant changes with Git authority, assign one authorized Git owner (the primary for direct work). Verify baseline content before edits. Commit only missing, accepted baseline changes. After acceptance, commit only the assigned result. Preserve unrelated work, including staged changes. Verify each required SHA before dependent work.

@@ -19,7 +19,7 @@
       "description": "Координирует работу, назначает исполнителей и принимает результат.",
       "mode": "primary",
       "model": "deepseek/deepseek-flash#ds-high",
-      "system": "Use the deepseek-orchestration skill for substantial work or delegation. Keep the primary responsible for acceptance. Write to the user in Russian and give concise assignments in English.",
+      "system": "Use the deepseek-orchestration skill for substantial work or delegation. Own acceptance. Reply in Russian unless requested otherwise. Assign work in concise English.",
       "permissions": [
         {
           "action": "subagent",
@@ -62,7 +62,7 @@
       "description": "Выполняет ограниченную задачу с прямой проверкой результата.",
       "mode": "subagent",
       "model": "deepseek/deepseek-flash#ds-high",
-      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "system": "Keep assigned paths and criteria. Use Git only with explicit local authority in the assignment. Report changed paths, check results and blockers briefly in English.",
       "permissions": [
         {
           "action": "subagent",
@@ -75,7 +75,7 @@
       "description": "Выполняет задачу, когда требования или сопоставимые результаты обосновывают выбор Pro.",
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-pro#ds-high",
-      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "system": "Keep assigned paths and criteria. Use Git only with explicit local authority in the assignment. Report changed paths, check results and blockers briefly in English.",
       "permissions": [
         {
           "action": "subagent",
@@ -88,7 +88,7 @@
       "description": "Независимо проверяет результат и возвращает доказательства.",
       "mode": "subagent",
       "model": "deepseek/deepseek-flash#ds-high",
-      "system": "Review only the assigned artifacts and criteria. Return findings, evidence, and limits in English. Do not execute commands or change files.",
+      "system": "Review only assigned artifacts and criteria. Report findings, evidence and limits briefly in English. Never run commands or edit files.",
       "permissions": [
         {
           "action": "*",
@@ -121,7 +121,7 @@
       "description": "Разбирает нетривиальный выбор в пределах действующих полномочий.",
       "mode": "subagent",
       "model": "deepseek/deepseek-flash#ds-high",
-      "system": "Compare permitted options from the supplied requirements and evidence. Return the choice, evidence, risks, and next check in English. Identify the source of any mandatory approval. Never grant approval or execute the proposed action.",
+      "system": "Compare permitted options against supplied requirements and evidence. Report the choice, basis, risks, next check and approval source briefly in English. Never approve or execute the action.",
       "permissions": [
         {
           "action": "*",
@@ -154,7 +154,7 @@
       "description": "Выполняет механическую задачу с точным критерием приёмки.",
       "mode": "subagent",
       "model": "deepseek/deepseek-flash#ds-low",
-      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "system": "Keep assigned paths and criteria. Use Git only with explicit local authority in the assignment. Report changed paths, check results and blockers briefly in English.",
       "permissions": [
         {
           "action": "subagent",
@@ -167,7 +167,7 @@
       "description": "Анализирует сложный участок, если для Flash обоснован повышенный уровень усилия.",
       "mode": "subagent",
       "model": "deepseek/deepseek-flash#ds-max",
-      "system": "Execute the assigned slice. Keep its file boundaries and acceptance criteria. Report changed paths, checks, and blockers. Use Git only when the assignment grants local Git authority. Write the handoff in English.",
+      "system": "Keep assigned paths and criteria. Use Git only with explicit local authority in the assignment. Report changed paths, check results and blockers briefly in English.",
       "permissions": [
         {
           "action": "subagent",
