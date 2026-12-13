@@ -133,6 +133,8 @@ Assign work after router selection within the selected mode. Start with one work
 Honor explicit sequential-worker requests unless tools, permissions, or budgets prevent them.
 Use useful parallel work within concurrency and total-budget limits, including descendants.
 
+For a complex change, use the existing contract, step, or brief. Make sure it gives the agreed design, invariants, and relevant edge cases. Refer to the applicable section in the assignment and state the acceptance criteria.
+
 Give each worker a short, independent assignment with these items:
 
 - Stable slice ID in the existing brief or plan; keep it throughout the slice.
@@ -221,6 +223,7 @@ For each delegated result, get these items:
 - Available counters, with `unknown` or `lower-bound` where applicable.
 
 Compare actual handoff evidence with acceptance criteria, including relevant diffs or artifact excerpts. A worker statement alone is insufficient.
+If a handoff reports a limitation that conflicts with the agreed contract, resolve it before independent acceptance review.
 Assign missing evidence to its owner when reuse remains valid.
 For manager gap checks permitted above, identify the bounded scope and ownership before execution.
 Accept evidence only for the stable, identified revision under review.

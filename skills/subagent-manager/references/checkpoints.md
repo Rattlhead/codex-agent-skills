@@ -9,6 +9,10 @@ Release a checkpoint only after manager acceptance of its outputs and checks, un
 Use a same-slice follow-up for a planned post-acceptance commit where necessary.
 The worker's original scope and permissions must cover the checkpoint. Do not expand its permissions or domain.
 
+For an authorized commit assignment in a shared checkout, adapt this wording:
+
+> If changes from another owner overlap the assigned paths or prevent a scoped commit, stop the affected work and report it. Keep unrelated changes. Before the commit, examine its scope. After the commit, examine the status of the assigned paths.
+
 Find the actual `plan-agent-work` installation. Load only `Local milestone commits` in its `references/execution.md`.
 Do not load the full planning workflow or make a roadmap for a commit. Without a roadmap, use existing brief or status.
 If unavailable, use a validated existing project checkpoint procedure.
