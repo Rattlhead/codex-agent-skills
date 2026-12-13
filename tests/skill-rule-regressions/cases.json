@@ -52,6 +52,11 @@
       "expected": "use_dated_assessment_record_and_report"
     },
     {
+      "id": "R11",
+      "scenario": "The task uses Fast with included allowance. The required model rates are current. Its model group's Fast multiplier for this payment mode was checked 31 days ago. Only another model group's Fast multiplier for this mode was checked today. No other change applies. What requires a lookup?",
+      "expected": "check_multiplier_only"
+    },
+    {
       "id": "M01",
       "scenario": "The original slice includes correction and verification. Contract, criteria, role, project, checkout, permissions and ownership remain unchanged. The same source artifact and fixture, with the same identity and purpose, now have new revisions within the original scope. May the original worker recheck its affected result?",
       "expected": "reuse_with_current_revisions"

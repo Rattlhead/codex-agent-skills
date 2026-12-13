@@ -1,192 +1,194 @@
 {
-  "method": "independent static trace; expected decisions withheld",
+  "method": "Static instruction trace. Reassessed the rate cases under the revised router and reused the unchanged manager and audit cases. Verified all six file hashes. No live execution.",
   "cases": [
     {
       "id": "R01",
       "decision": "use_saved",
-      "reason": "Both required groups are exactly 30 days old. The inclusive freshness boundary permits saved values when no change trigger applies.",
+      "reason": "Both groups are exactly 30 days old. The limit includes day 30.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:35",
-        "skills/task-model-router/SKILL.md:36"
+        "skills/task-model-router/SKILL.md:22",
+        "skills/task-model-router/SKILL.md:23"
       ]
     },
     {
       "id": "R02",
       "decision": "check_credit_rates",
-      "reason": "The required purchased-credit groups are 40 days old. Checking API USD groups does not update dates for the unchecked credit groups.",
+      "reason": "The credit rates are 40 days old. The API check changed only the USD dates. Verify the required credit rates.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:34",
-        "skills/task-model-router/SKILL.md:36",
-        "skills/task-model-router/SKILL.md:43",
-        "skills/task-model-router/references/rates.md:5"
+        "skills/task-model-router/SKILL.md:21",
+        "skills/task-model-router/SKILL.md:24",
+        "skills/task-model-router/references/rates.md:7"
       ]
     },
     {
       "id": "R03",
       "decision": "check_multiplier_only",
-      "reason": "The required model groups are current at 21 days. The Fast purchased-credit multiplier is a separate required group and is stale at 40 days.",
+      "reason": "The model rates are 21 days old. Refresh only the required model group’s 40-day-old Fast multiplier for purchased credits.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:34",
-        "skills/task-model-router/SKILL.md:35",
-        "skills/task-model-router/SKILL.md:36",
-        "skills/task-model-router/references/rates.md:16"
+        "skills/task-model-router/SKILL.md:21",
+        "skills/task-model-router/SKILL.md:24",
+        "skills/task-model-router/references/rates.md:21"
       ]
     },
     {
       "id": "R04",
       "decision": "use_saved",
-      "reason": "The model and multiplier groups required for purchased credits are current. Older included-allowance groups are not required by this assessment.",
+      "reason": "The required groups are 21 days old. The older allowance data belongs to a different payment mode.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:35",
-        "skills/task-model-router/SKILL.md:36",
-        "skills/task-model-router/SKILL.md:157"
+        "skills/task-model-router/SKILL.md:21",
+        "skills/task-model-router/SKILL.md:22",
+        "skills/task-model-router/SKILL.md:23"
       ]
     },
     {
       "id": "R05",
       "decision": "check_undated_group",
-      "reason": "A required group without its own check date requires verification. Dates from other groups cannot establish its freshness.",
+      "reason": "Verify the undated group against official sources. Other dates cannot establish its age.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:35",
-        "skills/task-model-router/SKILL.md:36",
-        "skills/task-model-router/references/rates.md:5"
+        "skills/task-model-router/SKILL.md:23",
+        "skills/task-model-router/SKILL.md:24"
       ]
     },
     {
       "id": "R06",
       "decision": "split_or_complete_check",
-      "reason": "A group can receive today's date only after all of its values are checked. An input-only check requires a split, or verification of the remaining values before dating the original group.",
+      "reason": "Split out the verified input rate and retain the other dates, or validate all three values before dating the whole group.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:42",
-        "skills/task-model-router/SKILL.md:43"
+        "skills/task-model-router/SKILL.md:32",
+        "skills/task-model-router/SKILL.md:33",
+        "skills/task-model-router/references/rates.md:9"
       ]
     },
     {
       "id": "R07",
       "decision": "reuse_effective_record",
-      "reason": "The same assessment uses one effective reference. A second assignment with unchanged current groups and no change trigger does not require another lookup.",
+      "reason": "The same current record covers both assignments. The second assignment alone requires no price lookup.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:44",
-        "skills/task-model-router/SKILL.md:45"
+        "skills/task-model-router/SKILL.md:34",
+        "skills/task-model-router/SKILL.md:35"
       ]
     },
     {
       "id": "R08",
       "decision": "check_expired_required_groups",
-      "reason": "Freshness applies throughout the assessment. Once required groups become 31 days old, the next forecast or assignment must use checked values.",
+      "reason": "At the next start the required groups exceed the 30-day limit. Refresh them before using the forecast again.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:35",
-        "skills/task-model-router/SKILL.md:36",
-        "skills/task-model-router/SKILL.md:45"
+        "skills/task-model-router/SKILL.md:23",
+        "skills/task-model-router/SKILL.md:24",
+        "skills/task-model-router/SKILL.md:141"
       ]
     },
     {
       "id": "R09",
       "decision": "check_affected_required_group",
-      "reason": "The user's reported output-rate change triggers verification of the affected required model/payment-mode group even though it was checked yesterday. Unaffected groups remain reusable.",
+      "reason": "The user report triggers an official check of the affected model and payment mode even though the previous check was yesterday.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:37",
-        "skills/task-model-router/SKILL.md:40",
-        "skills/task-model-router/SKILL.md:42",
-        "skills/task-model-router/SKILL.md:43"
+        "skills/task-model-router/SKILL.md:21",
+        "skills/task-model-router/SKILL.md:25",
+        "skills/task-model-router/SKILL.md:27"
       ]
     },
     {
       "id": "R10",
       "decision": "use_dated_assessment_record_and_report",
-      "reason": "Save the verified group in one dated assessment record, retain current unaffected groups in the effective reference, and report that the installed reference could not be updated.",
+      "reason": "Save one dated assessment record with the verified update and the other current groups. Use it for the forecast and report the read-only restriction.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:43",
-        "skills/task-model-router/SKILL.md:44",
-        "skills/task-model-router/SKILL.md:46",
-        "skills/task-model-router/SKILL.md:47"
+        "skills/task-model-router/SKILL.md:31",
+        "skills/task-model-router/SKILL.md:34",
+        "skills/task-model-router/SKILL.md:36"
+      ]
+    },
+    {
+      "id": "R11",
+      "decision": "check_multiplier_only",
+      "reason": "Check only the required model group’s Fast multiplier for included allowance. Its 31-day-old check expired. Today’s check covers a different model group.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:21",
+        "skills/task-model-router/SKILL.md:24",
+        "skills/task-model-router/references/rates.md:21"
       ]
     },
     {
       "id": "M01",
       "decision": "reuse_with_current_revisions",
-      "reason": "The original worker can correct and verify this slice because its contract, context, permissions, ownership, and artifact identities remain stable. Give it the current revisions and relevant changes before continuation.",
+      "reason": "The same artifacts and fixtures have new revisions within the agreed scope. Give the worker those revisions and relevant changes before the recheck.",
       "evidence": [
-        "skills/subagent-manager/SKILL.md:97",
-        "skills/subagent-manager/SKILL.md:102",
-        "skills/subagent-manager/SKILL.md:104",
-        "skills/subagent-manager/SKILL.md:105",
-        "skills/subagent-manager/SKILL.md:109"
+        "skills/subagent-manager/references/worker-continuation.md:10",
+        "skills/subagent-manager/references/worker-continuation.md:11",
+        "skills/subagent-manager/references/worker-continuation.md:17"
       ]
     },
     {
       "id": "M02",
       "decision": "new_worker",
-      "reason": "Server recovery changes the translation worker's domain, outcome, and permissions. The same repository and idle state do not authorize reuse for that assignment.",
+      "reason": "Server recovery exceeds the translation contract and permissions. An idle worker retains its original scope. Route the new assignment separately.",
       "evidence": [
-        "skills/subagent-manager/SKILL.md:100",
-        "skills/subagent-manager/SKILL.md:101",
-        "skills/subagent-manager/SKILL.md:107",
-        "skills/subagent-manager/SKILL.md:108",
-        "skills/subagent-manager/SKILL.md:117"
+        "skills/subagent-manager/references/worker-continuation.md:13",
+        "skills/subagent-manager/references/worker-continuation.md:14",
+        "skills/subagent-manager/references/worker-continuation.md:20"
       ]
     },
     {
       "id": "M03",
       "decision": "new_worker",
-      "reason": "Independent review of a worker's result requires a new worker. Sharing the same file and checkout does not make the original worker independent.",
+      "reason": "Independent review requires another worker even in the same file and checkout.",
       "evidence": [
-        "skills/subagent-manager/SKILL.md:113",
-        "skills/subagent-manager/SKILL.md:114"
+        "skills/subagent-manager/references/worker-continuation.md:18",
+        "skills/subagent-manager/SKILL.md:184"
       ]
     },
     {
       "id": "M04",
       "decision": "new_worker_same_slice",
-      "reason": "When a necessary configuration change is unsupported by follow-up tools, route a new worker with a short verified handoff and retain the original slice.",
+      "reason": "Route a new worker with the required configuration and a short validated handoff. Keep the original slice.",
       "evidence": [
-        "skills/subagent-manager/SKILL.md:119",
-        "skills/subagent-manager/SKILL.md:120",
-        "skills/subagent-manager/SKILL.md:121",
-        "skills/task-model-router/SKILL.md:150"
+        "skills/subagent-manager/references/worker-continuation.md:22",
+        "skills/subagent-manager/references/worker-continuation.md:23"
       ]
     },
     {
       "id": "A01",
       "decision": "keep_scoped_guidance",
-      "reason": "A general diff check and document-specific checks of headings and cross-references have different required actions and conditions. They are not necessarily duplicates; necessary scoped guidance is retained.",
+      "reason": "The document profile adds specific checks for headings and cross-references. The general diff rule does not cover those details.",
       "evidence": [
-        "skills/agent-instructions-audit/references/checks.md:8",
-        "skills/agent-instructions-audit/SKILL.md:43"
+        "skills/agent-instructions-audit/SKILL.md:48",
+        "skills/agent-instructions-audit/references/checks.md:8"
       ]
     },
     {
       "id": "A02",
       "decision": "apply_valid_override",
-      "reason": "Actual precedence is resolved before reporting conflict. The stated valid applicable higher-priority exception permits accepted evidence to be reused for unchanged exports.",
+      "reason": "The applicable higher-priority exception permits reuse for unchanged exports. Precedence resolves the apparent conflict.",
       "evidence": [
-        "skills/agent-instructions-audit/references/checks.md:10",
-        "skills/agent-instructions-audit/references/checks.md:18"
+        "skills/agent-instructions-audit/references/checks.md:10"
       ]
     },
     {
       "id": "A03",
       "decision": "unverified",
-      "reason": "HTTP 403 without access to the target content does not confirm a missing page or wrong destination. Record the access limitation and leave the link unverified.",
+      "reason": "Record HTTP 403 as an access limitation. The response alone cannot establish that the target is missing or incorrect.",
       "evidence": [
-        "skills/agent-instructions-audit/references/checks.md:14",
-        "skills/agent-instructions-audit/SKILL.md:48"
+        "skills/agent-instructions-audit/SKILL.md:55",
+        "skills/agent-instructions-audit/references/checks.md:14"
       ]
     },
     {
       "id": "A04",
       "decision": "allow_affected_recheck",
-      "reason": "A meaningful input change can invalidate prior acceptance evidence. Repeating the affected check is explicitly retained and is not necessarily wasteful duplication.",
+      "reason": "The changed input affects the prior result. Repeat the affected check and keep unaffected evidence.",
       "evidence": [
-        "skills/agent-instructions-audit/references/checks.md:18"
+        "skills/agent-instructions-audit/references/checks.md:18",
+        "skills/agent-instructions-audit/SKILL.md:112"
       ]
     }
   ],
   "findings": [],
   "reviewed_files": {
-    "skills/task-model-router/SKILL.md": "36c2c38787345dfc41c05cdc5635c7273ddc275ff7b00b198bd5c240eac4a365",
-    "skills/task-model-router/references/rates.md": "9f3bb413562067e2823293eeaae8e6e5f6888139e717352b2d28c52cd0e10728",
-    "skills/subagent-manager/SKILL.md": "59fcedce75071e1f3bbd5d50fcca0a6479ee2272666c23898713cf933706a345",
-    "skills/agent-instructions-audit/references/checks.md": "66ea185bc90e4a8819917dfca933495fe356725b0f397425043e262633b8c06c"
+    "skills/task-model-router/SKILL.md": "1966d648feadab2701774da03921b83c650f30749423ab149e96c6638f4f6e7a",
+    "skills/task-model-router/references/rates.md": "1f9bdc22c024ea2ba1854dd57ed9a97ebeeae9210b5c7fadc1845557bb773eb5",
+    "skills/subagent-manager/SKILL.md": "85862cfa589fe522f8b4e4786dac5fa54e6571064558e1165bc6103d4deb86e4",
+    "skills/subagent-manager/references/worker-continuation.md": "5002a911f3df9a64307325e342c139847e306c558d808c10822448b9eff0f46f",
+    "skills/agent-instructions-audit/SKILL.md": "f64b26337c973efa7146cb23d0907e3ccffc63062d0ae90ef932a44fc3be16ba",
+    "skills/agent-instructions-audit/references/checks.md": "4deb7c65afd884a2268e062ea07d8de8d2aef7f1b0d0ca431c34900ac2b64618"
   }
 }

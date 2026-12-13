@@ -17,6 +17,8 @@ def main():
         "skills/task-model-router/SKILL.md",
         "skills/task-model-router/references/rates.md",
         "skills/subagent-manager/SKILL.md",
+        "skills/subagent-manager/references/worker-continuation.md",
+        "skills/agent-instructions-audit/SKILL.md",
         "skills/agent-instructions-audit/references/checks.md",
     }
     reviewed = result.get("reviewed_files", {})
