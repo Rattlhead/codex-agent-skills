@@ -1,19 +1,20 @@
 {
-  "method": "Static instruction trace. Reassessed the rate cases under the revised router and reused the unchanged manager and audit cases. Verified all six file hashes. No live execution.",
+  "method": "Independent static traces with expected decisions withheld. Rate and capability scenarios reassessed 2026-12-14. Worker-continuation and instruction-audit traces retained for unchanged sources.",
   "cases": [
     {
       "id": "R01",
       "decision": "use_saved",
-      "reason": "Both groups are exactly 30 days old. The limit includes day 30.",
+      "reason": "Both required groups are exactly 30 days old and no change trigger applies.",
       "evidence": [
         "skills/task-model-router/SKILL.md:22",
-        "skills/task-model-router/SKILL.md:23"
+        "skills/task-model-router/SKILL.md:23",
+        "skills/task-model-router/SKILL.md:24"
       ]
     },
     {
       "id": "R02",
       "decision": "check_credit_rates",
-      "reason": "The credit rates are 40 days old. The API check changed only the USD dates. Verify the required credit rates.",
+      "reason": "The API check dates apply to API USD only. The required purchased-credit group is over 30 days old.",
       "evidence": [
         "skills/task-model-router/SKILL.md:21",
         "skills/task-model-router/SKILL.md:24",
@@ -23,27 +24,28 @@
     {
       "id": "R03",
       "decision": "check_multiplier_only",
-      "reason": "The model rates are 21 days old. Refresh only the required model group’s 40-day-old Fast multiplier for purchased credits.",
+      "reason": "Only the required purchased-credit Fast multiplier is older than 30 days.",
       "evidence": [
         "skills/task-model-router/SKILL.md:21",
         "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/references/rates.md:21"
+        "skills/task-model-router/references/rates.md:22"
       ]
     },
     {
       "id": "R04",
       "decision": "use_saved",
-      "reason": "The required groups are 21 days old. The older allowance data belongs to a different payment mode.",
+      "reason": "Only the current purchased-credit groups apply to this forecast. Included-allowance groups are outside its payment mode.",
       "evidence": [
         "skills/task-model-router/SKILL.md:21",
-        "skills/task-model-router/SKILL.md:22",
-        "skills/task-model-router/SKILL.md:23"
+        "skills/task-model-router/SKILL.md:24",
+        "skills/task-model-router/SKILL.md:114",
+        "skills/task-model-router/references/rates.md:22"
       ]
     },
     {
       "id": "R05",
       "decision": "check_undated_group",
-      "reason": "Verify the undated group against official sources. Other dates cannot establish its age.",
+      "reason": "A necessary undated group requires verification regardless of other groups’ dates.",
       "evidence": [
         "skills/task-model-router/SKILL.md:23",
         "skills/task-model-router/SKILL.md:24"
@@ -52,17 +54,17 @@
     {
       "id": "R06",
       "decision": "split_or_complete_check",
-      "reason": "Split out the verified input rate and retain the other dates, or validate all three values before dating the whole group.",
+      "reason": "A group receives a check date after all values are verified. Put the verified input rate in its own group if the check remains partial.",
       "evidence": [
+        "skills/task-model-router/SKILL.md:31",
         "skills/task-model-router/SKILL.md:32",
-        "skills/task-model-router/SKILL.md:33",
-        "skills/task-model-router/references/rates.md:9"
+        "skills/task-model-router/SKILL.md:33"
       ]
     },
     {
       "id": "R07",
       "decision": "reuse_effective_record",
-      "reason": "The same current record covers both assignments. The second assignment alone requires no price lookup.",
+      "reason": "The second assignment uses the same current groups and has no new trigger.",
       "evidence": [
         "skills/task-model-router/SKILL.md:34",
         "skills/task-model-router/SKILL.md:35"
@@ -71,29 +73,28 @@
     {
       "id": "R08",
       "decision": "check_expired_required_groups",
-      "reason": "At the next start the required groups exceed the 30-day limit. Refresh them before using the forecast again.",
+      "reason": "Age 31 exceeds the maximum before the next start. Recheck the expired required groups.",
       "evidence": [
         "skills/task-model-router/SKILL.md:23",
         "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/SKILL.md:141"
+        "skills/task-model-router/SKILL.md:142"
       ]
     },
     {
       "id": "R09",
       "decision": "check_affected_required_group",
-      "reason": "The user report triggers an official check of the affected model and payment mode even though the previous check was yesterday.",
+      "reason": "The report of a changed rate triggers an official check of the affected required group despite its recent date.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:21",
         "skills/task-model-router/SKILL.md:25",
-        "skills/task-model-router/SKILL.md:27"
+        "skills/task-model-router/SKILL.md:27",
+        "skills/task-model-router/SKILL.md:32"
       ]
     },
     {
       "id": "R10",
       "decision": "use_dated_assessment_record_and_report",
-      "reason": "Save one dated assessment record with the verified update and the other current groups. Use it for the forecast and report the read-only restriction.",
+      "reason": "Save the verified values with the other current groups in one dated assessment record and report that the installed reference could not be updated.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:31",
         "skills/task-model-router/SKILL.md:34",
         "skills/task-model-router/SKILL.md:36"
       ]
@@ -101,11 +102,11 @@
     {
       "id": "R11",
       "decision": "check_multiplier_only",
-      "reason": "Check only the required model group’s Fast multiplier for included allowance. Its 31-day-old check expired. Today’s check covers a different model group.",
+      "reason": "The specific model group and payment mode determine the multiplier. Recheck the stale included-allowance Fast group.",
       "evidence": [
         "skills/task-model-router/SKILL.md:21",
         "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/references/rates.md:21"
+        "skills/task-model-router/references/rates.md:22"
       ]
     },
     {
@@ -180,15 +181,87 @@
         "skills/agent-instructions-audit/references/checks.md:18",
         "skills/agent-instructions-audit/SKILL.md:112"
       ]
+    },
+    {
+      "id": "F01",
+      "decision": "astra63_video_worker",
+      "reason": "Direct video-audio inspection is mandatory and this is the only worker with the required media access and tool.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:69",
+        "skills/task-model-router/references/openai-models.md:15",
+        "skills/task-model-router/references/codex-subagents.md:29"
+      ]
+    },
+    {
+      "id": "F02",
+      "decision": "terra",
+      "reason": "Terra's comparable accepted image-matching runs establish quality at a lower cost through acceptance.",
+      "evidence": [
+        "skills/task-model-router/references/openai-models.md:8",
+        "skills/task-model-router/SKILL.md:133",
+        "skills/task-model-router/SKILL.md:134"
+      ]
+    },
+    {
+      "id": "F03",
+      "decision": "astra63",
+      "reason": "The evidence justifies escalation from Sol. Both Astra candidates qualify and no constraint or evidence favors 6.2.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:157",
+        "skills/task-model-router/SKILL.md:158",
+        "skills/task-model-router/references/openai-models.md:17"
+      ]
+    },
+    {
+      "id": "F04",
+      "decision": "astra62_ultrafast",
+      "reason": "The deadline requires Ultrafast, available only on eligible 6.2 Astra in this account.",
+      "evidence": [
+        "skills/task-model-router/references/openai-models.md:10",
+        "skills/task-model-router/references/openai-models.md:11",
+        "skills/task-model-router/SKILL.md:132"
+      ]
+    },
+    {
+      "id": "F05",
+      "decision": "fixed_effort",
+      "reason": "Fixed high is sufficient. The listing for persistent does not establish that the mode will respect the delegation restriction.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:98",
+        "skills/task-model-router/references/codex-subagents.md:29"
+      ]
+    },
+    {
+      "id": "F06",
+      "decision": "usd_4_92",
+      "reason": "300,000 input exceeds the threshold, so apply $16 per million to all input and $60 per million to all billed output. Input costs $4.80 and output costs $0.12.",
+      "evidence": [
+        "skills/task-model-router/references/api-rates.md:10",
+        "skills/task-model-router/references/api-rates.md:16",
+        "skills/task-model-router/references/api-rates.md:32",
+        "skills/task-model-router/SKILL.md:125"
+      ]
+    },
+    {
+      "id": "F07",
+      "decision": "luna",
+      "reason": "The bounded extraction and direct check fit Luna, with comparable accepted runs and no higher capability requirement.",
+      "evidence": [
+        "skills/task-model-router/references/openai-models.md:7",
+        "skills/task-model-router/SKILL.md:154"
+      ]
     }
   ],
   "findings": [],
   "reviewed_files": {
-    "skills/task-model-router/SKILL.md": "1966d648feadab2701774da03921b83c650f30749423ab149e96c6638f4f6e7a",
-    "skills/task-model-router/references/rates.md": "1f9bdc22c024ea2ba1854dd57ed9a97ebeeae9210b5c7fadc1845557bb773eb5",
+    "skills/task-model-router/SKILL.md": "04d76a30b476e01546bd7fe24e1bef21517f612b0bf9e082dc934b607dc08713",
+    "skills/task-model-router/references/rates.md": "12eca616239c89656ea99cf70479cddc8510f038ddc922052be57bd507657db7",
     "skills/subagent-manager/SKILL.md": "85862cfa589fe522f8b4e4786dac5fa54e6571064558e1165bc6103d4deb86e4",
     "skills/subagent-manager/references/worker-continuation.md": "5002a911f3df9a64307325e342c139847e306c558d808c10822448b9eff0f46f",
     "skills/agent-instructions-audit/SKILL.md": "f64b26337c973efa7146cb23d0907e3ccffc63062d0ae90ef932a44fc3be16ba",
-    "skills/agent-instructions-audit/references/checks.md": "4deb7c65afd884a2268e062ea07d8de8d2aef7f1b0d0ca431c34900ac2b64618"
+    "skills/agent-instructions-audit/references/checks.md": "4deb7c65afd884a2268e062ea07d8de8d2aef7f1b0d0ca431c34900ac2b64618",
+    "skills/task-model-router/references/api-rates.md": "0a374995b6917baa8d77b2b8867005574b35545d03ae5591eb760582473e23c8",
+    "skills/task-model-router/references/openai-models.md": "628b650f231e370131cdc8d0cdae86390a23aecc46c90d4624baf8254f9b3a66",
+    "skills/task-model-router/references/codex-subagents.md": "068b3f15b9cf622427faecf9e827c7a89dfba352b42dc030d06f525ef0dc509e"
   }
 }
