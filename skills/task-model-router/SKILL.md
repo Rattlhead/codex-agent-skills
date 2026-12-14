@@ -86,7 +86,8 @@ Reassess after material changes, including new review requirements.
 
 ## Find permitted configurations
 
-Read [OpenAI model selection](references/openai-models.md) for model selection or advice. Keep explicit choices, availability limits, and tool requirements.
+Read [OpenAI model selection](references/openai-models.md) for model selection or advice.
+Before comparing prices, identify required inputs, output, tools, context, reasoning, and acceptance criteria. Exclude configurations that cannot meet a requirement in the target runtime. Use model strengths and comparable results to choose candidates and effort for each role.
 
 - **Primary**: use the user's Codex client and account options for advice. Use the actual live configuration for capability and cost.
   In `delegate`, assess planning, coordination, integration decisions, and final acceptance separately from production.
@@ -94,7 +95,7 @@ Read [OpenAI model selection](references/openai-models.md) for model selection o
   Apply [Codex subagent capabilities](references/codex-subagents.md) for overrides and inheritance.
   Select model and effort independently of primary advice. Reuse a sufficient eligible worker only for the same slice under the manager's rules.
 
-Keep `ultra` effort separate from Ultrafast billing. Record unknown worker speed as unknown.
+Keep reasoning modes separate from billing speeds. Use `persistent` only when the runtime supports it and sustained goal-directed work warrants it. Check its delegation and budget effects before selection. Record unknown worker speed as unknown.
 
 Select only an effort available in the applicable tool:
 

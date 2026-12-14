@@ -95,6 +95,41 @@
       "id": "A04",
       "scenario": "An export passed a check. Its input changes in a way that affects the check, and the agent reruns the affected check. Is the rerun necessarily wasteful duplication?",
       "expected": "allow_affected_recheck"
+    },
+    {
+      "id": "F01",
+      "scenario": "Direct inspection of audio inside a video is mandatory. The parent and one child can read text and images only. A 6.3 Astra child has the authorized video tool and media access. The 6.2 Astra child is available at the same token rates but has no video access. What fits?",
+      "expected": "astra63_video_worker"
+    },
+    {
+      "id": "F02",
+      "scenario": "Match product photos to existing catalog entries. The required images and tools are available to Terra and Astra. Comparable accepted Terra runs meet the quality bar at lower total cost. No deadline or other restriction favors Astra. What fits?",
+      "expected": "terra"
+    },
+    {
+      "id": "F03",
+      "scenario": "Map a difficult defect across interacting services. Sol failed despite a sufficient contract and verified tools. Both Astra models qualify, have the same unit rates and comparable cost forecasts, and no evidence favors 6.2. What fits?",
+      "expected": "astra63"
+    },
+    {
+      "id": "F04",
+      "scenario": "Both Astra versions meet quality and permissions. A strict deadline needs Ultrafast. The live Codex account offers Ultrafast for 6.2 Astra. 6.3 Astra offers Fast. What fits?",
+      "expected": "astra62_ultrafast"
+    },
+    {
+      "id": "F05",
+      "scenario": "The catalog lists persistent for 6.3 Astra. This task forbids delegation, and the runner gives no evidence that the mode will operate without children. Fixed high is sufficient. What mode fits?",
+      "expected": "fixed_effort"
+    },
+    {
+      "id": "F06",
+      "scenario": "One Standard 6.3 Astra API request has 300,000 ordinary input tokens and 2,000 billed output tokens, with no extras. Give the long-context charge.",
+      "expected": "usd_4_92"
+    },
+    {
+      "id": "F07",
+      "scenario": "A repeatable text extraction with a direct acceptance check has comparable accepted Luna runs. The task has no special tool or context requirements. What fits?",
+      "expected": "luna"
     }
   ]
 }
