@@ -2,7 +2,7 @@
 
 Эта ветка предназначена для Codex. Для OpenCode V2 с DeepSeek используйте [отдельную ветку](https://github.com/Rattlhead/codex-agent-skills/tree/opencode-deepseek/opencode).
 
-Восемь навыков помогают планировать работу, выбирать способ выполнения, проводить аудит, проверять причины сбоев и улучшать инструкции. Они подходят для кода, документов, исследований, данных и графики. Условия запуска различаются: установка всех навыков не требует чтения или применения всех навыков в каждой задаче.
+Девять навыков помогают планировать работу, выбирать способ выполнения, проводить аудит, работать с тестами, проверять причины сбоев и улучшать инструкции. Они подходят для кода, документов, исследований, данных и графики. Условия запуска различаются: установка всех навыков не требует чтения или применения всех навыков в каждой задаче.
 
 | Навык | Когда применять | Результат и границы |
 | --- | --- | --- |
@@ -12,6 +12,7 @@
 | [`autonomous-decision-agent`](skills/autonomous-decision-agent/SKILL.md) | Нетривиальный выбор внутри уже разрешённой длительной работы | Ограниченный совет исполнителя с правом чтения через текущего менеджера; не заменяет обязательное согласие пользователя |
 | [`root-cause-audit`](skills/root-cause-audit/SKILL.md) | Связанные симптомы, повторный сбой или аудит области системы | Причинные объяснения, альтернативы и покрытие ветвей с указанием доказательств; аудит не разрешает исправления |
 | [`comprehensive-audit`](skills/comprehensive-audit/SKILL.md) | Нужен комплексный аудит результата или связанной области | Покрытие требований, поведения, связей, удобства и структуры по риску и типу результата; аудит не разрешает исправления и правки тестов |
+| [`test-workflow`](skills/test-workflow/SKILL.md) | Нужно создать или изменить тесты, сгруппировать проверки, настроить режимы вывода или разобрать сбой тестового запуска | Использует действующий test runner проекта и сохраняет доказательства результата. Порядок TDD и приёмку задают правила разработки и проверки проекта |
 | [`task-token-retrospective`](skills/task-token-retrospective/SKILL.md) | Завершена крупная задача или запрошен разбор потерь токенов | Проверенные причины лишней работы и предложения предотвращения; не выдумывает расход или экономию |
 | [`agent-instructions-audit`](skills/agent-instructions-audit/SKILL.md) | Нужен аудит инструкций или ревью их изменений | Подтверждённые дефекты и точный предлагаемый diff; изменение инструкций требует одобрения этой правки |
 
@@ -43,9 +44,9 @@
 
 ## Установка навыков
 
-Можно попросить Codex: `$skill-installer Установи восемь навыков из https://github.com/Rattlhead/codex-agent-skills по путям skills/task-model-router, skills/subagent-manager, skills/task-token-retrospective, skills/agent-instructions-audit, skills/root-cause-audit, skills/comprehensive-audit, skills/plan-agent-work и skills/autonomous-decision-agent`.
+Можно попросить Codex: `$skill-installer Установи девять навыков из https://github.com/Rattlhead/codex-agent-skills по путям skills/task-model-router, skills/subagent-manager, skills/task-token-retrospective, skills/agent-instructions-audit, skills/root-cause-audit, skills/comprehensive-audit, skills/plan-agent-work, skills/autonomous-decision-agent и skills/test-workflow`.
 
-Для ручной установки клонируйте репозиторий и скопируйте восемь навыков. Команды остановятся, если любой навык уже установлен:
+Для ручной установки клонируйте репозиторий и скопируйте девять навыков. Команды остановятся, если любой навык уже установлен:
 
 ```sh
 git clone https://github.com/Rattlhead/codex-agent-skills.git
@@ -53,14 +54,14 @@ cd codex-agent-skills
 (
 set -eu
 skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
   if [ -e "$skill_root/$name" ] || [ -L "$skill_root/$name" ]; then
     echo "Уже существует: $skill_root/$name — остановка" >&2
     exit 1
   fi
 done
 mkdir -p "$skill_root"
-cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrospective skills/agent-instructions-audit skills/root-cause-audit skills/comprehensive-audit skills/plan-agent-work skills/autonomous-decision-agent "$skill_root/"
+cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrospective skills/agent-instructions-audit skills/root-cause-audit skills/comprehensive-audit skills/plan-agent-work skills/autonomous-decision-agent skills/test-workflow "$skill_root/"
 )
 ```
 
@@ -69,6 +70,8 @@ cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrosp
 Команды используют `${CODEX_HOME:-$HOME/.codex}/skills`, совместимый с существующей установкой этого набора. В актуальной [документации Codex](https://learn.chatgpt.com/docs/build-skills) пользовательский каталог — `~/.agents/skills`. Если ваша среда использует его, замените значение `skill_root` в обеих процедурах. Не создавайте две копии одноимённого навыка в разных обнаруживаемых каталогах.
 
 Если нужны только проверки инструкций, можно установить один навык: `$skill-installer Установи skills/agent-instructions-audit из https://github.com/Rattlhead/codex-agent-skills`. Он работает самостоятельно; менеджер и роутер нужны только при соответствующем выборе режима проверки.
+
+В OpenCode V2 можно отдельно скопировать весь каталог `skills/test-workflow` в `.opencode/skills/` проекта и вызвать навык через `@test-workflow`. Для загрузки действуют разрешения выбранного агента. [Документация OpenCode](https://opencode.ai/docs/skills/)
 
 ## Обновление навыков
 
@@ -80,7 +83,7 @@ set -eu
 git pull --ff-only
 skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
 backup_dir="${CODEX_HOME:-$HOME/.codex}/skill-backups/$(date +%Y%m%d-%H%M%S)-$$"
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
   test -f "skills/$name/SKILL.md"
   test ! -L "$skill_root/$name"
   if [ -e "$skill_root/$name" ]; then
@@ -88,12 +91,12 @@ for name in task-model-router subagent-manager task-token-retrospective agent-in
   fi
 done
 mkdir -p "$backup_dir"
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
   if [ -d "$skill_root/$name" ]; then
     cp -R "$skill_root/$name" "$backup_dir/$name"
   fi
 done
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
   mkdir -p "$skill_root/$name"
   rsync -a --checksum --delete "skills/$name/" "$skill_root/$name/"
 done
@@ -112,6 +115,7 @@ echo "Обновлено. Резервная копия: $backup_dir"
 - `$root-cause-audit Проверь причины повторных сбоев и связанных симптомов в указанной области. Покажи доказательства и непроверенные ветви. Ничего не исправляй.`
 - `$comprehensive-audit Проведи комплексный аудит этой области. Проверь требования, потоки и взаимодействия по риску. Покажи матрицу покрытия и пробелы. Ничего не исправляй.`
 - `$comprehensive-audit Проверь этот документ по требованиям, структуре, ссылкам и готовому виду. Не применяй программные проверки без основания и не меняй файл.`
+- `$test-workflow Добавь регрессионный тест по известному сценарию и покажи вывод тестового запуска при ошибке.`
 - `$task-token-retrospective Кратко разбери потери токенов в завершённой задаче и предложи исправления правил.`
 - `$agent-instructions-audit Проверь AGENTS.md и связанные инструкции этого проекта. Покажи подтверждённые дефекты и предлагаемый diff без изменения файлов.`
 - `$agent-instructions-audit Проверь изменения инструкций относительно указанного коммита и затронутые зависимости. Не повторяй полный аудит без причины.`
