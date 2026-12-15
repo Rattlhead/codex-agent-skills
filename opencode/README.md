@@ -31,9 +31,19 @@ Flash — первый выбор. В [сравнении DeepSeek](https://hugg
 
 Схема использует поле `agents` и разрешения OpenCode **V2**. Для установки V1 сначала используйте [инструкцию миграции](https://opencode.ai/docs/migrate-v1/). Проверка профилей и доступности описана в [документации агентов](https://opencode.ai/docs/agents/) и [документации инструмента subagent](https://opencode.ai/docs/tools/).
 
-Для работы с тестами можно отдельно скопировать каталог [`test-workflow`](../skills/test-workflow/) в `.opencode/skills/` проекта и вызвать навык через `@test-workflow`. [Документация навыков OpenCode](https://opencode.ai/docs/skills/)
-
 Варианты `ds-low`, `ds-high` и `ds-max` объявлены в пакете. При пробе проверьте выбранный вариант, вызов дочерней сессии и её отчёт после чтения файла. Для сеансов, назначений и разрешений откройте [справку OpenCode](project/.opencode/skills/deepseek-orchestration/references/runtime.md). Для усилий и ошибок API откройте [справку DeepSeek](project/.opencode/skills/deepseek-orchestration/references/deepseek.md).
+
+## Проверка test-workflow
+
+Скопируйте весь каталог [`test-workflow`](../skills/test-workflow/) в `~/.config/opencode/skills/` для всех проектов или в `.opencode/skills/` для одного проекта. Если OpenCode использует другой каталог конфигурации, проверьте его командой `opencode debug paths config`. Для проверки с отдельным `XDG_CONFIG_HOME` установите навык в каталог этой конфигурации. Не держите несколько копий с одним ID без необходимости. [Обнаружение навыков](https://opencode.ai/docs/skills/#discovery)
+
+В новой сессии из нужной рабочей папки попросите составить план группировки тестов, тайм-аутов и краткого вывода без правок. При явном вызове используйте `@test-workflow`. Для проверки автоматического выбора опустите имя навыка.
+
+```sh
+opencode run --archived --format json 'Предложи группы тестов, лимиты времени и краткий вывод. Примени подходящий навык. Только план, без правок и запуска тестов.'
+```
+
+В событиях запуска найдите завершённый вызов инструмента `skill` с `id=test-workflow`. В OpenCode 2.5.1 запрос `GET /api/skill` в новой рабочей папке мог вернуть пустой список до первого запроса к модели. После запроса список в той же папке показал установленный навык. Если вызова нет, проверьте каталог конфигурации, ID, дубликаты и право `skill` у выбранного агента. [Загрузка и разрешения](https://opencode.ai/docs/skills/#loading) · [API списка навыков](https://opencode.ai/docs/build/api#skill)
 
 ## Обновление
 

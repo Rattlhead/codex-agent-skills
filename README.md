@@ -71,7 +71,7 @@ cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrosp
 
 Если нужны только проверки инструкций, можно установить один навык: `$skill-installer Установи skills/agent-instructions-audit из https://github.com/Rattlhead/codex-agent-skills`. Он работает самостоятельно; менеджер и роутер нужны только при соответствующем выборе режима проверки.
 
-В OpenCode V2 можно отдельно скопировать весь каталог `skills/test-workflow` в `.opencode/skills/` проекта и вызвать навык через `@test-workflow`. Для загрузки действуют разрешения выбранного агента. [Документация OpenCode](https://opencode.ai/docs/skills/)
+Для OpenCode V2 доступна отдельная установка `test-workflow` в пользовательский каталог или в проект. Порядок проверки загрузки в сессии описан в [инструкции ветки OpenCode](https://github.com/Rattlhead/codex-agent-skills/blob/opencode-deepseek/opencode/README.md#проверка-test-workflow).
 
 ## Обновление навыков
 
