@@ -16,9 +16,11 @@
 
 ## Stop and report
 
-On timeout, record the phase, active IDs or best available level, last completed ID, elapsed time, and which limit expired. Request cancellation if supported. Within the cleanup allowance, preserve partial reports and stop only processes owned by the run, including its child processes. Mark cleanup as unconfirmed if ownership is uncertain or if owned processes remain active. Give the paths to partial reports. Report process shutdown failure and report capture failure separately from the test result.
+On timeout, record the phase, active IDs or best available level, last completed ID, elapsed time, and which limit expired. Attribute a timeout to a test only when its own limit expired or the runner identifies it. If the group deadline expired, report other active tests as interrupted or unknown. Request cancellation if supported. Within the cleanup allowance, preserve partial reports and stop only processes owned by the run, including its child processes. Mark cleanup as unconfirmed if ownership is uncertain or if owned processes remain active. Give the paths to partial reports. Report process shutdown failure and report capture failure separately from the test result.
 
-Preserve the runner's exit status through logging and report processing. If the deadline expires or the runner never starts, report the supervisor outcome and any available runner exit status. Distinguish assertion failure, timeout, cancellation, and infrastructure failure. Report skipped tests and zero selected or executed tests explicitly. A successful process exit does not prove that the expected tests ran.
+Keep the event log independent of the diagnostic log. If diagnostic capture fails, keep draining runner output without printing it. Preserve available events and results. Report the failed artifact and cause once. If required evidence is lost, mark acceptance incomplete even if the runner passes.
+
+Preserve the runner's exit status through logging and report processing. If the deadline expires or the runner never starts, report the supervisor outcome and any available runner exit status. Distinguish assertion failure, timeout, cancellation, and infrastructure failure. Account for selected tests as completed, active at interruption, skipped by the runner, or not started. Count each test once. Distinguish fail-fast from a policy that continues independent tests. Report zero selected or executed tests explicitly. A successful process exit does not prove that the expected tests ran.
 
 Use saved evidence first. Retry only when an identified transient infrastructure condition or a specific evidence gap justifies it. Limit attempts and keep the original result. A passing retry does not remove a previous failure.
 
