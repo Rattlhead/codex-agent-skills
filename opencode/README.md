@@ -31,6 +31,8 @@ Flash — первый выбор. В [сравнении DeepSeek](https://hugg
 
 Схема использует поле `agents` и разрешения OpenCode **V2**. Для установки V1 сначала используйте [инструкцию миграции](https://opencode.ai/docs/migrate-v1/). Проверка профилей и доступности описана в [документации агентов](https://opencode.ai/docs/agents/) и [документации инструмента subagent](https://opencode.ai/docs/tools/).
 
+Для работы с тестами можно отдельно скопировать каталог [`test-workflow`](../skills/test-workflow/) в `.opencode/skills/` проекта и вызвать навык через `@test-workflow`. [Документация навыков OpenCode](https://opencode.ai/docs/skills/)
+
 Варианты `ds-low`, `ds-high` и `ds-max` объявлены в пакете. При пробе проверьте выбранный вариант, вызов дочерней сессии и её отчёт после чтения файла. Для сеансов, назначений и разрешений откройте [справку OpenCode](project/.opencode/skills/deepseek-orchestration/references/runtime.md). Для усилий и ошибок API откройте [справку DeepSeek](project/.opencode/skills/deepseek-orchestration/references/deepseek.md).
 
 ## Обновление
