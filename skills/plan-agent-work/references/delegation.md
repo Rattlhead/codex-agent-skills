@@ -67,8 +67,7 @@ No recursive delegation unless explicitly authorized
 Use `task-model-router` for model and effort decisions when available, as routed by SKILL.md. Do not copy its algorithms or price tables into an assignment.
 
 At dispatch, validate the map against current inputs and manager/router rules. Record actual agent bindings only after successful starts.
-Continue workers only within original slice, role, scope, permissions, and result contract.
-For a changed domain or independent review, start a new worker with a bounded handoff. Do not repurpose idle workers.
+For continuation or a new related slice on an eligible idle worker, apply the manager's [worker continuation rules](../../subagent-manager/references/worker-continuation.md). Use a new worker for incompatible scope/context or when independent review requires one. Record a new assignment ID and acceptance criteria for every new slice.
 
 ## Receipts and review
 

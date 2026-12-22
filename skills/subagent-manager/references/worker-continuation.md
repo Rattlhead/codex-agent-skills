@@ -1,24 +1,21 @@
-# Worker continuation
+# Worker continuation and reuse
 
-Before a follow-up or task-bearing message, make sure these original assignment properties are unchanged:
+Choose one route before a task-bearing message. A follow-up cannot grant access, change the manager role, or bypass scope, budgets, or review.
 
-- Stable slice ID, result contract, and acceptance criteria.
-- Scope, project, checkout, and role.
-- Permissions and ownership.
-- Identity and purpose of source artifacts and fixtures.
+| Situation | Route |
+| --- | --- |
+| The original result, contract, criteria, scope, role, ownership, permissions, and source identities still apply | Continue the original slice on the same worker. Keep its ID. Send current revisions, changed inputs, or the failed criterion and required recheck only. |
+| The old slice has been accepted or explicitly handed back, and the new slice needs useful, bounded context already held by that idle worker | Reuse only if all checks below pass. Send a **new** slice ID, scope, outcome, and acceptance criteria. The prior assignment gives no authority over the new result. |
+| Different project, material context or authority change, conflicting ownership, review conflict, configuration change unsupported by follow-up, or uncertain fit | Start a focused fresh worker with a short verified handoff. Preserve the original ID if the work is still the same slice. |
 
-Their revisions may change within the original scope.
-Before continuation, give the worker the current revisions and relevant changes.
+A **related new slice** must meet all five conditions:
 
-If a property differs or is uncertain, start a new worker with a short validated handoff.
-Do not change domain or outcome through follow-up or `send_message`.
-Diagnosis, implementation, and verification belong to one slice only when its original scope and permissions include them.
+- Same project, compatible checkout/runtime, same role and permission envelope. Name current source and fixture revisions; no unrelated context.
+- Prior writes, processes, and resource claims are settled. Assign explicit new ownership and writable paths.
+- Retained context covers a real dependency or avoids relearning. Use the router to compare total cost through acceptance, including stale or large context; idle alone is not a reason.
+- Actual model and effort remain sufficient and economical. If follow-up cannot set the required configuration, start fresh. Do not restart adequate active work for a newer model.
+- Independence remains intact. For required review, exclude the result's author and workers primed with a proposed verdict. Give criteria and evidence, not conclusions.
 
-Use follow-up for completion, corrections, missing facts, or the original acceptance criteria.
-Use a new worker for an independent result, another subsystem, or independent review, even in the same repository or file.
-Ordinary in-slice changes do not prevent reuse; material contract, branch, or context changes do.
-Idle or completed workers remain bound to their original slices.
+Example: Reuse an importer author for related, non-independent importer validation. Use a fresh reviewer for independent acceptance, or a cheaper fresh worker for unrelated extraction.
 
-Route each new worker through the router. Supply a short validated handoff, not another worker's full history.
-If follow-up cannot change configuration, start a new worker for a necessary model or effort change. Keep the slice.
-Use native waits without repeated unchanged-status requests. Manage independent management tasks and unblocked worker work; report meaningful changes.
+Use the smallest supported fresh context fork: scope, relevant decisions, references, next check. For reuse, send only the delta. Wait for native completion or act on a relevant blocker; do not poll unchanged status.

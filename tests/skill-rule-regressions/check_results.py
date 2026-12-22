@@ -16,6 +16,7 @@ def main():
     sources = {
         "skills/task-model-router/SKILL.md",
         "skills/task-model-router/references/rates.md",
+        "skills/task-model-router/references/model-matrix.md",
         "skills/task-model-router/references/api-rates.md",
         "skills/task-model-router/references/openai-models.md",
         "skills/task-model-router/references/codex-subagents.md",
