@@ -1,0 +1,24 @@
+x-run-labels: &run-labels
+  io.agent.workflow.project: "${PROJECT:?required}"
+  io.agent.workflow.environment: "${ENVIRONMENT:?required}"
+  io.agent.workflow.owner: "${OWNER:?required}"
+  io.agent.workflow.purpose: "${PURPOSE:?required}"
+  io.agent.workflow.run-id: "${RUN_ID:?required}"
+services:
+  mysql:
+    image: "${IMAGE:?required}"
+    pull_policy: never
+    labels: *run-labels
+    tmpfs:
+      - "/var/lib/mysql:size=${TMPFS_BYTES:?required}"
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root
+    secrets: [mysql_root]
+    networks: [run]
+networks:
+  run:
+    internal: true
+    labels: *run-labels
+secrets:
+  mysql_root:
+    file: "${PASSWORD_FILE:?required}"
