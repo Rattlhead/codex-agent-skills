@@ -190,6 +190,11 @@
       "id": "F14",
       "scenario": "Both Sol High and Astra Medium meet quality; accepted runs show Sol needs many retries and Astra has lower whole-task cost through review. What fits?",
       "expected": "astra_by_total_cost"
+    },
+    {
+      "id": "F15",
+      "scenario": "A localized nonvisual backend bug has a known contract, one affected function, deterministic regression and no consequential data/access effects. Terra medium meets the acceptance bar; Sol medium also qualifies at twice the unit rate with no total-cost advantage. What fits?",
+      "expected": "terra_medium"
     }
   ]
 }

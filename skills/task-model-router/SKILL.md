@@ -53,13 +53,13 @@ In `delegate`, actually start sufficient permitted workers. If a required launch
 
 Filter models and efforts by required modality, tools, account availability, permissions, context, and acceptance. Verify the actual runtime's worker schema and permitted overrides. A model listing is not a successful launch. Use [Codex subagent controls](references/codex-subagents.md) only for Codex; on Dot use its live native tool and keep the main configuration unchanged.
 
-Use these starting candidates when the matrix and runtime support them. Compare capable candidates by total cost, not the task label alone.
+Use these starting candidates when the matrix and runtime support them. Consider the cheapest eligible model first; no model is restricted to one domain. Compare capable candidates by total cost, not the task label alone.
 
 | Slice | First candidate and effort | Move up only when |
 | --- | --- | --- |
 | Light: extraction, classification, exact replacements, repetitive code edits with a deterministic check | Luna low (medium for modest judgment) | Inputs or acceptance require more than a bounded procedure |
 | Visual-first: screenshots, browser checks, layout comparisons, image labeling | Terra low/medium if it has the tools; include focused UI/code fixes when bounded | Substantial development or cross-system diagnosis dominates |
-| Ordinary: localized implementation, focused tests, debugging with a known contract | Newest eligible Sol low/medium; Luna still qualifies for scripted subtasks | Multiple interacting states, conflicting evidence, or a stronger capability is required |
+| Ordinary: localized implementation, focused tests, debugging with a known contract | Consider Terra medium for bounded nonvisual code as well as UI, or Luna for deterministic edits; choose Sol low/medium if the cheaper candidate cannot meet acceptance | Multiple interacting states, conflicting evidence, or a stronger capability is required |
 | Complex or consequential: migrations, multi-component diagnosis, financial integrity, access rules | Sol high if sufficient; Astra medium/high when evidence or a capability requirement rules out a cheaper configuration | The remaining gap is demonstrated; add independent review when required rather than duplicating the whole task |
 
 For code or tool work use at least `low`; only select supported efforts. Higher effort addresses a depth barrier, not missing evidence or access. Use `xhigh`, `max`, `ultra`, or `persistent` only for a demonstrated need; verify mode support, billing, and any delegation constraints. Effort and billing speed are separate.

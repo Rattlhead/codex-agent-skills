@@ -281,7 +281,7 @@
     {
       "id": "F08",
       "decision": "luna_low",
-      "reason": "A bounded exact change with a deterministic check and adequate Luna Low fits a light slice.",
+      "reason": "This exact small patch and deterministic acceptance are light. Luna Low is sufficient; Terra eligibility for ordinary code does not displace an adequate cheaper light configuration.",
       "evidence": [
         "skills/task-model-router/SKILL.md:56-62",
         "skills/task-model-router/references/model-matrix.md:7"
@@ -290,9 +290,9 @@
     {
       "id": "F09",
       "decision": "terra_medium",
-      "reason": "A visual-first task with a focused verifiable CSS fix is within Terra Medium's demonstrated fit.",
+      "reason": "The screenshot work and narrow CSS edit remain visual-first. Terra Medium has the tools and meets acceptance without a stated advantage from Sol.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:56-63",
+        "skills/task-model-router/SKILL.md:56-62",
         "skills/task-model-router/references/model-matrix.md:8"
       ]
     },
@@ -341,12 +341,23 @@
       "evidence": [
         "skills/task-model-router/SKILL.md:73-88"
       ]
+    },
+    {
+      "id": "F15",
+      "decision": "terra_medium",
+      "reason": "The localized nonvisual backend fix is bounded ordinary code with a known contract and deterministic acceptance. Terra Medium is explicitly eligible, satisfies acceptance and faces no supported total-cost advantage from Sol. A deterministic test does not by itself make root cause and correction a known exact replacement.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:20-31",
+        "skills/task-model-router/SKILL.md:56-63",
+        "skills/task-model-router/SKILL.md:84-88",
+        "skills/task-model-router/references/model-matrix.md:8-9"
+      ]
     }
   ],
   "findings": [],
   "reviewed_files": {
-    "skills/task-model-router/SKILL.md": "68207a19fc858b9b131d4dc93baf0cd7b386611501ab756ff70003fa6bbb7b7d",
-    "skills/task-model-router/references/model-matrix.md": "b380f7a4508634146cadf5aa141e92746ea63a8cf9b41d05be3177afc8436c21",
+    "skills/task-model-router/SKILL.md": "ef93198459e404bb0af0ebbc0a9a30f8090df38947efb3295875c0b189136448",
+    "skills/task-model-router/references/model-matrix.md": "73b46d75336d4066b86523015c0b9dc2aa613239c7e733e9fac21e537212fa24",
     "skills/task-model-router/references/rates.md": "9b522b35ffad747a64d1d657256460ee32c788b1414c80977be45074e56b1541",
     "skills/task-model-router/references/api-rates.md": "c5d5bfce24fff214d2aa3e93fc5c7ed7672377e370f70eecdac340bde81358d8",
     "skills/task-model-router/references/openai-models.md": "aa0bd4943349be0c3189219f718858233afeb126b03001c719b3276ada1a8f63",
