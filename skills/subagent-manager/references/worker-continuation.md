@@ -18,4 +18,4 @@ A **related new slice** must meet all five conditions:
 
 Example: Reuse an importer author for related, non-independent importer validation. Use a fresh reviewer for independent acceptance, or a cheaper fresh worker for unrelated extraction.
 
-Use the smallest supported fresh context fork: scope, relevant decisions, references, next check. For reuse, send only the delta. Wait for native completion or act on a relevant blocker; do not poll unchanged status.
+For a fresh worker, use no inherited turns (or the smallest supported clean/filtered fork) and send the compact assignment with required decisions, constraints, and references. Use broader inheritance only when necessary, authorized for the worker, and free of unrelated or restricted material and any suggested review verdict. If no supported launch can isolate the assignment safely, record a blocker. Verify the selected environment and worker access to required tools and inputs; do not assume inheritance provides them. For reuse, send only the delta. Wait for native completion or act on a relevant blocker; do not poll unchanged status.

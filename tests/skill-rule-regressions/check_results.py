@@ -22,10 +22,12 @@ def main():
         "skills/task-model-router/references/codex-subagents.md",
         "skills/subagent-manager/SKILL.md",
         "skills/subagent-manager/references/worker-continuation.md",
+        "skills/plan-agent-work/references/delegation.md",
+        "skills/plan-agent-work/references/execution.md",
         "skills/agent-instructions-audit/SKILL.md",
         "skills/agent-instructions-audit/references/checks.md",
     }
-    reviewed = result.get("reviewed_files", {})
+    reviewed = {**result.get("reviewed_files", {}), **result.get("supplemental_reviewed_files", {})}
     if set(reviewed) != sources:
         failures.append("Incomplete reviewed source set")
     for name in sources:

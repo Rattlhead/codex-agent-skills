@@ -195,6 +195,36 @@
       "id": "F15",
       "scenario": "A localized nonvisual backend bug has a known contract, one affected function, deterministic regression and no consequential data/access effects. Terra medium meets the acceptance bar; Sol medium also qualifies at twice the unit rate with no total-cost advantage. What fits?",
       "expected": "terra_medium"
+    },
+    {
+      "id": "M10",
+      "scenario": "A new worker needs one contract and a fixture; supported no-history fork is available. Parent has unrelated private project turns and the worker does not need them. What fits?",
+      "expected": "clean_bounded_fork"
+    },
+    {
+      "id": "M11",
+      "scenario": "The native tool forwards the final handoff automatically and the status writer needs the same result. No extra destination is required. Should worker repeat the report?",
+      "expected": "one_native_receipt"
+    },
+    {
+      "id": "M12",
+      "scenario": "An assigned independent check has one pass and one unrun criterion. Worker returns done. What should the manager do?",
+      "expected": "reject_done_partial"
+    },
+    {
+      "id": "M13",
+      "scenario": "A plan links exact existing steps and shared ownership. Manager has a canonical compact assignment schema. Should it fill a second planner prompt/report template too?",
+      "expected": "one_shared_schema"
+    },
+    {
+      "id": "M14",
+      "scenario": "The agent cannot read a required external source in the assigned environment. Full document contains secrets, but an authorized minimal excerpt suffices. What fits?",
+      "expected": "authorized_excerpt_or_block"
+    },
+    {
+      "id": "M15",
+      "scenario": "Worker has a valid task, starts immediately, and nothing materially changes before completion. What communication is needed?",
+      "expected": "no_ack_one_final"
     }
   ]
 }

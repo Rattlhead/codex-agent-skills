@@ -31,7 +31,6 @@ Keep detailed work in artifacts. Give the director short receipts and source bin
 The director reads the index and necessary steps. Workers read their steps and named accepted dependency outputs or contracts.
 Supply critical global constraints, exact source paths, path bases, and revision/content bindings.
 Use bounded assignments instead of all steps or full history where sufficient.
-Before dispatch, examine actual context inheritance and tools. Planned context does not prove runtime transfer.
 
 The primary is responsible for overall decisions, canonical state, integration, and final acceptance.
 In delegate mode, assigned workers execute production, integration, and canonical-state writes.
@@ -46,42 +45,20 @@ Run independent ready slices concurrently only with explicit resource/interface 
 Different files do not prove independence. Include databases, ports, browser state, servers, Git index, builds, and external systems.
 Serialize conflicting access. Do not invent equal-load scheduling, fixed worker quotas, or token thresholds.
 
-Examine the actual agent API and context inheritance. Select a supported clean or inherited context appropriate for the task.
-Supply critical constraints even with inherited context. Do not assume undeclared tool, runtime-state, file, or permission inheritance.
+## Dispatch and receipts
 
-## Assignment template
-
-```text
-Planned owner and stable slice/step IDs; assigned step-file paths and index/status reference:
-Role and goal:
-Inputs: verified artifacts and minimum relevant context
-Bounds: owned changes, shared resources, exclusions
-Dependencies: accepted inputs and readiness conditions
-Output: artifact and interface contract
-Acceptance: criteria and required evidence
-Report: result template below and delivery route
-If relevant: permitted tools/actions, authorization limits, stop conditions
-No recursive delegation unless explicitly authorized
-```
+Use the manager’s [assignment and completion formats](../../subagent-manager/SKILL.md). Include the planned owner, step IDs, and paths to the applicable step and status records. The planning map is not a second dispatch or report template. Apply the manager’s [context and continuation rules](../../subagent-manager/references/worker-continuation.md) before launch. Do not assume documented context or permissions transfer.
 
 Use `task-model-router` for model and effort decisions when available, as routed by SKILL.md. Do not copy its algorithms or price tables into an assignment.
 
 At dispatch, validate the map against current inputs and manager/router rules. Record actual agent bindings only after successful starts.
-For continuation or a new related slice on an eligible idle worker, apply the manager's [worker continuation rules](../../subagent-manager/references/worker-continuation.md). Use a new worker for incompatible scope/context or when independent review requires one. Record a new assignment ID and acceptance criteria for every new slice.
 
 ## Receipts and review
 
 Get a result that connects the actual artifact, criterion, and evidence. Accept evidence only at its actual scope.
 Do not do the worker's whole task again. Examine named gaps, changed dependencies, or unsupported claims as necessary.
 
-```text
-Task ID and completion/blocker claim for the status writer (not a second status tracker):
-Output artifacts and content identity:
-Criteria: pass / fail / not run / unknown, with evidence links
-Changes and affected dependencies:
-Decisions, limits, blockers, and next step:
-Shared resources released or still in use:
-```
+The status writer uses the manager-format native receipt. Do not request another report or create another tracker.
 
 Use independent review when mandatory or when expected benefit justifies cost. Give the reviewer criteria, relevant artifacts, and sufficient tools.
 Do not prescribe the verdict. Get concrete mismatches with evidence and their relation to acceptance.
