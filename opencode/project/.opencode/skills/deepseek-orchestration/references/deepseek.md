@@ -1,15 +1,15 @@
 # Direct DeepSeek
 
-Use this reference for the direct `deepseek` provider. The package uses the `deepseek-flash` and `deepseek-v4-pro` model IDs and Chat Completions request fields. Other endpoints and gateways can expose different IDs, variant controls, and prices. Verify the provider and model before any paid run.
+Use this reference for the direct `deepseek` provider. The [model and rates matrix](rates.md) lists model IDs, installed variants, supported inputs, context, maximum output and direct prices. Verify the provider and model before any paid run: gateways can expose different IDs, limits, variant controls and prices.
+
+The vendor reports improved long-running coding and parallel tool use in Flash 1214 compared with its predecessor. That does not establish that Flash beats Pro on every task. Prefer comparable accepted work with the same tools, criteria, context, effort, token mix, elapsed time and retries.
 
 ## Reasoning and selection
 
-- The direct API enables thinking with `high` by default. In Chat Completions, `thinking.type` enables or disables it. `reasoning_effort` selects `low`, `high`, or `max`. The API maps `minimal` to `low`, `medium` and `xhigh` to `high`, and `ultra` to `max`.
-- The package declares `ds-low`, `ds-high`, and `ds-max` Flash variants. Pro has `ds-high`. These IDs are local to the package.
-- Prefer comparable successful runs over benchmark extrapolation. Compare the same task and checks, provider, tools, context, effort, token mix, elapsed time and retries. Flash and Pro are alternatives with different capabilities. For example, Flash accepts images and earlier V4.1 Flash led V4 Pro on DeepSWE in DeepSeek's published comparison.
+The direct API enables thinking with `high` by default. In Chat Completions, `thinking.type` enables or disables it; `reasoning_effort` selects a supported level. Local `ds-*` variants are not separate model IDs or tariffs. Confirmation of actual variant use requires runtime evidence.
 
 ## Provider failures
 
-For an HTTP 429 concurrency error, reduce parallel calls and retry only under current limits. For a Chat Completions 400 about missing `reasoning_content`, verify the client's provider integration preserves the required reasoning state across tool rounds. Reproduce in a minimal authorized session. Do not copy private reasoning into project records or replace protocol state with an agent summary.
+For HTTP 429 due to concurrency, reduce parallel calls and retry only under current limits and budget. With thinking and tools, the Chat Completions client must preserve the complete required `reasoning_content` on tool follow-up rounds. A 400 about missing reasoning content is a protocol/client issue to verify in a minimal authorized session, not evidence that stronger reasoning is needed. Do not expose or copy private reasoning into project records, or substitute a summary for protocol state.
 
-Sources: [DeepSeek Thinking Mode](https://api-docs.deepseek.com/guides/thinking_mode/), [API limits](https://api-docs.deepseek.com/quick_start/rate_limit/), [DeepSeek evaluation](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash#evaluation-results).
+Sources: [Flash 1214 release](https://api-docs.deepseek.com/news/news261214/) · [Models & pricing](https://api-docs.deepseek.com/quick_start/pricing/) · [Thinking mode](https://api-docs.deepseek.com/guides/thinking_mode/) · [API limits](https://api-docs.deepseek.com/quick_start/rate_limit/).

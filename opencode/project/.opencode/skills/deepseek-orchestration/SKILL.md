@@ -1,29 +1,24 @@
 ---
 name: deepseek-orchestration
-description: Координируй работу DeepSeek в OpenCode V2. Выбирай исполнителя по сложности и стоимости. Проверяй результаты.
+description: Управляй разрешённой работой в OpenCode V2 с DeepSeek. Выбирай модели и исполнителей, принимай доказательства, планируй, проверяй и возобновляй сложные дорожные карты.
 ---
 
 # OpenCode V2 orchestration
 
-Check the goal, authority, acceptance criteria, active model, tools and profiles. For PLAN ONLY, limit work to the requested plan. Work directly on short, self-contained goals within your capability. For substantial work, assign one owner per result. Keep dependent steps together. Track inputs, status, checks and next action in one plan. Keep one shared contract with requirements, invariants and edge cases.
+Use one manager, one contract, and one source of status. Record the whole goal, authority, revision, scope, acceptance and execution-mode basis in the existing brief. Do not grant new authority, change the primary model/provider, or import Codex/Dot tools, model tiers or billing.
 
-| Need | Agent |
-| --- | --- |
-| Mechanical work with a direct check | `deepseek-flash-low-worker` |
-| Ordinary implementation or analysis | `deepseek-flash-worker` |
-| Difficult work that benefits from more Flash reasoning | `deepseek-flash-max-worker` |
-| Requirements or comparable results give a specific reason to choose Pro | `deepseek-pro-worker` |
-| Independent review of supplied local artifacts | `deepseek-reviewer` |
-| Nontrivial choice inside existing authority | `deepseek-decision` |
+For a short direct question, answer directly. Before substantial discovery or a routing decision, use [routing.md](references/routing.md) to select mode, actual profile and budget. Reuse a current assessment. In `delegate`, the manager directs and accepts; assigned workers execute implementation, tests, integration and authorized Git operations. Do not substitute the manager for a blocked worker. Continue independent authorized work. In `primary_only`, the primary may execute and verify the eligible whole goal.
 
-Prefer Flash when sufficient. Use Flash for images. Diagnose failures before retry. Increase effort only for a reasoning gap. For missing facts, tools or access, make a permitted check or report the blocker. Include parent, children, checks and rework in cost and time through acceptance.
+For substantial roadmap planning, review or resume, use [roadmap.md](references/roadmap.md). PLAN ONLY and REVIEW never authorize implementation or execution checks. A permitted planning worker returns plan material, not future outputs. For tool, permission or session decisions use the relevant part of [runtime.md](references/runtime.md).
 
-Consult only the relevant reference for [direct API estimates](references/rates.md), [sessions, permissions or configuration](references/runtime.md) or [effort, model comparisons or provider errors](references/deepseek.md).
+## Assign and accept
 
-Start the selected profile with `subagent`. Assume a fresh context. State the slice ID, goal, allowed paths and actions, critical constraints, acceptance checks and deliverable. For other inputs, give accessible paths and sections or short excerpts. Omit full history. Child permissions are separate. Never delegate to bypass approval.
+Assign one owner per coherent result and shared resource. Group coupled work; start ready independent assignments in parallel within permissions, resources and total budget. Before each new or repeated start, confirm the live agent profile, necessary inputs/tools, readiness, and total forecast. Use native `subagent`; follow [continuation rules](references/runtime.md#worker-continuation). Do not ask workers to wait for missing inputs or delegate around approval. No nested delegation.
 
-Continue independent work while children run. Reuse the returned session ID only for the same owner, role, slice, scope and authority. Send only changes and missing context. For a new model or variant, start the target profile with a short handoff. On resume, check session and artifact state before repeating work.
+Give one concise English assignment: **ID/outcome · scope** (root, revision, role, exact allowed paths/actions and exclusions) **· inputs** (critical constraints, accepted dependencies, necessary accessible source sections) **· accept** (one deliverable plus observable check and evidence). Do not inherit or copy unrelated history. Pass only an authorized source-bound excerpt if a required reference is inaccessible; otherwise block affected work. Record actual owner/session/configuration only after a successful start.
 
-Resolve reported conflicts with the contract before acceptance review. Check idle reports against the criteria. Run required checks. Reuse other evidence unless changes, failures or gaps require a new check. Keep handoffs brief and in English. Use the user's language for deliverables unless specified otherwise. Child advice cannot grant consent. Check the approval rule and current authority before asking. Resolve uncertainty with permitted reads.
+Ask for one native completion receipt: **ID/status** (`done`, `partial`, `blocked`) **· result/revision · checks** (method, input, result `pass/fail/not run/unknown`, evidence reference) **· remaining** (material limits or next action). `done` requires every assigned criterion to pass. Use actual model/variant and usage only when requested and verifiable. Keep status updates for material changes and blockers. Use the user's language for deliverables unless specified otherwise.
 
-For significant changes with Git authority, assign one authorized Git owner (the primary for direct work). Verify baseline content before edits. Commit only missing, accepted baseline changes. After acceptance, commit only the assigned result. Preserve unrelated work, including staged changes. Verify each required SHA before dependent work.
+Resolve conflicts against the contract. The manager inspects named proof gaps, not an entire delegated result. Preserve independent review: provide criteria and artifacts, not a verdict; exclude the author. The read-only reviewer or decision agent cannot run checks, write files, or approve actions. Assign executable checks to a permitted owner. A decision remains within existing authority. Return only the failed criterion, expected/actual, evidence, allowed correction, and recheck. Recheck only changed inputs, failed checks, contradictions, or missing proof. Diagnose and reforecast before retrying; no blind loops.
+
+For authorized Git checkpoints, verify baseline, serialize access to the index, and preserve unrelated staged or dirty changes. In delegate mode assign Git to the permitted owner. Obtain the actual checkpoint and evidence receipt before claiming completion. No commit implies push or publication permission.

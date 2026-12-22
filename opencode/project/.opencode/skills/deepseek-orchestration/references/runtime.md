@@ -1,6 +1,6 @@
 # OpenCode V2 runtime
 
-Use the effective configuration and agent catalog. The package targets OpenCode V2. For provider-specific controls, read the matching provider reference only when needed.
+Use the effective configuration and agent catalog. The package targets OpenCode V2. The bundled macOS CLI v2.6.6 exposes `debug paths config`, `debug agents`, and `run --agent --model provider/model#variant --session`; these commands do not prove a profile or variant was used in an existing session. For a symlinked install verify its target checkout and revision: updating a different clone has no effect. Avoid duplicate skill IDs in global and project config. For provider-specific controls, read the matching provider reference only when needed.
 
 ## Model binding
 
@@ -17,3 +17,13 @@ OpenCode runs children in background child sessions. Use the actual returned ses
 For a model-resolution error, check the selected provider, model ID, variant ID and connection. Before retrying, keep the same authorized provider or obtain authorization for any required provider change.
 
 Sources: [OpenCode variants](https://opencode.ai/docs/models/#variants), [agent request and permissions](https://opencode.ai/docs/agents/), [permission order](https://opencode.ai/docs/permissions/).
+
+## Worker continuation
+
+Choose one route before sending work. Inspect the actual session ID, role, state and model/variant; verify the installed tool supports continuation. A brief or planned owner label is not a live session.
+
+1. **Same slice:** if outcome, ownership, scope, authority and actual configuration still fit, keep its ID and use the same native session. Send only changed inputs, missing facts or the failed criterion and necessary recheck.
+2. **Related new slice:** only after the old work is accepted or handed back and the child is idle. Require the same project, compatible checkout and runtime, same role and permission envelope, adequate actual model/variant, settled writes/processes/resource claims, and useful bounded retained context. Compare total cost with a fresh child. Give a **new ID, outcome, scope, inputs and acceptance**; prior assignment grants no authority. Never reuse an author or an agent primed with a verdict as independent reviewer.
+3. **Fresh session:** use the suitable native profile for unrelated work, review conflicts, unsafe or uncertain context, or a changed role, permission or variant. Start with the smallest clean context supported and a compact verified handoff. If verified continuation is unavailable, do not claim reuse. If context cannot be safely separated or the required tool is unavailable, identify the blocker.
+
+Do not change a profile on an existing session by prompt. Do not assume a replacement may repeat a pending effect. Prefer native completion to polling unchanged status. Keep appropriate existing active work; do not restart it for model news.
