@@ -1,0 +1,9 @@
+sku,qty,cost,category
+A-001,4,10.50,tools
+A-002,0,,tools
+A-003,6,3.20,spares
+A-004,2,0,spares
+A-005,1,24.00,
+A-003,6,3.20,spares
+A-006,5,7.15,tools
+A-007,3,,spares

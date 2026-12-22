@@ -16,15 +16,22 @@ def main():
     sources = {
         "skills/task-model-router/SKILL.md",
         "skills/task-model-router/references/rates.md",
+        "skills/task-model-router/references/model-matrix.md",
         "skills/task-model-router/references/api-rates.md",
         "skills/task-model-router/references/openai-models.md",
         "skills/task-model-router/references/codex-subagents.md",
         "skills/subagent-manager/SKILL.md",
         "skills/subagent-manager/references/worker-continuation.md",
+        "skills/plan-agent-work/references/delegation.md",
+        "skills/plan-agent-work/references/execution.md",
+        "skills/plan-agent-work/SKILL.md",
+        "skills/plan-agent-work/references/planning.md",
+        "skills/plan-agent-work/references/source-registry-legacy.md",
+        "skills/plan-agent-work/references/sources.md",
         "skills/agent-instructions-audit/SKILL.md",
         "skills/agent-instructions-audit/references/checks.md",
     }
-    reviewed = result.get("reviewed_files", {})
+    reviewed = {**result.get("reviewed_files", {}), **result.get("supplemental_reviewed_files", {})}
     if set(reviewed) != sources:
         failures.append("Incomplete reviewed source set")
     for name in sources:

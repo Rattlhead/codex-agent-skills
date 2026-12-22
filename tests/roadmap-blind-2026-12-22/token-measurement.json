@@ -1,0 +1,60 @@
+{
+  "encoding": "o200k_base",
+  "tiktoken": "0.14.0",
+  "limit": "Read payloads including repeated instrumented reads + created markdown text once; not full billed session, excludes hidden reasoning, wrappers, command strings, navigation, messages, evaluator and correction overhead unless separately measured.",
+  "rows": {
+    "ra": {
+      "calls": 10,
+      "input_payload": 13012,
+      "fixture_tokens": 797,
+      "output_artifacts": 1474,
+      "files": 1,
+      "tracked_total": 14486,
+      "repeated_overlap_tokens_approx": 0
+    },
+    "rb": {
+      "calls": 15,
+      "input_payload": 10980,
+      "fixture_tokens": 797,
+      "output_artifacts": 2153,
+      "files": 1,
+      "tracked_total": 13133,
+      "repeated_overlap_tokens_approx": 1
+    },
+    "wa": {
+      "calls": 12,
+      "input_payload": 12638,
+      "fixture_tokens": 690,
+      "output_artifacts": 4509,
+      "files": 10,
+      "tracked_total": 17147,
+      "repeated_overlap_tokens_approx": 356
+    },
+    "wb": {
+      "calls": 11,
+      "input_payload": 12835,
+      "fixture_tokens": 690,
+      "output_artifacts": 5056,
+      "files": 13,
+      "tracked_total": 17891,
+      "repeated_overlap_tokens_approx": 800
+    },
+    "final": {
+      "calls": 11,
+      "input_payload": 12847,
+      "output_artifacts": 2227,
+      "tracked_total": 15074,
+      "repeated_overlap_tokens_approx": 0
+    }
+  },
+  "scope_note": "Includes read-payload repeats. Repeated overlap counts re-tokenized repeated lines, boundaries can differ. Actual complete input/output/reasoning/cache and tool protocol totals not available. Holdout a different fixture, not a matched efficiency comparison; no actor corrections in first A/B comparison. Audit-correction artifacts tracked separately, not combined into billed totals.",
+  "static_revision_artifact_tokens": {
+    "compat.md": 2406,
+    "cloud-coverage.md": 1456,
+    "final-cloud-verification.md": 598,
+    "final-candidate-delta.diff": 9949,
+    "reader-score.md": 781,
+    "writer-score.md": 744,
+    "final-oracle.md": 1191
+  }
+}

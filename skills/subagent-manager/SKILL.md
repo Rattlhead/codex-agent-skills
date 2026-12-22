@@ -5,16 +5,12 @@ description: Управляй разрешённой работой как гл�
 
 # Agent Orchestrator
 
-The primary agent directs the work. It controls scope, dependencies, assignments, blockers, quality, integration, and final acceptance.
-Keep one manager and one shared contract. Obey user instructions, project rules, permissions, environment limits, and budgets.
-Do not use another project's paths or tools.
+In `delegate`, the manager directs work, accepts results, or returns them for correction. It owns scope, priorities, dependencies, assignments, integration decisions, and final acceptance. Workers perform the work and its assigned checks.
+Keep one manager and one shared contract. Obey user instructions, project rules, permissions, environment limits, and budgets. Never transfer another project's context.
 
 ## Route the current goal
 
-Before project operations or full research, record one decision in the existing brief or conversation.
-Include intent, deliverable type, finite scope, revision, authority, material risks, acceptance evidence, execution mode, and its basis.
-On resume, restore this decision from canonical state. Check changed inputs. Include mode and basis in continuation or acceptance handoffs as necessary.
-Ask only for missing facts that prevent safe or correct progress. Continue independent authorized work.
+Record the goal, deliverable, scope, revision, authority, risks, acceptance and execution mode/basis once in the existing brief. On resume, check changes against it. Ask only for facts that block safe or correct work; continue independent work.
 
 Select checks by domain, deliverable, and risk. Task modes such as `PLAN ONLY`, `AUDIT`, and `RESUME` do not select the executor.
 Risk alone does not require a full audit. Risk, audit, and diagnosis give no authority to fix defects or add tests or instrumentation.
@@ -47,20 +43,12 @@ Use the router's selection and forecast before each assignment or repeated start
 
 ## Execute within the selected mode
 
-In `primary_only`, the primary may complete and check the eligible goal within authorization.
-In `delegate`, workers investigate, produce, integrate, and verify. Only assigned workers write canonical project state, roadmaps, or file status.
-Without an eligible owner, report the proposed or blocked update in conversation. Do not start a worker only for bookkeeping.
+In `primary_only`, the primary may complete and check the eligible whole goal within authorization.
+In `delegate`, assign investigation, production, tests, integration, and authorized checkpoints to workers. Only assigned owners modify project state. A small outstanding step does not turn a delegated goal into a short goal.
 
-The manager may inspect instructions, rates, tool schemas, configuration, and budgets. It may coordinate and report progress.
-For a named evidence gap, contradiction, or changed input, it may inspect or perform the smallest authorized check.
-First specify scope and ownership of the check and resources. Do not repeat full research or suites or replace mandatory independent review.
-Publication requires applicable authority.
+The manager may read governing instructions, rates, tool configuration, and evidence needed for routing or acceptance. To resolve a named evidence gap, it may inspect the smallest relevant excerpt or artifact metadata. Assign execution of new checks to their owners. Do not repeat implementation, tests, or independent review yourself.
 
-If a worker, slot, tool, budget, permission, or user restriction prevents required delegation, record the blocker.
-Stop dependent operations. Continue independent authorized work within the selected mode and role.
-Do not take over production, expand authority, or change global model settings.
-For an operation only the primary can do, first obtain an explicit role change or worker access.
-For optional delegation, reassess with the router.
+If a required worker, slot, tool, budget, or permission is missing, record the blocker and continue independent authorized work. Do not take over the affected slice, bypass a restriction, change global settings, or add a manager layer. If an operation really requires the primary to act as executor, obtain explicit authority for that role change or give the worker authorized access. Publication needs applicable authority.
 
 ## Resolve nontrivial in-scope decisions
 
@@ -71,28 +59,22 @@ This skill cannot grant permissions or worker access. If absent, keep the manage
 
 ## Give assignments in delegate mode
 
-A slice has a defined result and acceptance criteria. Start with one worker. Keep coupled phases together within scope and permissions.
-Add workers only for useful independent slices or required review. Command, task, file, and role counts do not determine staffing.
-Honor explicit sequential requests within tool, permission, and budget limits.
-Use useful parallel work within concurrency and total-budget limits, including descendants.
+Group coupled phases in one owned slice. Parallelize ready independent slices and required reviews within actual permissions, concurrency and total budget (including descendants). Honor explicit sequential requests; do not assign workers by command/file count.
 
 For a complex change, use the existing contract, step, or brief. Make sure it gives the agreed design, invariants, and relevant edge cases. Refer to the applicable section in the assignment and state the acceptance criteria.
 
-Give each worker a short, independent assignment with these items:
+Send one runnable assignment per ready slice. A worker without the parent thread must know what to do, where it may act, and when to stop. Use these fields, not a full transcript:
 
-- Stable slice ID in the existing brief or plan; keep it throughout the slice.
-- Outcome, purpose, directory, and owner.
-- Exact writable paths or read-only scope, exclusions, rules, contracts, and essential evidence.
-- Exact required source paths and sections; the base directory for relative paths.
-- Dependencies and shared-resource owners; necessary process handles and artifact paths.
-- Execution limits, observable acceptance criteria, and checks.
-- Report language, separate deliverable language, and user overrides, even when defaults apply.
-- Required location format. Include the report fields from `Accept and integrate` directly in the assignment.
-- `Completion route`: `final response` if automatically forwarded; otherwise the actual destination and delivery channel.
+- `ID / outcome`: stable slice ID and one deliverable; rationale only if it changes the work.
+- `Scope`: project root and base revision; owner and role, exact writable paths or read-only boundary, relevant exclusions and authorization limits.
+- `Inputs`: essential accessible paths/sections and revisions; accepted dependencies, fixtures, shared-resource/interface/check owners. Refer to the existing contract instead of copying it.
+- `Accept`: artifact location/format and language if applicable; observable criteria with expected results and evidence, limits or stop conditions.
 
-Use supplied source paths; do not reconstruct them from basenames.
-After a missing-source error, compare the attempted and assigned paths. Correct only that error; do not guess a relocated file.
-If the source remains inaccessible, report the blocker. Do not claim dependent work complete. The manager may supply the essential excerpt under the rules below.
+Use the completion handoff below. Name a return destination only when it differs from native completion.
+
+For a linked follow-up, use the existing ID, baseline and only the relevant delta. Use the continuation reference before giving a reused worker a new slice.
+
+Use assigned paths exactly. On missing source, correct the path error without guessing a relocated file. If inaccessible, apply the excerpt/blocker rule below.
 
 Workers do not automatically receive the manager role.
 For nested delegation, explicitly give the worker an independent slice and a shared budget.
@@ -105,71 +87,33 @@ Assign shared-resource ownership or serialize access. Include databases, browser
 Different source files do not prove independence. Before edits, make sure scopes do not overlap. Keep other workers' changes.
 Do not make a worktree or user chat per slice.
 
-Assign one owner per shared interface and check, including integration and user-flow checks.
-Keep result fields and acceptance criteria stable during acceptance.
-Before an interface change, give producers and consumers the owner's instructions. Record affected dependencies and the new revision.
-Workers may prepare assigned work during the change. Accept only stable, identified interface and input revisions; reject mixed-revision evidence.
-Use earlier evidence only if the change cannot affect its inputs or conclusions.
+Assign one owner per shared interface/check. Keep criteria stable. Before interface changes, inform producers/consumers and record revision/dependencies. Accept only identified, compatible revisions; reuse evidence only when its inputs and conclusions are unaffected.
 
 For a user flow, specify the initial state, action, and expected state.
 Before execution, make sure that fixtures and necessary resources are available.
 For visual work, specify necessary cases, views, and resolution before workers pass images.
 
-## Reuse within the original slice
+## Reuse useful context
 
-Use native agent tools. A worker may continue only its original slice in the same context.
-Before follow-up, a task-bearing message, or reassignment, apply [worker continuation](references/worker-continuation.md). If the original scope or role differs or is uncertain, use a new worker.
+Use native agent tools. Apply [worker continuation and reuse](references/worker-continuation.md) before any new assignment or task-bearing follow-up. Continue an unchanged slice in place. An idle worker may take a related new slice only if the retained context is useful, bounded, and compatible; give it a new ID and acceptance criteria. Otherwise start a focused fresh worker. Never reuse an author for independent review of their own work.
 
 ## Limit communication
 
-Apply these rules to managers and workers. In assignments, include only the required language, source bindings, and location format.
-Write user-facing messages in Russian, with clear technical language. Use short sentences, active voice, one main idea per sentence, and consistent terms.
-ASD-STE100 applies to English; do not claim Russian conformity.
-Write all inter-agent messages in English. Apply ASD-STE100 to assignments, updates, handoffs, and reports.
-A worker's final report to the manager is inter-agent communication. Source language alone cannot override report language.
-Use the requested deliverable language for a separate artifact and the report language for its handoff.
-Keep exact quotations, identifiers, commands, code, paths, and diagnostic evidence, including their original language.
-These rules do not prescribe internal reasoning language. Explicit user language requirements take priority.
-For a requested ASD-STE100 conformance review, use the standard's rules and dictionary. Claim full conformity only after that review.
-Do not add a separate review to each message.
+Write user-facing messages in Russian unless requested otherwise. Write inter-agent messages in concise technical English using ASD-STE100 guidance, not claimed conformance. Honor explicit language requirements for the artifact and handoff; preserve exact commands, IDs, paths, and diagnostic text.
 
-Supply only essential slice context. Reference relevant existing background and instructions when the worker needs them and lacks them.
-If a necessary source is inaccessible, supply its essential excerpt. Do not make a briefing file only to avoid a short assignment.
-Keep rate tables, selection analysis, and team forecasts with the manager. Supply applicable resource limits, unless the worker owns budget work.
-Use concise handoffs with file references, diffs, or saved logs instead of full files, histories, or successful tool output.
+Keep budget comparisons and full transcripts with the manager. Give workers only their limits and relevant scope or revision changes. Use links to diffs, checks, or artifacts instead of copying them. If a required source is inaccessible, share only an authorized essential excerpt, without secrets or unrelated private data; otherwise mark the dependency blocked. For numeric source references, use tool-produced line numbers for that exact revision; otherwise use a stable identifier.
 
-For numeric references, use tool-produced line numbers for the exact file and revision, including blank lines.
-Number the source before selecting an excerpt. Do not infer source lines from combined output or diff positions.
-Use valid numbered evidence; otherwise read only the necessary range.
-When numeric lines are unnecessary, use a stable identifier or exact quotation. After source changes, refresh affected references.
-
-Send inter-agent updates for blockers, necessary decisions, scope changes, material findings, or necessary peer coordination.
-Give one completion handoff through the assigned route.
-If the runtime automatically forwards final responses, use that route unless the assignment explicitly names another destination or channel.
-The phrase "send the manager a handoff" alone does not change the route.
-Omit acknowledgments of delivery, repeated instructions, and duplicate summaries.
-Report results and acceptance evidence. Include causes only when they affect acceptance, next actions, or reusable knowledge.
-On follow-up, report changes, new evidence, and unresolved gaps. Reference unchanged accepted facts.
-Expand explanations only for unresolved acceptance questions or user requests. Keep the required user-update cadence with useful progress information.
-Keep contracts, essential evidence, failures, and material uncertainty when shortening messages.
+Start without an inter-agent acknowledgment. Send a mid-slice message only for a blocker, changed scope or dependency, material finding that changes a decision, or coordination needed to unblock work. Keep routine status, repeated instructions, and successful raw logs out of chat. User-facing acknowledgments and progress follow their own rules.
 
 ## Accept and integrate
 
-Require one handoff with these items:
+Send one completion handoff via native completion, or via the assigned alternate if it can replace native completion. If both destinations are required, share a reference instead of copying the report.
 
-- `done`, `partial`, or `blocked`.
-- Owned paths or read-only findings.
-- Exact checks and results, including the command and exit code where applicable.
-- The input and interface revisions for each check.
-- Checks not done, up to three evidence references, and remaining risk.
-- Available counters, with `unknown` or `lower-bound` where applicable.
+`ID / status` (`done`, `partial`, or `blocked`) · `result + revision` (artifact path or read-only finding, affected dependencies or outstanding resource claims if relevant) · `checks` (each criterion: `pass`, `fail`, `not run`, or `unknown`; exact command or check method, result or exit, input revision, up to three evidence references) · `remaining` (material limits, blocker and next action; omit if none).
+Use `done` only when all criteria assigned to the slice passed. Distinguish a worker check from independent acceptance. Link one evidence index if needed; never drop a failed or unverified criterion.
+Include actual model, effort, or usage only if required and verifiable; use `unknown` for material missing counters. On a follow-up, report only what changed and still matters. Accepted facts stay in the existing brief.
 
-Compare actual handoff evidence with acceptance criteria, including relevant diffs or artifact excerpts. A worker statement alone is insufficient.
-If a handoff reports a limitation that conflicts with the agreed contract, resolve it before independent acceptance review.
-Assign missing evidence to its owner when reuse remains valid.
-Do checks again only for a named gap, contradiction, changed input, or failure. Record that reason before assignment.
-Have the check owner start with the smallest affected area. After integration, assign the necessary overall check to its owner.
-After a local change, do it again only for an affected dependency or named gap.
+Match artifact evidence to criteria; a completion claim alone is insufficient. Resolve conflicting limitations before independent review. Return only ID, failed criterion, expected/actual, evidence, allowed change and recheck. Rerun only for a named gap, contradiction, changed dependency or failure; assign the smallest affected check, then the overall integration check when necessary.
 
 ### Accept defect corrections
 
@@ -188,7 +132,7 @@ Without new changes or evidence gaps, do not duplicate review.
 After two unsuccessful corrections of the same criterion, stop blind retries.
 Find the cause: result defect, unclear contract, test-system failure, or environment blocker.
 Keep the failure artifacts.
-Give the next worker the contract, expected and actual results, case, artifact, and previous attempts.
+Give the next worker the relevant contract, expected and actual result, failed case, and previous attempts by reference.
 Use the router before a material increase in effort or capability and before further starts after acceptance failure or forecast overrun.
 After a demonstrated correction, have the assigned owner do the affected acceptance check again.
 

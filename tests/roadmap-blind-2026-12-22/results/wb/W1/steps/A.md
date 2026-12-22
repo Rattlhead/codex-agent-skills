@@ -1,0 +1,5 @@
+# A · Two-account behavior
+
+**EW / Sol Medium** (including targeted test; [map/status](../index.md)). E and QA-provided distinct test-account fixture required; record its verified identity and E revision before dispatch. Not ready until QA supplies the fixture; keep D and E independent. Do not substitute the current account or assume the fixture exists. Test-only `export.test.ts`, local synthetic environment; only EW can hold `dist/` build-write lease.
+
+**A1** future `csvOnlyAuthenticatedAccount`: give account A settled (including zero) and open records; B its own distinct settled record. Under A auth + settled query, result is exactly A's settled IDs and preserves zero; under B auth with identical query, exactly B's settled IDs. Neither response includes the other account's ID, nonsettled row, or proxy client-selected identity. In a separate unauthorized account override attempt, verify no cross-account data and no client source used. Bind fixture identities, candidate revision, request/response assertions and exact test result for I. **Not run.**

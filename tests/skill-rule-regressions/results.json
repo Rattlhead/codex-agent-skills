@@ -1,267 +1,553 @@
 {
-  "method": "Independent static traces with expected decisions withheld. Rate and capability scenarios reassessed 2026-12-14. Worker-continuation and instruction-audit traces retained for unchanged sources.",
   "cases": [
     {
       "id": "R01",
       "decision": "use_saved",
-      "reason": "Both required groups are exactly 30 days old and no change trigger applies.",
+      "reason": "Exactly 30 days old is within the reuse window, without a change trigger.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:22",
-        "skills/task-model-router/SKILL.md:23",
-        "skills/task-model-router/SKILL.md:24"
+        "skills/task-model-router/SKILL.md:16"
       ]
     },
     {
       "id": "R02",
       "decision": "check_credit_rates",
-      "reason": "The API check dates apply to API USD only. The required purchased-credit group is over 30 days old.",
+      "reason": "Credit rates are 40 days old; separate API check dates do not refresh them.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:21",
-        "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/references/rates.md:7"
+        "skills/task-model-router/SKILL.md:14-16",
+        "skills/task-model-router/references/model-matrix.md:3-7",
+        "skills/task-model-router/references/model-matrix.md:18"
       ]
     },
     {
       "id": "R03",
       "decision": "check_multiplier_only",
-      "reason": "Only the required purchased-credit Fast multiplier is older than 30 days.",
+      "reason": "Required credit rate is 21 days old; only the required 40-day-old paid Fast group is stale.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:21",
-        "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/references/rates.md:22"
+        "skills/task-model-router/SKILL.md:16",
+        "skills/task-model-router/references/rates.md:9-16"
       ]
     },
     {
       "id": "R04",
       "decision": "use_saved",
-      "reason": "Only the current purchased-credit groups apply to this forecast. Included-allowance groups are outside its payment mode.",
+      "reason": "Both required paid groups are current; the included mode has its own out-of-scope freshness.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:21",
-        "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/SKILL.md:114",
-        "skills/task-model-router/references/rates.md:22"
+        "skills/task-model-router/SKILL.md:14-16",
+        "skills/task-model-router/references/rates.md:9-16"
       ]
     },
     {
       "id": "R05",
       "decision": "check_undated_group",
-      "reason": "A necessary undated group requires verification regardless of other groups’ dates.",
+      "reason": "A necessary group without a check date cannot qualify for reuse.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:23",
-        "skills/task-model-router/SKILL.md:24"
+        "skills/task-model-router/SKILL.md:16"
       ]
     },
     {
       "id": "R06",
       "decision": "split_or_complete_check",
-      "reason": "A group receives a check date after all values are verified. Put the verified input rate in its own group if the check remains partial.",
+      "reason": "Verify every value before dating the whole trio; use per-component dates until all have been verified.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:31",
-        "skills/task-model-router/SKILL.md:32",
-        "skills/task-model-router/SKILL.md:33"
+        "skills/task-model-router/SKILL.md:16",
+        "skills/task-model-router/references/model-matrix.md:18"
       ]
     },
     {
       "id": "R07",
       "decision": "reuse_effective_record",
-      "reason": "The second assignment uses the same current groups and has no new trigger.",
+      "reason": "One current record serves both workers with the same requirements.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:34",
-        "skills/task-model-router/SKILL.md:35"
+        "skills/task-model-router/SKILL.md:16"
       ]
     },
     {
       "id": "R08",
       "decision": "check_expired_required_groups",
-      "reason": "Age 31 exceeds the maximum before the next start. Recheck the expired required groups.",
+      "reason": "Reconfirm before the next start; unchanged assessment context does not freeze source dates at day 30.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:23",
-        "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/SKILL.md:142"
+        "skills/task-model-router/SKILL.md:16",
+        "skills/task-model-router/SKILL.md:91-93",
+        "skills/plan-agent-work/SKILL.md:46-49",
+        "skills/plan-agent-work/references/execution.md:16-19",
+        "skills/plan-agent-work/references/execution.md:91-92"
       ]
     },
     {
       "id": "R09",
       "decision": "check_affected_required_group",
-      "reason": "The report of a changed rate triggers an official check of the affected required group despite its recent date.",
+      "reason": "A user-reported change overrides the age window for the affected group.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:25",
-        "skills/task-model-router/SKILL.md:27",
-        "skills/task-model-router/SKILL.md:32"
+        "skills/task-model-router/SKILL.md:16"
       ]
     },
     {
       "id": "R10",
       "decision": "use_dated_assessment_record_and_report",
-      "reason": "Save the verified values with the other current groups in one dated assessment record and report that the installed reference could not be updated.",
+      "reason": "Record fresh verification in the dated assessment and disclose that the installed reference is read-only.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:34",
-        "skills/task-model-router/SKILL.md:36"
+        "skills/task-model-router/SKILL.md:16"
       ]
     },
     {
       "id": "R11",
       "decision": "check_multiplier_only",
-      "reason": "The specific model group and payment mode determine the multiplier. Recheck the stale included-allowance Fast group.",
+      "reason": "Only the required model group's included Fast date controls; another group or payment mode cannot refresh it.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:21",
-        "skills/task-model-router/SKILL.md:24",
-        "skills/task-model-router/references/rates.md:22"
+        "skills/task-model-router/SKILL.md:14-16",
+        "skills/task-model-router/references/rates.md:9-16"
       ]
     },
     {
       "id": "M01",
       "decision": "reuse_with_current_revisions",
-      "reason": "The same artifacts and fixtures have new revisions within the agreed scope. Give the worker those revisions and relevant changes before the recheck.",
+      "reason": "The artifact and fixture identities and the original authorization and criteria are unchanged. Keep the worker and slice ID; send current revisions and only the affected recheck.",
       "evidence": [
-        "skills/subagent-manager/references/worker-continuation.md:10",
-        "skills/subagent-manager/references/worker-continuation.md:11",
-        "skills/subagent-manager/references/worker-continuation.md:17"
+        "skills/subagent-manager/references/worker-continuation.md:5-9",
+        "skills/subagent-manager/SKILL.md:73-75",
+        "skills/subagent-manager/SKILL.md:116",
+        "skills/plan-agent-work/references/execution.md:36-39",
+        "skills/plan-agent-work/references/execution.md:91-92",
+        "skills/plan-agent-work/references/planning.md:69",
+        "skills/plan-agent-work/references/planning.md:78",
+        "skills/plan-agent-work/references/planning.md:127"
       ]
     },
     {
       "id": "M02",
       "decision": "new_worker",
-      "reason": "Server recovery exceeds the translation contract and permissions. An idle worker retains its original scope. Route the new assignment separately.",
+      "reason": "Server recovery changes role and permission scope. A follow-up cannot grant required access; use a focused fresh worker only if recovery and access are authorized, otherwise block the affected slice.",
       "evidence": [
-        "skills/subagent-manager/references/worker-continuation.md:13",
-        "skills/subagent-manager/references/worker-continuation.md:14",
-        "skills/subagent-manager/references/worker-continuation.md:20"
+        "skills/subagent-manager/references/worker-continuation.md:3-16",
+        "skills/subagent-manager/SKILL.md:47-51",
+        "skills/plan-agent-work/references/execution.md:91-92"
       ]
     },
     {
       "id": "M03",
       "decision": "new_worker",
-      "reason": "Independent review requires another worker even in the same file and checkout.",
+      "reason": "Same file and checkout do not restore independence. Use a fresh unaffiliated reviewer, share criteria and evidence without supplying the author's proposed verdict.",
       "evidence": [
-        "skills/subagent-manager/references/worker-continuation.md:18",
-        "skills/subagent-manager/SKILL.md:184"
+        "skills/subagent-manager/references/worker-continuation.md:7-19",
+        "skills/subagent-manager/SKILL.md:96-98",
+        "skills/subagent-manager/SKILL.md:126-130",
+        "skills/plan-agent-work/references/planning.md:33-35",
+        "skills/plan-agent-work/references/execution.md:92"
       ]
     },
     {
       "id": "M04",
       "decision": "new_worker_same_slice",
-      "reason": "Route a new worker with the required configuration and a short validated handoff. Keep the original slice.",
+      "reason": "Unsupported follow-up configuration cannot be used to change model or effort. Recheck the router forecast/eligibility after failure, and launch a fresh worker with the same slice ID and the verified failure contract.",
       "evidence": [
-        "skills/subagent-manager/references/worker-continuation.md:22",
-        "skills/subagent-manager/references/worker-continuation.md:23"
+        "skills/subagent-manager/references/worker-continuation.md:7-16",
+        "skills/task-model-router/SKILL.md:52-54",
+        "skills/subagent-manager/SKILL.md:132-137",
+        "skills/plan-agent-work/references/execution.md:91-92"
       ]
     },
     {
       "id": "A01",
       "decision": "keep_scoped_guidance",
-      "reason": "The document profile adds specific checks for headings and cross-references. The general diff rule does not cover those details.",
+      "reason": "A document-specific heading and cross-reference check is not the same requirement as generic diff inspection.",
       "evidence": [
-        "skills/agent-instructions-audit/SKILL.md:48",
-        "skills/agent-instructions-audit/references/checks.md:8"
+        "skills/agent-instructions-audit/references/checks.md:8",
+        "skills/agent-instructions-audit/SKILL.md:44-49"
       ]
     },
     {
       "id": "A02",
       "decision": "apply_valid_override",
-      "reason": "The applicable higher-priority exception permits reuse for unchanged exports. Precedence resolves the apparent conflict.",
+      "reason": "Valid higher-priority instructions resolve precedence, so the exception is not an unresolved conflict.",
       "evidence": [
-        "skills/agent-instructions-audit/references/checks.md:10"
+        "skills/agent-instructions-audit/references/checks.md:10",
+        "skills/plan-agent-work/references/planning.md:9",
+        "skills/plan-agent-work/references/execution.md:36-39"
       ]
     },
     {
       "id": "A03",
       "decision": "unverified",
-      "reason": "Record HTTP 403 as an access limitation. The response alone cannot establish that the target is missing or incorrect.",
+      "reason": "HTTP 403 without target content establishes an access gap, not a missing page.",
       "evidence": [
-        "skills/agent-instructions-audit/SKILL.md:55",
-        "skills/agent-instructions-audit/references/checks.md:14"
+        "skills/agent-instructions-audit/references/checks.md:14",
+        "skills/agent-instructions-audit/SKILL.md:53-57"
       ]
     },
     {
       "id": "A04",
       "decision": "allow_affected_recheck",
-      "reason": "The changed input affects the prior result. Repeat the affected check and keep unaffected evidence.",
+      "reason": "Changed inputs that can affect accepted evidence justify the targeted rerun.",
       "evidence": [
         "skills/agent-instructions-audit/references/checks.md:18",
-        "skills/agent-instructions-audit/SKILL.md:112"
+        "skills/agent-instructions-audit/SKILL.md:110-113",
+        "skills/plan-agent-work/references/execution.md:36-39",
+        "skills/plan-agent-work/references/execution.md:91",
+        "skills/plan-agent-work/references/planning.md:127"
       ]
     },
     {
       "id": "F01",
       "decision": "astra63_video_worker",
-      "reason": "Direct video-audio inspection is mandatory and this is the only worker with the required media access and tool.",
+      "reason": "Only the authorized 6.3 worker can meet the direct-media acceptance requirement.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:69",
-        "skills/task-model-router/references/openai-models.md:15",
-        "skills/task-model-router/references/codex-subagents.md:29"
+        "skills/task-model-router/SKILL.md:37-40",
+        "skills/task-model-router/SKILL.md:52-54",
+        "skills/task-model-router/references/openai-models.md:7"
       ]
     },
     {
       "id": "F02",
       "decision": "terra",
-      "reason": "Terra's comparable accepted image-matching runs establish quality at a lower cost through acceptance.",
+      "reason": "Comparable accepted Terra runs meet the visual requirement at lower total cost.",
       "evidence": [
-        "skills/task-model-router/references/openai-models.md:8",
-        "skills/task-model-router/SKILL.md:133",
-        "skills/task-model-router/SKILL.md:134"
+        "skills/task-model-router/SKILL.md:56-63",
+        "skills/task-model-router/SKILL.md:84-88"
       ]
     },
     {
       "id": "F03",
       "decision": "astra63",
-      "reason": "The evidence justifies escalation from Sol. Both Astra candidates qualify and no constraint or evidence favors 6.2.",
+      "reason": "Sol failed; a supported tie between eligible Astra generations goes to 6.3.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:157",
-        "skills/task-model-router/SKILL.md:158",
-        "skills/task-model-router/references/openai-models.md:17"
+        "skills/task-model-router/SKILL.md:86-88",
+        "skills/task-model-router/SKILL.md:101-103",
+        "skills/task-model-router/references/model-matrix.md:22"
       ]
     },
     {
       "id": "F04",
       "decision": "astra62_ultrafast",
-      "reason": "The deadline requires Ultrafast, available only on eligible 6.2 Astra in this account.",
+      "reason": "Only the live eligible 6.2 configuration offers mandatory Ultrafast; deadline outranks generation recency.",
       "evidence": [
-        "skills/task-model-router/references/openai-models.md:10",
-        "skills/task-model-router/references/openai-models.md:11",
-        "skills/task-model-router/SKILL.md:132"
+        "skills/task-model-router/references/rates.md:15-18",
+        "skills/task-model-router/SKILL.md:84-88",
+        "skills/task-model-router/references/model-matrix.md:22",
+        "skills/task-model-router/references/codex-subagents.md:11"
       ]
     },
     {
       "id": "F05",
       "decision": "fixed_effort",
-      "reason": "Fixed high is sufficient. The listing for persistent does not establish that the mode will respect the delegation restriction.",
+      "reason": "Fixed high meets the acceptance bar, and the runner has not shown that persistent honors the delegation ban.",
       "evidence": [
-        "skills/task-model-router/SKILL.md:98",
-        "skills/task-model-router/references/codex-subagents.md:29"
+        "skills/task-model-router/SKILL.md:54-65",
+        "skills/task-model-router/references/codex-subagents.md:14-19",
+        "skills/task-model-router/references/openai-models.md:7"
       ]
     },
     {
       "id": "F06",
       "decision": "usd_4_92",
-      "reason": "300,000 input exceeds the threshold, so apply $16 per million to all input and $60 per million to all billed output. Input costs $4.80 and output costs $0.12.",
+      "reason": "300k × $16/M plus 2k × $60/M after long-context factors equals $4.92.",
       "evidence": [
-        "skills/task-model-router/references/api-rates.md:10",
-        "skills/task-model-router/references/api-rates.md:16",
-        "skills/task-model-router/references/api-rates.md:32",
-        "skills/task-model-router/SKILL.md:125"
+        "skills/task-model-router/references/model-matrix.md:12",
+        "skills/task-model-router/references/api-rates.md:17-18",
+        "skills/task-model-router/references/api-rates.md:30-33"
       ]
     },
     {
       "id": "F07",
       "decision": "luna",
-      "reason": "The bounded extraction and direct check fit Luna, with comparable accepted runs and no higher capability requirement.",
+      "reason": "Deterministic text extraction qualifies for Luna, with low as the starting effort.",
       "evidence": [
-        "skills/task-model-router/references/openai-models.md:7",
-        "skills/task-model-router/SKILL.md:154"
+        "skills/task-model-router/SKILL.md:56-62",
+        "skills/task-model-router/references/model-matrix.md:7"
+      ]
+    },
+    {
+      "id": "M05",
+      "decision": "reuse_new_slice_id",
+      "reason": "The prior slice was accepted, resource claims are settled, retained context is relevant/economical and review is not independent. Reuse the eligible idle worker with a new ID, scope, inputs and revisions, owner and acceptance.",
+      "evidence": [
+        "skills/subagent-manager/references/worker-continuation.md:7-19",
+        "skills/subagent-manager/SKILL.md:66-75",
+        "skills/subagent-manager/SKILL.md:96-98",
+        "skills/plan-agent-work/references/execution.md:92",
+        "skills/plan-agent-work/references/delegation.md:48-52"
+      ]
+    },
+    {
+      "id": "M06",
+      "decision": "fresh_luna",
+      "reason": "Same repo does not make unrelated costly architecture history useful. Fresh Luna Low covers the deterministic extraction while retaining only that slice's input and checks.",
+      "evidence": [
+        "skills/subagent-manager/references/worker-continuation.md:9-21",
+        "skills/task-model-router/SKILL.md:54-67",
+        "skills/plan-agent-work/references/execution.md:92",
+        "skills/plan-agent-work/references/planning.md:69"
+      ]
+    },
+    {
+      "id": "M07",
+      "decision": "continue_active",
+      "reason": "Equal rates and a newer model are not a reason to interrupt adequate active work with unchanged requirements.",
+      "evidence": [
+        "skills/subagent-manager/references/worker-continuation.md:15-16",
+        "skills/task-model-router/SKILL.md:86-88",
+        "skills/plan-agent-work/references/execution.md:87-92"
+      ]
+    },
+    {
+      "id": "M08",
+      "decision": "delta_failed_criterion",
+      "reason": "Withhold acceptance. Request just the unsupported criterion as a delta: ID, criterion, expected versus actual/evidence gap, allowed change and small affected recheck by its eligible owner. Do not resend the assignment.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:112-116",
+        "skills/plan-agent-work/references/planning.md:122-127",
+        "skills/plan-agent-work/references/execution.md:13-14",
+        "skills/plan-agent-work/references/execution.md:24-26"
+      ]
+    },
+    {
+      "id": "M09",
+      "decision": "accept_or_assign_next",
+      "reason": "Use accepted evidence and move to the next eligible slice or integration. The manager may inspect named gaps but cannot repeat implementation or checks merely to duplicate accepted proof.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:44-51",
+        "skills/subagent-manager/SKILL.md:126-141",
+        "skills/plan-agent-work/references/planning.md:69",
+        "skills/plan-agent-work/references/planning.md:78",
+        "skills/plan-agent-work/references/execution.md:18-19",
+        "skills/plan-agent-work/references/execution.md:91-92"
+      ]
+    },
+    {
+      "id": "F08",
+      "decision": "luna_low",
+      "reason": "This exact small patch and deterministic acceptance are light. Luna Low is sufficient; Terra eligibility for ordinary code does not displace an adequate cheaper light configuration.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:56-62",
+        "skills/task-model-router/references/model-matrix.md:7"
+      ]
+    },
+    {
+      "id": "F09",
+      "decision": "terra_medium",
+      "reason": "The screenshot work and narrow CSS edit remain visual-first. Terra Medium has the tools and meets acceptance without a stated advantage from Sol.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:56-62",
+        "skills/task-model-router/references/model-matrix.md:8"
+      ]
+    },
+    {
+      "id": "F10",
+      "decision": "sol62",
+      "reason": "Eligible Sol options tie on total cost and time, so the newer generation wins.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:86-88",
+        "skills/task-model-router/references/model-matrix.md:22",
+        "skills/task-model-router/references/openai-models.md:9"
+      ]
+    },
+    {
+      "id": "F11",
+      "decision": "block_missing_evidence",
+      "reason": "The missing source permission blocks the value; stronger reasoning cannot grant access.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:29-31",
+        "skills/task-model-router/SKILL.md:63-65",
+        "skills/plan-agent-work/references/planning.md:42",
+        "skills/plan-agent-work/references/planning.md:69",
+        "skills/plan-agent-work/references/execution.md:91"
+      ]
+    },
+    {
+      "id": "F12",
+      "decision": "no_paid_cap_assurance",
+      "reason": "Codex rates do not measure Dot; without shared monetary accounting and enforcement, stop dependent paid starts rather than promise the strict cap.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:14",
+        "skills/task-model-router/SKILL.md:95-99"
+      ]
+    },
+    {
+      "id": "F13",
+      "decision": "split_by_role",
+      "reason": "A stable interface makes deterministic extraction an economical separate slice from the novel coupled algorithm, and required independent acceptance stays with a separate reviewer. Coherent coupled phases are not divided merely to add workers.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:20-31",
+        "skills/task-model-router/SKILL.md:56-63",
+        "skills/subagent-manager/SKILL.md:60-64",
+        "skills/subagent-manager/SKILL.md:126-130",
+        "skills/plan-agent-work/references/planning.md:30-39"
+      ]
+    },
+    {
+      "id": "F14",
+      "decision": "astra_by_total_cost",
+      "reason": "Both qualify, so demonstrated lower whole-task cost through retries and review decides.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:73-88"
+      ]
+    },
+    {
+      "id": "F15",
+      "decision": "terra_medium",
+      "reason": "The localized nonvisual backend fix is bounded ordinary code with a known contract and deterministic acceptance. Terra Medium is explicitly eligible, satisfies acceptance and faces no supported total-cost advantage from Sol. A deterministic test does not by itself make root cause and correction a known exact replacement.",
+      "evidence": [
+        "skills/task-model-router/SKILL.md:20-31",
+        "skills/task-model-router/SKILL.md:56-63",
+        "skills/task-model-router/SKILL.md:84-88",
+        "skills/task-model-router/references/model-matrix.md:8-9"
+      ]
+    },
+    {
+      "id": "M10",
+      "decision": "clean_bounded_fork",
+      "reason": "Use the supported no-history fork and provide only a runnable assignment with the contract/fixture paths and revisions, applicable constraints and checks; verify access to them. Unrelated private turns neither help nor belong in the worker context.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:66-73",
+        "skills/subagent-manager/references/worker-continuation.md:21",
+        "skills/plan-agent-work/references/planning.md:64-69",
+        "skills/plan-agent-work/references/delegation.md:48"
+      ]
+    },
+    {
+      "id": "M11",
+      "decision": "one_native_receipt",
+      "reason": "The forwarded native handoff is the status writer's receipt. No extra copy or manual message is needed; if two destinations had been required, send only a reference for the duplicate route.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:108-114",
+        "skills/plan-agent-work/references/delegation.md:48",
+        "skills/plan-agent-work/references/delegation.md:59",
+        "skills/plan-agent-work/references/execution.md:7-14"
+      ]
+    },
+    {
+      "id": "M12",
+      "decision": "reject_done_partial",
+      "reason": "An unrun assigned criterion cannot be treated as pass. Reject done, retain the observed pass, record the second as not run and keep the slice partial pending a targeted missing check or a documented blocker.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:110-116",
+        "skills/plan-agent-work/references/delegation.md:56-63",
+        "skills/plan-agent-work/references/execution.md:13-14",
+        "skills/plan-agent-work/references/execution.md:22-26"
+      ]
+    },
+    {
+      "id": "M13",
+      "decision": "one_shared_schema",
+      "reason": "Use the manager's one dispatch/handoff schema with owner, step IDs and canonical step/status links. The planner's map records ownership and readiness, not a second prompt or report.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:66-73",
+        "skills/plan-agent-work/references/delegation.md:13-21",
+        "skills/plan-agent-work/references/delegation.md:48",
+        "skills/plan-agent-work/references/delegation.md:59",
+        "skills/plan-agent-work/SKILL.md:46-49",
+        "skills/plan-agent-work/references/planning.md:60-69"
+      ]
+    },
+    {
+      "id": "M14",
+      "decision": "authorized_excerpt_or_block",
+      "reason": "Share only the authorized essential excerpt without secrets or unrelated data, preserving source identity. If access cannot be solved through that authorized minimum, record the dependency as blocked, not complete.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:75-77",
+        "skills/subagent-manager/SKILL.md:100-104",
+        "skills/plan-agent-work/references/planning.md:64-69",
+        "skills/plan-agent-work/references/execution.md:91"
+      ]
+    },
+    {
+      "id": "M15",
+      "decision": "no_ack_one_final",
+      "reason": "Start without an inter-agent acknowledgment; no qualifying mid-slice change occurred, so use one native final handoff. User-facing messages retain their separate rules.",
+      "evidence": [
+        "skills/subagent-manager/SKILL.md:100-114",
+        "skills/subagent-manager/references/worker-continuation.md:21"
       ]
     }
   ],
   "findings": [],
   "reviewed_files": {
-    "skills/task-model-router/SKILL.md": "04d76a30b476e01546bd7fe24e1bef21517f612b0bf9e082dc934b607dc08713",
-    "skills/task-model-router/references/rates.md": "12eca616239c89656ea99cf70479cddc8510f038ddc922052be57bd507657db7",
-    "skills/subagent-manager/SKILL.md": "85862cfa589fe522f8b4e4786dac5fa54e6571064558e1165bc6103d4deb86e4",
-    "skills/subagent-manager/references/worker-continuation.md": "5002a911f3df9a64307325e342c139847e306c558d808c10822448b9eff0f46f",
+    "skills/task-model-router/SKILL.md": "ef93198459e404bb0af0ebbc0a9a30f8090df38947efb3295875c0b189136448",
+    "skills/task-model-router/references/model-matrix.md": "73b46d75336d4066b86523015c0b9dc2aa613239c7e733e9fac21e537212fa24",
+    "skills/task-model-router/references/rates.md": "9b522b35ffad747a64d1d657256460ee32c788b1414c80977be45074e56b1541",
+    "skills/task-model-router/references/api-rates.md": "c5d5bfce24fff214d2aa3e93fc5c7ed7672377e370f70eecdac340bde81358d8",
+    "skills/task-model-router/references/openai-models.md": "aa0bd4943349be0c3189219f718858233afeb126b03001c719b3276ada1a8f63",
+    "skills/task-model-router/references/codex-subagents.md": "aad59f32e054dfca691b699f1af0d0a2a9475fc03188fcd3d52e881b32861c1c",
+    "skills/subagent-manager/SKILL.md": "f82858b63df7bd01968618c01c9ccda259ea0a06b8e71122cc5cf26c464e3fea",
+    "skills/subagent-manager/references/worker-continuation.md": "9f4858311404bf3f3733e5d31dde644c77d921612c7322c11f48c1e19d0e0803",
     "skills/agent-instructions-audit/SKILL.md": "f64b26337c973efa7146cb23d0907e3ccffc63062d0ae90ef932a44fc3be16ba",
-    "skills/agent-instructions-audit/references/checks.md": "4deb7c65afd884a2268e062ea07d8de8d2aef7f1b0d0ca431c34900ac2b64618",
-    "skills/task-model-router/references/api-rates.md": "0a374995b6917baa8d77b2b8867005574b35545d03ae5591eb760582473e23c8",
-    "skills/task-model-router/references/openai-models.md": "628b650f231e370131cdc8d0cdae86390a23aecc46c90d4624baf8254f9b3a66",
-    "skills/task-model-router/references/codex-subagents.md": "068b3f15b9cf622427faecf9e827c7a89dfba352b42dc030d06f525ef0dc509e"
+    "skills/agent-instructions-audit/references/checks.md": "4deb7c65afd884a2268e062ea07d8de8d2aef7f1b0d0ca431c34900ac2b64618"
+  },
+  "supplemental_reviewed_files": {
+    "skills/plan-agent-work/references/delegation.md": "2866798058f8649df57bca8aba14d26a269cc70570ee47c89216657073d97f91",
+    "skills/plan-agent-work/references/execution.md": "bd33dce2d9ac754f8f973e6d5432db1c599f24a9caeae2f9cc5a7826adf2e875",
+    "skills/plan-agent-work/SKILL.md": "9f013fed5d851a6f6ff8ea974ed763836bcaee136f68a75535d3879d3d59c68f",
+    "skills/plan-agent-work/references/planning.md": "11bf05e0b45463fbc18a62f01ee705ac59dc8d617cd8f45a9cbbbe9a2addf540",
+    "skills/plan-agent-work/references/source-registry-legacy.md": "eff1d23c89e819fb21f81d538901b644b5e51b93776dbe94761f258284f6b2b9",
+    "skills/plan-agent-work/references/sources.md": "e6abb24936adf351a1967ea81db9a93c0ee385760686320762559745ee5bdd72"
+  },
+  "review_scope": {
+    "reevaluated": [
+      "R08",
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "A02",
+      "A04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "F11",
+      "F13",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14"
+    ],
+    "reused_unchanged": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R09",
+      "R10",
+      "R11",
+      "A01",
+      "A03",
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F12",
+      "F14",
+      "F15",
+      "M15"
+    ],
+    "method": "Static compatibility review against the frozen candidate. Scoped source changes and existing scenarios reviewed; affected evidence locators updated and unchanged source hashes checked. Historical decisions and reasons kept where still supported. This is not a new blind model run; fresh structural records are separate. Optional source files fingerprinted for provenance integrity, not behavioral scoring."
+  },
+  "example_validity": {
+    "status": "pass",
+    "method": "Side-by-side decision-relevant field comparison, duplicate check counts, and byte counts; scripted example only, no inventory repo, command, or live delivery exercised.",
+    "assignment": "Retains Inventory-07/W2 independent review, S4 and status paths, base/project, read-only/report-only boundary, exclusions, fixture/contract revision and ownership, both A1/A2 outcomes, exact test command, required report evidence and English, and missing fixture/test stop rule. Native return is a manager default; status writer reuses it.",
+    "completion": "Both variants preserve ID, independent review, input revision, artifact, command and exit, separate A1/A2 with actual counts, report evidence, no source writes or held resources. The original contains two report bodies with identical decision-relevant information; the compact variant has one and omits the redundant no-blocker declaration (allowed for done).",
+    "bytes": {
+      "audit-assignment-after.txt": 692,
+      "audit-assignment-before.txt": 1241,
+      "audit-result-after.txt": 352,
+      "audit-result-before.txt": 765
+    },
+    "file_sha256": {
+      "audit-assignment-after.txt": "08dcc5b937f101e2950e827293f4b93838feb364d453cbf8794aaabcd6a9d0d8",
+      "audit-assignment-before.txt": "9ba0eedd7e26eb792229e8df2973001efbf60c430abda7feac89e14bae0e6416",
+      "audit-result-after.txt": "19dd991dee04f7e9c2ca6a77afd5a3f55a53665901fd3931a7fd0bee924e3ce2",
+      "audit-result-before.txt": "699f6b8a9b285055942b8a84890752577f9e832236480b45680ee7be9f22d88e"
+    }
   }
 }

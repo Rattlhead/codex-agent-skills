@@ -1,0 +1,7 @@
+PASS 6 Markdown files; 15 package-local links/anchors; 51 byte-preserved legacy entries; both Git patches reproduced candidate byte-for-byte; metadata unchanged
+9f013fed5d851a6f6ff8ea974ed763836bcaee136f68a75535d3879d3d59c68f  SKILL.md
+2866798058f8649df57bca8aba14d26a269cc70570ee47c89216657073d97f91  references/delegation.md
+bd33dce2d9ac754f8f973e6d5432db1c599f24a9caeae2f9cc5a7826adf2e875  references/execution.md
+11bf05e0b45463fbc18a62f01ee705ac59dc8d617cd8f45a9cbbbe9a2addf540  references/planning.md
+eff1d23c89e819fb21f81d538901b644b5e51b93776dbe94761f258284f6b2b9  references/source-registry-legacy.md
+e6abb24936adf351a1967ea81db9a93c0ee385760686320762559745ee5bdd72  references/sources.md

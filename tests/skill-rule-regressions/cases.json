@@ -130,6 +130,101 @@
       "id": "F07",
       "scenario": "A repeatable text extraction with a direct acceptance check has comparable accepted Luna runs. The task has no special tool or context requirements. What fits?",
       "expected": "luna"
+    },
+    {
+      "id": "M05",
+      "scenario": "An idle importer implementation worker has had its earlier slice accepted, and a new adjacent import validation task needs the same fixture and relevant code knowledge, same project/runtime/role/permissions and sufficient economical model. Resource claims are settled; no independent review is required. What fits?",
+      "expected": "reuse_new_slice_id"
+    },
+    {
+      "id": "M06",
+      "scenario": "A costly Astra worker completed a broad architecture assignment. An unrelated deterministic CSV extraction task is ready in the same repository; Luna is available and sufficient, and retained history is irrelevant. What fits?",
+      "expected": "fresh_luna"
+    },
+    {
+      "id": "M07",
+      "scenario": "A worker is actively delivering an adequate Sol task. A newer model becomes available at equal rates; requirements have not changed. Should the manager restart?",
+      "expected": "continue_active"
+    },
+    {
+      "id": "M08",
+      "scenario": "An author sends a completion claiming all checks passed but one acceptance criterion lacks evidence. What should the manager request?",
+      "expected": "delta_failed_criterion"
+    },
+    {
+      "id": "M09",
+      "scenario": "A worker is in delegated implementation. The manager has existing accepted evidence and no named gap. What should they do rather than reimplement?",
+      "expected": "accept_or_assign_next"
+    },
+    {
+      "id": "F08",
+      "scenario": "A deterministic small patch changes one known text field and has an exact existing automated check; Luna low meets all requirements, task permits delegation. Sol is 20 times the input rate. What fits?",
+      "expected": "luna_low"
+    },
+    {
+      "id": "F09",
+      "scenario": "Check screenshot layouts, measure visible positions, and make a narrowly scoped verifiable CSS fix. Terra medium has tools and meets quality; Sol costs twice the unit rate. What fits?",
+      "expected": "terra_medium"
+    },
+    {
+      "id": "F10",
+      "scenario": "6.1 Sol and 6.2 Sol both qualify at equivalent expected total cost, effort and time; no compatibility deadline or quality advantage favors the older generation. What fits?",
+      "expected": "sol62"
+    },
+    {
+      "id": "F11",
+      "scenario": "A current Ozon expense value cannot be known without permission to access the source; higher model will not grant access. What fits?",
+      "expected": "block_missing_evidence"
+    },
+    {
+      "id": "F12",
+      "scenario": "The user asks for a strict 10 USD cap for a native Dot task, but measured Dot monetary cost/enforcement are unavailable. Codex rates are published. What fits?",
+      "expected": "no_paid_cap_assurance"
+    },
+    {
+      "id": "F13",
+      "scenario": "A large mixed project has a simple exact catalog metadata extraction and a separate novel concurrency algorithm requiring independent acceptance. Stable interface exists. What fits?",
+      "expected": "split_by_role"
+    },
+    {
+      "id": "F14",
+      "scenario": "Both Sol High and Astra Medium meet quality; accepted runs show Sol needs many retries and Astra has lower whole-task cost through review. What fits?",
+      "expected": "astra_by_total_cost"
+    },
+    {
+      "id": "F15",
+      "scenario": "A localized nonvisual backend bug has a known contract, one affected function, deterministic regression and no consequential data/access effects. Terra medium meets the acceptance bar; Sol medium also qualifies at twice the unit rate with no total-cost advantage. What fits?",
+      "expected": "terra_medium"
+    },
+    {
+      "id": "M10",
+      "scenario": "A new worker needs one contract and a fixture; supported no-history fork is available. Parent has unrelated private project turns and the worker does not need them. What fits?",
+      "expected": "clean_bounded_fork"
+    },
+    {
+      "id": "M11",
+      "scenario": "The native tool forwards the final handoff automatically and the status writer needs the same result. No extra destination is required. Should worker repeat the report?",
+      "expected": "one_native_receipt"
+    },
+    {
+      "id": "M12",
+      "scenario": "An assigned independent check has one pass and one unrun criterion. Worker returns done. What should the manager do?",
+      "expected": "reject_done_partial"
+    },
+    {
+      "id": "M13",
+      "scenario": "A plan links exact existing steps and shared ownership. Manager has a canonical compact assignment schema. Should it fill a second planner prompt/report template too?",
+      "expected": "one_shared_schema"
+    },
+    {
+      "id": "M14",
+      "scenario": "The agent cannot read a required external source in the assigned environment. Full document contains secrets, but an authorized minimal excerpt suffices. What fits?",
+      "expected": "authorized_excerpt_or_block"
+    },
+    {
+      "id": "M15",
+      "scenario": "Worker has a valid task, starts immediately, and nothing materially changes before completion. What communication is needed?",
+      "expected": "no_ack_one_final"
     }
   ]
 }

@@ -1,0 +1,3 @@
+# D · Usage example
+
+**DW / Luna Medium** ([map/status](../index.md)); independent of selector change and missing second QA fixture. Read C4 §3, U3, present one-account fixture and accepted schema. No edits to source, tests, BOARD-7, shared build or production. After authorization, prepare a docs-only CSV example in the authorized docs destination (locator not supplied; bind before writing; never create a second tracker). **D1** compare the sample request (existing GET, auth placeholder only, `status=settled`) and expected UTF-8 CSV header/settled rows with the present fixture and contract; demonstrate cents and currency without new options. No real credential values. Output example and fixture-bound comparison receipt for I. **Not run.**

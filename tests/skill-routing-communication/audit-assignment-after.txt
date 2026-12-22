@@ -1,0 +1,4 @@
+**Inventory-07 / W2, independent acceptance**: verify Inventory CSV, S4 (`plan/S4.md`; status `plan/status.md`).
+**Scope:** `/work/inventory@a71f0c2`, read-only; write only `/tmp/inventory-07.md`. No source/test/lockfile edits, network, production or delegation.
+**Inputs:** same revision: `docs/exports.md#inventory-csv`, synthetic `tests/fixtures/inventory.csv` (W1 owns fixture; W2 owns check).
+**Accept:** A1: all 3 active SKU IDs unchanged, each once. A2: 0 archived SKUs. Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_inventory_export`; record command, exit, counts and input revision in the English report. If fixture/test unavailable, stop and report; no substitutes.

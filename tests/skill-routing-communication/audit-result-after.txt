@@ -1,0 +1,2 @@
+**Inventory-07 / done (independent acceptance)** · `/tmp/inventory-07.md`, input `a71f0c2`; only report written, no resources held.  
+**Checks:** `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_inventory_export` exit 0. A1 pass: 3 original active IDs, each once. A2 pass: 0 archived IDs. Report records command, counts and fixture revision.

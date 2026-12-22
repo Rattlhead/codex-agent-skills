@@ -1,0 +1,3 @@
+# R · Independent D1 report
+
+**RW / Luna Medium**, [map/status](../index.md). After authorized to produce report, bind read-only approved D1 SHA `aa11` and T2 §4; report back to owner at authorized report destination (not supplied, bind before writing). Do not access staging/Git index, touch vendor, inspect D2, import rows or mutate sources. Fixture not present in benchmark; no data invented. **R1** produce source-bound counts and categories from D1, including rows lacking supplier code annotated `UNKNOWN`; separate observed data and limitations, recompute counts read-only and confirm no DB activity. Evidence: D1 identity, report version and reproducible read-only comparison. **Not run.**
