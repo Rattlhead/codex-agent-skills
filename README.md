@@ -2,7 +2,7 @@
 
 Эта ветка предназначена для Codex. Для OpenCode V2 с DeepSeek используйте [отдельную ветку](https://github.com/Rattlhead/codex-agent-skills/tree/opencode-deepseek/opencode).
 
-Девять навыков помогают планировать работу, выбирать минимально достаточную модель и усилие с учётом полной стоимости, координировать субагентов, проводить аудит, работать с тестами и улучшать инструкции. Дорожная карта связывает требования и управляющие источники с задачами, действиями, критериями и доказательствами; при возобновлении сохраняет подтверждённые результаты и не повторяет ожидающие операции. Нативная ветка OpenCode использует отдельный маршрут DeepSeek Flash/Pro без дублирования менеджера и таблиц стоимости Codex. Они подходят для кода, документов, исследований, данных и графики. Условия запуска различаются: установка всех навыков не требует чтения или применения всех навыков в каждой задаче.
+Десять навыков помогают планировать работу, выбирать минимально достаточную модель и усилие с учётом полной стоимости, координировать субагентов, проводить аудит, работать с тестами и улучшать инструкции. Дорожная карта связывает требования и управляющие источники с задачами, действиями, критериями и доказательствами; при возобновлении сохраняет подтверждённые результаты и не повторяет ожидающие операции. Нативная ветка OpenCode использует отдельный маршрут DeepSeek Flash/Pro без дублирования менеджера и таблиц стоимости Codex. Они подходят для кода, документов, исследований, данных и графики. Условия запуска различаются: установка всех навыков не требует чтения или применения всех навыков в каждой задаче.
 
 | Навык | Когда применять | Результат и границы |
 | --- | --- | --- |
@@ -12,6 +12,7 @@
 | [`autonomous-decision-agent`](skills/autonomous-decision-agent/SKILL.md) | Нетривиальный выбор внутри уже разрешённой длительной работы | Ограниченный совет исполнителя с правом чтения через текущего менеджера; не заменяет обязательное согласие пользователя |
 | [`root-cause-audit`](skills/root-cause-audit/SKILL.md) | Связанные симптомы, повторный сбой или аудит области системы | Причинные объяснения, альтернативы и покрытие ветвей с указанием доказательств; аудит не разрешает исправления |
 | [`comprehensive-audit`](skills/comprehensive-audit/SKILL.md) | Нужен комплексный аудит результата или связанной области | Покрытие требований, поведения, связей, удобства и структуры по риску и типу результата; аудит не разрешает исправления и правки тестов |
+| [`docker-workflow`](skills/docker-workflow/SKILL.md) | Работа с Docker или Compose | Проверка среды, изоляция запуска, учёт ресурсов и безопасная очистка |
 | [`test-workflow`](skills/test-workflow/SKILL.md) | Нужно создать или изменить тесты, сгруппировать проверки, настроить режимы вывода или разобрать сбой тестового запуска | Использует действующий test runner проекта и сохраняет доказательства результата. Порядок TDD и приёмку задают правила разработки и проверки проекта |
 | [`task-token-retrospective`](skills/task-token-retrospective/SKILL.md) | Завершена крупная задача или запрошен разбор потерь токенов | Проверенные причины лишней работы и предложения предотвращения; не выдумывает расход или экономию |
 | [`agent-instructions-audit`](skills/agent-instructions-audit/SKILL.md) | Нужен аудит инструкций или ревью их изменений | Подтверждённые дефекты и точный предлагаемый diff; изменение инструкций требует одобрения этой правки |
@@ -44,9 +45,9 @@
 
 ## Установка навыков
 
-Можно попросить Codex: `$skill-installer Установи девять навыков из https://github.com/Rattlhead/codex-agent-skills по путям skills/task-model-router, skills/subagent-manager, skills/task-token-retrospective, skills/agent-instructions-audit, skills/root-cause-audit, skills/comprehensive-audit, skills/plan-agent-work, skills/autonomous-decision-agent и skills/test-workflow`.
+Можно попросить Codex: `$skill-installer Установи десять навыков из https://github.com/Rattlhead/codex-agent-skills по путям skills/task-model-router, skills/subagent-manager, skills/task-token-retrospective, skills/agent-instructions-audit, skills/root-cause-audit, skills/comprehensive-audit, skills/plan-agent-work, skills/autonomous-decision-agent, skills/test-workflow и skills/docker-workflow`.
 
-Для ручной установки клонируйте репозиторий и скопируйте девять навыков. Команды остановятся, если любой навык уже установлен:
+Для ручной установки клонируйте репозиторий и скопируйте десять навыков. Команды остановятся, если любой навык уже установлен:
 
 ```sh
 git clone https://github.com/Rattlhead/codex-agent-skills.git
@@ -54,14 +55,14 @@ cd codex-agent-skills
 (
 set -eu
 skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
   if [ -e "$skill_root/$name" ] || [ -L "$skill_root/$name" ]; then
     echo "Уже существует: $skill_root/$name — остановка" >&2
     exit 1
   fi
 done
 mkdir -p "$skill_root"
-cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrospective skills/agent-instructions-audit skills/root-cause-audit skills/comprehensive-audit skills/plan-agent-work skills/autonomous-decision-agent skills/test-workflow "$skill_root/"
+cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrospective skills/agent-instructions-audit skills/root-cause-audit skills/comprehensive-audit skills/plan-agent-work skills/autonomous-decision-agent skills/test-workflow skills/docker-workflow "$skill_root/"
 )
 ```
 
@@ -83,7 +84,7 @@ set -eu
 git pull --ff-only
 skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
 backup_dir="${CODEX_HOME:-$HOME/.codex}/skill-backups/$(date +%Y%m%d-%H%M%S)-$$"
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
   test -f "skills/$name/SKILL.md"
   test ! -L "$skill_root/$name"
   if [ -e "$skill_root/$name" ]; then
@@ -91,12 +92,12 @@ for name in task-model-router subagent-manager task-token-retrospective agent-in
   fi
 done
 mkdir -p "$backup_dir"
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
   if [ -d "$skill_root/$name" ]; then
     cp -R "$skill_root/$name" "$backup_dir/$name"
   fi
 done
-for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow; do
+for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
   mkdir -p "$skill_root/$name"
   rsync -a --checksum --delete "skills/$name/" "$skill_root/$name/"
 done
