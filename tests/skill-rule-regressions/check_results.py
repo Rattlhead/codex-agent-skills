@@ -24,6 +24,10 @@ def main():
         "skills/subagent-manager/references/worker-continuation.md",
         "skills/plan-agent-work/references/delegation.md",
         "skills/plan-agent-work/references/execution.md",
+        "skills/plan-agent-work/SKILL.md",
+        "skills/plan-agent-work/references/planning.md",
+        "skills/plan-agent-work/references/source-registry-legacy.md",
+        "skills/plan-agent-work/references/sources.md",
         "skills/agent-instructions-audit/SKILL.md",
         "skills/agent-instructions-audit/references/checks.md",
     }

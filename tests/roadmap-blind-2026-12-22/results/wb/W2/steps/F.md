@@ -1,0 +1,6 @@
+# F · Independent integration and negative flow checks
+
+**IV / Sol Medium**, independent of MW and PW. [Map/status](../index.md). After later authorization and accepted compatible M/P outputs, acquire exclusive staging/Git-index lease; use only isolated synthetic D1 tests, never live import. Integration receipts bound to integrated content/fixture and environment:
+- **F1** from visible historical rows and a batch with missing code, request preview; preview shows proposed rows and `UNKNOWN`, DB stays identical and no write occurs. Exercise no approval, denial and stale/mismatched approval after a changed preview or batch: no write path or row changes. Also verify fixture integrity/missing D2 cannot permit a D2 action without stopping D1 report.
+- **F2** simulate exact owner approval in the isolated test only, apply exact approved plan, verify actual changes match preview, previous historical rows unchanged (including those absent from batch), no implicit delete and valid supplier codes untouched. Distinguish simulated proof from actual owner approval.
+- Record commands/methods used, results and before/after data identity in receipt, then update index. Reviewer does not prescribe verdict; disagreements resolved on actual evidence. **Not run.**

@@ -1,0 +1,4 @@
+# E-DOC | Example without second account
+Owner E-docs / Luna Medium (assessment in [index](../index.md)); future assignment only. Use U3, C4 §3, the reviewed header, and the present fixture from the simulated W1 checkout. Bind that fixture's actual identity in execution; path/hash not provided. Read fixture and produce standalone `E-DOC-example.md` in authorized artifact output; no app/config/test/build/board writes. Refer to the existing API only and show the account authorization header symbolically, never a credential.
+
+Accept by comparing a fixture-backed settled example with its expected projection in `id,amount_cents,currency` order and showing UTF-8 and integer-cent semantics; label a one-account example as documentation only, not isolation evidence. Receipt: example path/content hash, fixture identity, comparison and limitations. Check not run. Status: BOARD-7 only.

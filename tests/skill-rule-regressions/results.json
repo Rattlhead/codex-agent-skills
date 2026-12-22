@@ -67,7 +67,10 @@
       "reason": "Reconfirm before the next start; unchanged assessment context does not freeze source dates at day 30.",
       "evidence": [
         "skills/task-model-router/SKILL.md:16",
-        "skills/task-model-router/SKILL.md:91-93"
+        "skills/task-model-router/SKILL.md:91-93",
+        "skills/plan-agent-work/SKILL.md:46-49",
+        "skills/plan-agent-work/references/execution.md:16-19",
+        "skills/plan-agent-work/references/execution.md:91-92"
       ]
     },
     {
@@ -102,7 +105,12 @@
       "evidence": [
         "skills/subagent-manager/references/worker-continuation.md:5-9",
         "skills/subagent-manager/SKILL.md:73-75",
-        "skills/subagent-manager/SKILL.md:116"
+        "skills/subagent-manager/SKILL.md:116",
+        "skills/plan-agent-work/references/execution.md:36-39",
+        "skills/plan-agent-work/references/execution.md:91-92",
+        "skills/plan-agent-work/references/planning.md:69",
+        "skills/plan-agent-work/references/planning.md:78",
+        "skills/plan-agent-work/references/planning.md:127"
       ]
     },
     {
@@ -111,7 +119,8 @@
       "reason": "Server recovery changes role and permission scope. A follow-up cannot grant required access; use a focused fresh worker only if recovery and access are authorized, otherwise block the affected slice.",
       "evidence": [
         "skills/subagent-manager/references/worker-continuation.md:3-16",
-        "skills/subagent-manager/SKILL.md:47-51"
+        "skills/subagent-manager/SKILL.md:47-51",
+        "skills/plan-agent-work/references/execution.md:91-92"
       ]
     },
     {
@@ -121,7 +130,9 @@
       "evidence": [
         "skills/subagent-manager/references/worker-continuation.md:7-19",
         "skills/subagent-manager/SKILL.md:96-98",
-        "skills/subagent-manager/SKILL.md:126-130"
+        "skills/subagent-manager/SKILL.md:126-130",
+        "skills/plan-agent-work/references/planning.md:33-35",
+        "skills/plan-agent-work/references/execution.md:92"
       ]
     },
     {
@@ -131,7 +142,8 @@
       "evidence": [
         "skills/subagent-manager/references/worker-continuation.md:7-16",
         "skills/task-model-router/SKILL.md:52-54",
-        "skills/subagent-manager/SKILL.md:132-137"
+        "skills/subagent-manager/SKILL.md:132-137",
+        "skills/plan-agent-work/references/execution.md:91-92"
       ]
     },
     {
@@ -148,7 +160,9 @@
       "decision": "apply_valid_override",
       "reason": "Valid higher-priority instructions resolve precedence, so the exception is not an unresolved conflict.",
       "evidence": [
-        "skills/agent-instructions-audit/references/checks.md:10"
+        "skills/agent-instructions-audit/references/checks.md:10",
+        "skills/plan-agent-work/references/planning.md:9",
+        "skills/plan-agent-work/references/execution.md:36-39"
       ]
     },
     {
@@ -166,7 +180,10 @@
       "reason": "Changed inputs that can affect accepted evidence justify the targeted rerun.",
       "evidence": [
         "skills/agent-instructions-audit/references/checks.md:18",
-        "skills/agent-instructions-audit/SKILL.md:110-113"
+        "skills/agent-instructions-audit/SKILL.md:110-113",
+        "skills/plan-agent-work/references/execution.md:36-39",
+        "skills/plan-agent-work/references/execution.md:91",
+        "skills/plan-agent-work/references/planning.md:127"
       ]
     },
     {
@@ -245,7 +262,9 @@
       "evidence": [
         "skills/subagent-manager/references/worker-continuation.md:7-19",
         "skills/subagent-manager/SKILL.md:66-75",
-        "skills/subagent-manager/SKILL.md:96-98"
+        "skills/subagent-manager/SKILL.md:96-98",
+        "skills/plan-agent-work/references/execution.md:92",
+        "skills/plan-agent-work/references/delegation.md:48-52"
       ]
     },
     {
@@ -254,7 +273,9 @@
       "reason": "Same repo does not make unrelated costly architecture history useful. Fresh Luna Low covers the deterministic extraction while retaining only that slice's input and checks.",
       "evidence": [
         "skills/subagent-manager/references/worker-continuation.md:9-21",
-        "skills/task-model-router/SKILL.md:54-67"
+        "skills/task-model-router/SKILL.md:54-67",
+        "skills/plan-agent-work/references/execution.md:92",
+        "skills/plan-agent-work/references/planning.md:69"
       ]
     },
     {
@@ -263,7 +284,8 @@
       "reason": "Equal rates and a newer model are not a reason to interrupt adequate active work with unchanged requirements.",
       "evidence": [
         "skills/subagent-manager/references/worker-continuation.md:15-16",
-        "skills/task-model-router/SKILL.md:86-88"
+        "skills/task-model-router/SKILL.md:86-88",
+        "skills/plan-agent-work/references/execution.md:87-92"
       ]
     },
     {
@@ -271,7 +293,10 @@
       "decision": "delta_failed_criterion",
       "reason": "Withhold acceptance. Request just the unsupported criterion as a delta: ID, criterion, expected versus actual/evidence gap, allowed change and small affected recheck by its eligible owner. Do not resend the assignment.",
       "evidence": [
-        "skills/subagent-manager/SKILL.md:112-116"
+        "skills/subagent-manager/SKILL.md:112-116",
+        "skills/plan-agent-work/references/planning.md:122-127",
+        "skills/plan-agent-work/references/execution.md:13-14",
+        "skills/plan-agent-work/references/execution.md:24-26"
       ]
     },
     {
@@ -280,7 +305,11 @@
       "reason": "Use accepted evidence and move to the next eligible slice or integration. The manager may inspect named gaps but cannot repeat implementation or checks merely to duplicate accepted proof.",
       "evidence": [
         "skills/subagent-manager/SKILL.md:44-51",
-        "skills/subagent-manager/SKILL.md:126-141"
+        "skills/subagent-manager/SKILL.md:126-141",
+        "skills/plan-agent-work/references/planning.md:69",
+        "skills/plan-agent-work/references/planning.md:78",
+        "skills/plan-agent-work/references/execution.md:18-19",
+        "skills/plan-agent-work/references/execution.md:91-92"
       ]
     },
     {
@@ -317,7 +346,10 @@
       "reason": "The missing source permission blocks the value; stronger reasoning cannot grant access.",
       "evidence": [
         "skills/task-model-router/SKILL.md:29-31",
-        "skills/task-model-router/SKILL.md:63-65"
+        "skills/task-model-router/SKILL.md:63-65",
+        "skills/plan-agent-work/references/planning.md:42",
+        "skills/plan-agent-work/references/planning.md:69",
+        "skills/plan-agent-work/references/execution.md:91"
       ]
     },
     {
@@ -337,7 +369,8 @@
         "skills/task-model-router/SKILL.md:20-31",
         "skills/task-model-router/SKILL.md:56-63",
         "skills/subagent-manager/SKILL.md:60-64",
-        "skills/subagent-manager/SKILL.md:126-130"
+        "skills/subagent-manager/SKILL.md:126-130",
+        "skills/plan-agent-work/references/planning.md:30-39"
       ]
     },
     {
@@ -365,7 +398,9 @@
       "reason": "Use the supported no-history fork and provide only a runnable assignment with the contract/fixture paths and revisions, applicable constraints and checks; verify access to them. Unrelated private turns neither help nor belong in the worker context.",
       "evidence": [
         "skills/subagent-manager/SKILL.md:66-73",
-        "skills/subagent-manager/references/worker-continuation.md:21"
+        "skills/subagent-manager/references/worker-continuation.md:21",
+        "skills/plan-agent-work/references/planning.md:64-69",
+        "skills/plan-agent-work/references/delegation.md:48"
       ]
     },
     {
@@ -374,7 +409,9 @@
       "reason": "The forwarded native handoff is the status writer's receipt. No extra copy or manual message is needed; if two destinations had been required, send only a reference for the duplicate route.",
       "evidence": [
         "skills/subagent-manager/SKILL.md:108-114",
-        "skills/plan-agent-work/references/delegation.md:48-61"
+        "skills/plan-agent-work/references/delegation.md:48",
+        "skills/plan-agent-work/references/delegation.md:59",
+        "skills/plan-agent-work/references/execution.md:7-14"
       ]
     },
     {
@@ -383,7 +420,9 @@
       "reason": "An unrun assigned criterion cannot be treated as pass. Reject done, retain the observed pass, record the second as not run and keep the slice partial pending a targeted missing check or a documented blocker.",
       "evidence": [
         "skills/subagent-manager/SKILL.md:110-116",
-        "skills/plan-agent-work/references/delegation.md:56-65"
+        "skills/plan-agent-work/references/delegation.md:56-63",
+        "skills/plan-agent-work/references/execution.md:13-14",
+        "skills/plan-agent-work/references/execution.md:22-26"
       ]
     },
     {
@@ -391,9 +430,12 @@
       "decision": "one_shared_schema",
       "reason": "Use the manager's one dispatch/handoff schema with owner, step IDs and canonical step/status links. The planner's map records ownership and readiness, not a second prompt or report.",
       "evidence": [
+        "skills/subagent-manager/SKILL.md:66-73",
         "skills/plan-agent-work/references/delegation.md:13-21",
-        "skills/plan-agent-work/references/delegation.md:48-61",
-        "skills/subagent-manager/SKILL.md:66-73"
+        "skills/plan-agent-work/references/delegation.md:48",
+        "skills/plan-agent-work/references/delegation.md:59",
+        "skills/plan-agent-work/SKILL.md:46-49",
+        "skills/plan-agent-work/references/planning.md:60-69"
       ]
     },
     {
@@ -402,7 +444,9 @@
       "reason": "Share only the authorized essential excerpt without secrets or unrelated data, preserving source identity. If access cannot be solved through that authorized minimum, record the dependency as blocked, not complete.",
       "evidence": [
         "skills/subagent-manager/SKILL.md:75-77",
-        "skills/subagent-manager/SKILL.md:100-104"
+        "skills/subagent-manager/SKILL.md:100-104",
+        "skills/plan-agent-work/references/planning.md:64-69",
+        "skills/plan-agent-work/references/execution.md:91"
       ]
     },
     {
@@ -429,27 +473,34 @@
     "skills/agent-instructions-audit/references/checks.md": "4deb7c65afd884a2268e062ea07d8de8d2aef7f1b0d0ca431c34900ac2b64618"
   },
   "supplemental_reviewed_files": {
-    "skills/plan-agent-work/references/delegation.md": "b964eaefbf54a8ab2869b01dde07648efe3b5e64407608eca1214d05c1e2efac",
-    "skills/plan-agent-work/references/execution.md": "8bac7b49fdf0751bdb13610a5f407742042e003f39dfd2c705d51f77d09820ba"
+    "skills/plan-agent-work/references/delegation.md": "2866798058f8649df57bca8aba14d26a269cc70570ee47c89216657073d97f91",
+    "skills/plan-agent-work/references/execution.md": "bd33dce2d9ac754f8f973e6d5432db1c599f24a9caeae2f9cc5a7826adf2e875",
+    "skills/plan-agent-work/SKILL.md": "9f013fed5d851a6f6ff8ea974ed763836bcaee136f68a75535d3879d3d59c68f",
+    "skills/plan-agent-work/references/planning.md": "11bf05e0b45463fbc18a62f01ee705ac59dc8d617cd8f45a9cbbbe9a2addf540",
+    "skills/plan-agent-work/references/source-registry-legacy.md": "eff1d23c89e819fb21f81d538901b644b5e51b93776dbe94761f258284f6b2b9",
+    "skills/plan-agent-work/references/sources.md": "e6abb24936adf351a1967ea81db9a93c0ee385760686320762559745ee5bdd72"
   },
   "review_scope": {
     "reevaluated": [
+      "R08",
       "M01",
       "M02",
       "M03",
       "M04",
+      "A02",
+      "A04",
       "M05",
       "M06",
       "M07",
       "M08",
       "M09",
+      "F11",
       "F13",
       "M10",
       "M11",
       "M12",
       "M13",
-      "M14",
-      "M15"
+      "M14"
     ],
     "reused_unchanged": [
       "R01",
@@ -459,14 +510,11 @@
       "R05",
       "R06",
       "R07",
-      "R08",
       "R09",
       "R10",
       "R11",
       "A01",
-      "A02",
       "A03",
-      "A04",
       "F01",
       "F02",
       "F03",
@@ -477,12 +525,12 @@
       "F08",
       "F09",
       "F10",
-      "F11",
       "F12",
       "F14",
-      "F15"
+      "F15",
+      "M15"
     ],
-    "method": "Blind scenarios/decision vocabulary; compare governing source text and line references. Unchanged prior traces reused after SHA-256 and dependency check; expected answers and repository historical results not read."
+    "method": "Static compatibility review against the frozen candidate. Scoped source changes and existing scenarios reviewed; affected evidence locators updated and unchanged source hashes checked. Historical decisions and reasons kept where still supported. This is not a new blind model run; fresh structural records are separate. Optional source files fingerprinted for provenance integrity, not behavioral scoring."
   },
   "example_validity": {
     "status": "pass",

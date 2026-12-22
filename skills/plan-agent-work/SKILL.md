@@ -38,17 +38,17 @@ A small task needs an action and its check. Answer a one-step question directly.
 For a short plan-only request, give the outcome, action or actions, and future check. Stop there unless a persisted roadmap is requested; then use the package layout in [planning.md](references/planning.md). Do not load delegation, execution, or sources references automatically.
 
 A persisted roadmap is one canonical package: a compact index and one file per defined step.
-Keep authoritative task status, global constraints, and authorization in the index. Load only necessary step files.
+Keep global constraints and authorization in the index. Use one status authority: the index by default. If an existing authority governs status, link it; derive any index status from that authority, never maintain a second editable copy. Load only necessary step files.
 Use [planning.md](references/planning.md) for layout and selective reading.
 
 For substantial planning or plan review, read [planning.md](references/planning.md). It contains outcome contracts, requirement coverage, dependencies, uncertainty, and templates. It also covers research and non-code work.
 
-For substantial roadmaps, also read [delegation.md](references/delegation.md), even before execution. It defines the executor/context map: owners and their essential context.
-Find the actual `subagent-manager` and `task-model-router`. Use their execution-mode, assignment, configuration, and cost procedures; do not make substitutes.
+For substantial roadmaps, read only the applicable part of [delegation.md](references/delegation.md) when creating or changing the executor map, dispatching work, or accepting worker results. On unchanged read-only review or resume, use existing map entries and evidence; do not reopen this reference solely because the roadmap is substantial.
+Find the installed `subagent-manager` and `task-model-router` by their actual names in the current environment. Use their execution-mode, assignment, configuration, and cost procedures; do not make substitutes.
 If either is missing, label the plan provisional. Record unresolved decisions without invented models, prices, agent IDs, or capabilities.
 Stop dependent execution when required delegation is unavailable.
 
-Read [execution.md](references/execution.md) only for relevant execution, evidence, integration, or recovery work.
+Read only the applicable sections of [execution.md](references/execution.md): state/evidence, local commits, recovery or resume.
 In plan-only review or resume, read applicable guidance without running checks or changing implementation artifacts.
 Use available implementation or verification skills where applicable.
 

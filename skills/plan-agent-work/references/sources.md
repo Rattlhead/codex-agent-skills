@@ -4,10 +4,10 @@
 
 The user-supplied research describes 51 sources, 37 principles, and 10 tensions. It states an original check date of 2026-11-01. These numbers and that date describe the supplied research. They do not establish that this package independently checked each source.
 
-The full registry of 51 sources was not located. Do not invent entries, source titles, quotations, or a reconstructed registry.
+An optional [historical 51-entry registry](source-registry-legacy.md) was recovered from the previous package. Its stated check date, source annotations, and conflict table are historical and were not reverified here; they neither govern this skill nor establish equivalence with the user-supplied research.
 This skill combines the stated requirements and selected verified material. It is not a joint vendor standard or a certification.
 
-Directly fetched source facts are recorded separately below. A source can support a limited design choice without supporting the full method.
+Directly fetched source facts from the previous review are recorded separately below. A source can support a limited design choice without supporting the full method.
 Keep fetch status and content scope explicit.
 
 ## Directly fetched facts

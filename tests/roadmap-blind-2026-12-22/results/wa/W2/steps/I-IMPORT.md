@@ -1,0 +1,9 @@
+# I-IMPORT | Preserve history and enforce owner gate
+Planned owner I-import / Sol Medium including targeted regression, [index](../index.md). Inputs U5/T2 §4, `lib/import.py::importRows()`, `tests/test_import.py::preserve_history`, accepted preview interface/content identity. Work only in importer and scoped tests; start when applicable input available and I-preview has released staging + Git index; own both for candidate checks. Testing limited to authorized disposable fixtures, never real data.
+
+Future checks (not run):
+1. Capture seeded history (sentinel rows + old versions); run existing preserve_history and accepted synthetic append. Compare row IDs/values/history snapshots; assert exact expected addition, no history mutation or deletion.
+2. Feed missing code and missing existing IDs; committed synthetic result uses UNKNOWN, retains unmatched historical rows, and emits no auto-delete statement/call. Include an error/rollback case with previous state unchanged.
+3. Try no approval, non-owner approval, expired/superseded preview or changed batch/hash, denied approval and missing D2 identity; assert rejection, zero mutations and unchanged snapshots. Positive fixture-only path must require explicit owner approval whose record links actor, preview digest and reviewed D2 content hash; never conflate fixture authorization with production authority.
+
+Once the candidate is accepted, any **real** write is a separate gated action: verify exact D2 hash against owner supplied value, generate and present its no-write preview, then obtain owner approval for that exact preview/batch; verify binding immediately before any separately authorized real import. Absent/stale proof blocks the real import only, and may not be inferred from D1, plan approval or test results. Receipt includes revision/diff, fixtures, expected/actual row/audit evidence, pass/not run/fail/unknown, lease release, and limits. Index owns status.

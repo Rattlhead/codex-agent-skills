@@ -28,9 +28,7 @@ Mark unknown billing or forecasts unknown. Do not claim savings without measurem
 
 Store each owner assessment once; reference it from the index and owner steps.
 Keep detailed work in artifacts. Give the director short receipts and source bindings.
-The director reads the index and necessary steps. Workers read their steps and named accepted dependency outputs or contracts.
-Supply critical global constraints, exact source paths, path bases, and revision/content bindings.
-Use bounded assignments instead of all steps or full history where sufficient.
+Use the bounded director and worker read sets and source bindings in [planning.md](planning.md#persist-one-plan-package); reuse them without rereading unchanged guidance.
 
 The primary is responsible for overall decisions, canonical state, integration, and final acceptance.
 In delegate mode, assigned workers execute production, integration, and canonical-state writes.
@@ -47,7 +45,7 @@ Serialize conflicting access. Do not invent equal-load scheduling, fixed worker 
 
 ## Dispatch and receipts
 
-Use the manager’s [assignment and completion formats](../../subagent-manager/SKILL.md). Include the planned owner, step IDs, and paths to the applicable step and status records. The planning map is not a second dispatch or report template. Apply the manager’s [context and continuation rules](../../subagent-manager/references/worker-continuation.md) before launch. Do not assume documented context or permissions transfer.
+Use the installed `subagent-manager` skill’s assignment, completion, and continuation rules. Include the planned owner, step IDs, and paths to the applicable step and selected status authority. The planning map is not a second dispatch or report template. Do not assume documented context or permissions transfer. If the manager is missing, follow the provisional and stop rules in [SKILL.md](../SKILL.md).
 
 Use `task-model-router` for model and effort decisions when available, as routed by SKILL.md. Do not copy its algorithms or price tables into an assignment.
 
@@ -60,6 +58,6 @@ Do not do the worker's whole task again. Examine named gaps, changed dependencie
 
 The status writer uses the manager-format native receipt. Do not request another report or create another tracker.
 
-Use independent review when mandatory or when expected benefit justifies cost. Give the reviewer criteria, relevant artifacts, and sufficient tools.
+Follow the manager’s independent-review and correction/recheck rules. Give the reviewer criteria, relevant artifacts, and sufficient tools.
 Do not prescribe the verdict. Get concrete mismatches with evidence and their relation to acceptance.
 A reviewer receipt informs the primary's acceptance decision; it does not replace it.
