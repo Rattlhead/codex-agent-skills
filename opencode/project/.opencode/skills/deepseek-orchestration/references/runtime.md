@@ -12,6 +12,10 @@ Put active request fields in a provider, model, or variant `body`. OpenCode V2 p
 
 OpenCode runs children in background child sessions. Use the actual returned session ID. On resume, inspect its state and the artifacts before starting duplicate work. When an idle report arrives, check the handoff against the acceptance criteria. The selected agent has its own effective permissions. Global rules load first and agent rules load later. The last matching rule wins. When merging the package, preserve each project's read, tool, skill and external-directory restrictions in the effective order.
 
+## Token-efficiency boundaries
+
+The package does not enable experimental tool hooks or install plugins for compression, prewarming or telemetry. Do not enable them by default: a hook can alter tool input and output. Use available read-only local tools explicitly when they fit the task. Observe usage from the actual runtime/provider; do not assume the OpenCode cache counters equal direct DeepSeek usage without verifying their mapping. [OpenCode V2 plugins](https://opencode.ai/docs/build/plugins/server/).
+
 ## Model resolution
 
 For a model-resolution error, check the selected provider, model ID, variant ID and connection. Before retrying, keep the same authorized provider or obtain authorization for any required provider change.

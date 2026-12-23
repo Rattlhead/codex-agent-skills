@@ -77,6 +77,10 @@ class PackageTest(unittest.TestCase):
                 else:
                     self.assertEqual(permissions, [rule("subagent", "*", "deny")])
 
+    def test_package_does_not_enable_efficiency_hooks_or_plugins(self):
+        self.assertFalse({"plugins", "plugin", "experimental"} & CONFIG.keys())
+        self.assertFalse(list((ROOT / "project/.opencode").glob("plugins/*")))
+
     def test_direct_api_rate_book_is_not_a_model_config(self):
         rows = re.findall(
             r"^\| `(deepseek-[\w-]+)` \|[^|]+\|[^|]+\|[^|]+\|[^|]+\|([^|]+)\|([^|]+)\|$",
