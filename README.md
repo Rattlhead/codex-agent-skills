@@ -43,19 +43,32 @@
 
 [Установка и обновление шаблона](templates/README.md) выполняются отдельно от навыков. Установка останавливается при существующих правилах. Обновление начинается со сравнения и сохраняет проектные изменения. Клонирование или обновление этого репозитория само по себе не меняет инструкции ваших проектов. [Приёмы экономии и ограничения измерений](templates/token-efficiency.md) и [опциональная проверка применимости доказательств](templates/README.md#дополнительный-инструмент-проверки-применимости-доказательств) доступны отдельно.
 
+## Настройка проекта по одной ссылке
+
+В новом чате целевого проекта можно дать одну ссылку на этот репозиторий и попросить настроить или обновить инструкции и навыки. Для Codex используй ветку `main`; для OpenCode V2 с DeepSeek — [ветку opencode-deepseek](https://github.com/Rattlhead/codex-agent-skills/tree/opencode-deepseek/opencode), не устанавливай два набора координации одновременно. Сначала установи фактический runtime, корень проекта, доступную ревизию репозитория и обнаруживаемые каталоги навыков. Сопоставь существующие инструкции и навыки; добавляй отсутствующее или согласованно обновляй несовпадающее, не создавай копий одноимённых навыков. Применяй [универсальный шаблон](templates/README.md#применение-шаблона-по-ссылке), сохраняя локальные правила. Установка системных инструментов и глобальных настроек этим запросом не разрешена; дополнительный Git-помощник и инструменты экономии остаются опциональными. Проверь файлы, маршруты навыков, релевантный diff и конкретные ограничения среды. Отдельно сообщи, что подтверждено текущей сессией и что нужно проверить в новом чате.
+
 ## Установка навыков
 
 Можно попросить Codex: `$skill-installer Установи десять навыков из https://github.com/Rattlhead/codex-agent-skills по путям skills/task-model-router, skills/subagent-manager, skills/task-token-retrospective, skills/agent-instructions-audit, skills/root-cause-audit, skills/comprehensive-audit, skills/plan-agent-work, skills/autonomous-decision-agent, skills/test-workflow и skills/docker-workflow`.
 
-Для ручной установки клонируйте репозиторий и скопируйте десять навыков. Команды остановятся, если любой навык уже установлен:
+Для ручной установки после проверки выбранной области клонируйте репозиторий и скопируйте десять навыков. По умолчанию для нового пользовательского каталога выбран `~/.agents/skills`. Если действующая установка использует другой обнаруживаемый каталог, задайте его абсолютный путь через `SKILL_ROOT`. Команды остановятся при наличии любого навыка в выбранном каталоге или одноимённого навыка в другом известном пользовательском каталоге:
 
 ```sh
 git clone https://github.com/Rattlhead/codex-agent-skills.git
 cd codex-agent-skills
 (
 set -eu
-skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
+skill_root="${SKILL_ROOT:-$HOME/.agents/skills}"
+case "$skill_root" in /*) ;; *) echo "SKILL_ROOT должен быть абсолютным путём" >&2; exit 1 ;; esac
 for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
+  test -f "skills/$name/SKILL.md"
+  for other_root in "$HOME/.agents/skills" "${CODEX_HOME:-$HOME/.codex}/skills"; do
+    test "$other_root" = "$skill_root" && continue
+    if [ -e "$other_root/$name" ] || [ -L "$other_root/$name" ]; then
+      echo "Другой каталог содержит $other_root/$name — остановка" >&2
+      exit 1
+    fi
+  done
   if [ -e "$skill_root/$name" ] || [ -L "$skill_root/$name" ]; then
     echo "Уже существует: $skill_root/$name — остановка" >&2
     exit 1
@@ -66,9 +79,9 @@ cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrosp
 )
 ```
 
-Проверьте, что навыки появились в доступном каталоге Codex. Если изменения не обнаружены, перезапустите приложение или CLI. Автовыбор зависит от запроса и среды; явные вызовы приведены ниже.
+Проверьте, что навыки появились в доступном каталоге Codex. Если изменения не обнаружены, перезапустите приложение или CLI. В Codex CLI 0.179.0 наличие навыков и фактического корневого маршрута подтверждалось через `codex debug prompt-input` без вызова модели; сначала проверьте `codex debug prompt-input --help` и используйте эту диагностику только в поддерживающей версии, вывод может содержать закрытые инструкции. Автовыбор зависит от запроса и среды; явные вызовы приведены ниже.
 
-Команды используют `${CODEX_HOME:-$HOME/.codex}/skills`, совместимый с существующей установкой этого набора. В актуальной [документации Codex](https://learn.chatgpt.com/docs/build-skills) пользовательский каталог — `~/.agents/skills`. Если ваша среда использует его, замените значение `skill_root` в обеих процедурах. Не создавайте две копии одноимённого навыка в разных обнаруживаемых каталогах.
+В актуальной [документации Codex](https://learn.chatgpt.com/docs/build-skills) пользовательский каталог — `~/.agents/skills`. Проверьте также обнаруживаемые каталоги проекта, дополнительные настройки среды и ранее использованный `${CODEX_HOME:-$HOME/.codex}/skills`. Если навыки уже обнаруживаются там, не переносите их автоматически и не добавляйте дубликаты. При смешанном размещении сначала согласуйте обновление по месту.
 
 Если нужны только проверки инструкций, можно установить один навык: `$skill-installer Установи skills/agent-instructions-audit из https://github.com/Rattlhead/codex-agent-skills`. Он работает самостоятельно; менеджер и роутер нужны только при соответствующем выборе режима проверки.
 
@@ -82,30 +95,63 @@ cp -R skills/task-model-router skills/subagent-manager skills/task-token-retrosp
 (
 set -eu
 git pull --ff-only
-skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
+skill_root="${SKILL_ROOT:-$HOME/.agents/skills}"
+case "$skill_root" in /*) ;; *) echo "SKILL_ROOT должен быть абсолютным путём" >&2; exit 1 ;; esac
 backup_dir="${CODEX_HOME:-$HOME/.codex}/skill-backups/$(date +%Y%m%d-%H%M%S)-$$"
 for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
   test -f "skills/$name/SKILL.md"
+  for other_root in "$HOME/.agents/skills" "${CODEX_HOME:-$HOME/.codex}/skills"; do
+    test "$other_root" = "$skill_root" && continue
+    if [ -e "$other_root/$name" ] || [ -L "$other_root/$name" ]; then
+      echo "Другой каталог содержит $other_root/$name — остановка" >&2
+      exit 1
+    fi
+  done
   test ! -L "$skill_root/$name"
   if [ -e "$skill_root/$name" ]; then
     test -d "$skill_root/$name"
   fi
 done
 mkdir -p "$backup_dir"
+: > "$backup_dir/existing"
+: > "$backup_dir/created"
 for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
   if [ -d "$skill_root/$name" ]; then
     cp -R "$skill_root/$name" "$backup_dir/$name"
+    printf '%s\n' "$name" >> "$backup_dir/existing"
   fi
 done
+: > "$backup_dir/backup-complete"
 for name in task-model-router subagent-manager task-token-retrospective agent-instructions-audit root-cause-audit comprehensive-audit plan-agent-work autonomous-decision-agent test-workflow docker-workflow; do
-  mkdir -p "$skill_root/$name"
+  if [ ! -d "$skill_root/$name" ]; then
+    mkdir -p "$skill_root"
+    mkdir "$skill_root/$name"
+    printf '%s\n' "$name" >> "$backup_dir/created"
+  fi
   rsync -a --checksum --delete "skills/$name/" "$skill_root/$name/"
 done
 echo "Обновлено. Резервная копия: $backup_dir"
 )
 ```
 
-Проверьте обнаружение обновлений в каталоге навыков. Если изменения не появились, перезапустите Codex. Если потребуется восстановление, скопируйте содержимое нужной резервной версии обратно в соответствующие каталоги навыков.
+Проверьте обнаружение обновлений в каталоге навыков. Если изменения не появились, перезапустите Codex. Для восстановления используйте точный каталог резервной копии этого запуска и тот же абсолютный `SKILL_ROOT`. Проверьте маркер `backup-complete`, записи `existing` (сохранённые навыки) и `created` (каталоги, созданные этим запуском), отсутствие новых пользовательских изменений после обновления и точные пути. Восстанавливайте каждый нужный навык отдельно: для прежнего каталога зеркально восстановите резервную копию (включая удаление только добавленных обновлением файлов), а для подтверждённого нового каталога удалите только его. Не используйте удаление всего каталога навыков и не трогайте неизвестные пути. При неполной копии, новых изменениях или неоднозначном происхождении файла разберите конфликт до отката.
+
+Пример отката одного прежнего навыка (укажите реальные абсолютные пути и точное имя):
+```sh
+(
+set -eu
+skill_root="/absolute/path/to/skills"
+backup_dir="/absolute/path/to/skill-backups/run"
+name="task-model-router"
+test -f "$backup_dir/backup-complete"
+grep -Fxq "$name" "$backup_dir/existing"
+test -d "$backup_dir/$name" && test ! -L "$backup_dir/$name"
+test -d "$skill_root/$name" && test ! -L "$skill_root/$name"
+rsync -an --checksum --delete "$backup_dir/$name/" "$skill_root/$name/"
+)
+```
+
+После проверки dry-run и отсутствия новых пользовательских правок повторите этот блок, заменив `rsync -an` на `rsync -a`. Для подтверждённого нового каталога из `created`, которого нет в `existing`, отдельно проверьте, что он не содержит последующих пользовательских изменений, и удалите только этот конкретный каталог вручную.
 
 ## Примеры
 
